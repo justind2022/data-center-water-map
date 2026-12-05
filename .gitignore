@@ -1,0 +1,7 @@
+# Cached intermediates (rebuilt by the script)
+data/work/
+# Over GitHub's 100 MB limit: attached to the "raw-data" Release instead
+data/raw/usgs/*_wide.csv
+data/raw/watershed_boundaries/*.zip
+.DS_Store
+__pycache__/

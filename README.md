@@ -1,0 +1,50 @@
+# Data Center Water Map
+
+EEPS 830 "Water in Our World" final project (Brown University) by Justin and CJ.
+
+An interactive map of the 79 largest US AI data centers against monthly watershed water stress. For each site it shows how much water it uses on site, what share of its watershed's typical monthly streamflow that is, and how both change with cooling design (current, all evaporative, all dry) and with planned growth. Users can also drop a hypothetical data center anywhere in the lower 48.
+
+The full methods, every source and every decision are in the project's methods doc (shared separately).
+
+## What's in the repo
+
+| Path | What it is |
+|---|---|
+| `data/processed/` | **The three files the map loads.** `watersheds.geojson` (2,119 HUC8 watersheds with monthly stress and typical flow), `data_centers.geojson` (79 sites with power, cooling, water and share of flow), `constants.json` (rates shared by the script and the map) |
+| `data/reference/` | Files we compiled, each with its sources: geocodes, Epoch cooling types, operator-reported water (`measured_water_2025.csv`), site-specific cooling evidence (`cooling_overrides.csv`), and a one-row-per-site evidence summary (`site_evidence.csv`) |
+| `data/raw/epoch/`, `data/raw/pnnl/` | Downloaded datasets, unchanged |
+| `scripts/process_data.py` | One script from raw files to the processed outputs; every source is cited in its header |
+
+## Big raw files
+
+Three raw files are over GitHub's 100 MB limit, so they are attached to the [**raw-data** Release](../../releases/tag/raw-data) instead. You only need them to rerun the script, not to build the map. Put them back at:
+
+- `data/raw/usgs/sui_iwa-assessment-outputs-conus-2025_CONUS_200910-202009_wide.csv`
+- `data/raw/usgs/strflow_iwa-assessment-outputs-conus-2025_CONUS_200910-202009_wide.csv`
+- `data/raw/watershed_boundaries/102020_wbd_hu12.gdb.zip` (attached in two parts; rejoin with `cat 102020_wbd_hu12.gdb.zip.part-* > 102020_wbd_hu12.gdb.zip`)
+
+## Rerunning the pipeline
+
+```
+pip install pandas geopandas shapely pyogrio numpy
+python3 scripts/process_data.py            # all stages
+python3 scripts/process_data.py --stage final   # just recompute outputs from cached work files
+```
+
+## How each site's water is set
+
+1. **Verified (10 sites):** the operator reports water for the same buildings (Google 2026 Environmental Report; SpaceX for Colossus 1).
+2. **Operator-measured rate (27):** Epoch IT power x 50% utilization x a rate the operator measured (Google pooled, Meta fleet, AWS regional WUE).
+3. **Cooling evidence + published rate (30):** EPRI's rate for the documented cooling type.
+4. **Generic (12, all planned):** the LBNL US-average rate.
+
+Every operating site is in tiers 1-3. Field-by-field definitions are in the methods doc.
+
+## Main sources and licenses
+
+- Epoch AI, *AI data centers* (CC BY 4.0) - https://epoch.ai/data/ai-data-centers
+- USGS National Water Availability Assessment Data Companion: SUI and streamflow, water years 2010-2020 (public domain)
+- USGS Watershed Boundary Dataset, Oct 2020 (public domain)
+- EPRI (2025), *Fresh water consumption in data centers*; Shehabi et al. (2024), LBNL *US data center energy usage report*
+- Operator reports: Google 2026 Environmental Report, Meta 2026 Sustainability Report, AWS state fact sheets, SpaceX Mid-South page
+- Geocodes: U.S. Census Geocoder and OpenStreetMap Nominatim (geocoded points derived from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL)

@@ -1,0 +1,80 @@
+name,lon,lat,method
+Colossus 2,-90.04298,34.99949,census_address
+Anthropic-Amazon New Carlisle,-86.46052,41.69377,census_address
+Microsoft Fairwater Atlanta,-84.52545,33.44534,census_address
+Microsoft Fairwater Wisconsin,-87.89485,42.67489,census_address
+Google Fort Wayne,-85.05777,41.03117,census_address
+Anthropic Lake Mariner,-78.60336,43.34894,census_address
+Google Red Oak,-96.79979,32.52998,census_address
+Google Council Bluffs (East),-95.79311,41.16742,census_address
+Meta Rosemount,-93.057,44.73882,census_address
+Google Bristow,-77.57972,38.78254,census_address
+Meta Jeffersonville,-85.7391,38.27912,census_address
+Google Omaha,-96.08847,41.33573,census_address
+Meta Montgomery,-86.36351,32.265,census_address
+Meta Kuna,-116.42108,43.45923,census_address
+Amazon Ridgeland,-90.12049,32.39954,census_address
+Coreweave Helios,-100.8671,33.78064,census_address
+Google Lancaster,-82.68311,39.72703,census_address
+Meta-QTS Hillsboro 2,-122.93194,45.55695,census_address
+CoreWeave Ellendale ND,-98.56874,46.00614,census_address
+Meta Sarpy,-96.14791,41.10357,census_address
+CoreWeave Chester VA,-77.32526,37.36175,census_address
+CoreWeave Marble NC,-83.91409,35.18499,census_address
+Core42 Lake Mariner,-78.60336,43.34894,census_address
+STACK Infrastructure NVA02,-77.53585,38.74982,census_address
+Microsoft-Nebius New Jersey,-75.01846,39.42819,census_address
+Stream Phoenix,-112.35933,33.47928,census_address
+Microsoft SAT14,-98.68151,29.47318,census_address
+Vantage TX1,-98.78856,29.41668,census_address
+CoreWeave Dalton 1 & 2,-84.95218,34.71351,census_address
+xAI QTS Atlanta,-84.42258,33.77566,census_address
+Anthropic Abernathy,-101.85185,33.87623,census_address
+CoreWeave Lancaster Greenfield site,-76.25609,40.04869,census_address
+Google Cedar Rapids,-91.71563,41.92195,census_address
+Meta Bowling Green,-83.63622,41.45827,census_address
+OpenAI Stargate Lordstown,-80.88329,41.14372,census_address
+QTS Cedar Rapids,-91.75108,41.90559,census_address
+OpenAI Stargate Abilene,-99.80091,32.49423,osm_address_approx
+Meta Prometheus,-82.80879,40.08117,osm_town
+Google Pryor (North),-95.33005,36.24117,osm_address
+Google Columbus,-83.004,39.86145,osm_address
+Google New Albany,-82.75404,40.07005,osm_address
+Colossus 1,-90.07334,35.0862,osm_address_approx
+CoreWeave Denton TX,-97.17472,33.21927,osm_address_approx
+QTS Richmond 1,-77.24749,37.48883,osm_address
+Amazon Madison Mega Site,-90.05102,32.58171,osm_address_approx
+Microsoft Goodyear,-112.3648,33.40899,osm_address
+Meta Temple,-97.36,31.12602,osm_address
+AWS New Albany,-82.73954,40.11581,osm_address
+Google Lincoln,-96.64578,40.90747,osm_address_approx
+QTS Richmond 2,-77.24006,37.48817,osm_address
+Google The Dalles,-121.20239,45.62539,osm_address_approx
+QTS Richmond 3,-77.25162,37.4805,osm_address
+Meta Cheyenne,-104.82025,41.13998,osm_town
+Meta Huntsville,-86.73357,34.89814,osm_town
+Microsoft Project Osmium,-93.76244,41.48332,osm_town
+Meta Eagle Mountain,-112.01198,40.30935,osm_town
+Meta Aiken,-81.84234,33.74166,osm_town
+Google Midlothian,-97.0508,32.43893,osm_address_approx
+Meta Los Lunas,-106.78383,34.83016,osm_address
+Google Arcola,-77.40831,39.00368,osm_town
+Google Papillion,-96.14374,41.13994,osm_address_approx
+Meta Gallatin,-86.44759,36.3883,osm_town
+AWS Berwick,-76.14353,41.08385,osm_address
+Microsoft SAT40,-98.49514,29.4246,osm_town
+Anthropic River Bend,-91.37634,30.78072,osm_town
+CoreWeave Muskogee OK,-95.38427,35.69692,osm_address
+Crusoe Abilene Expansion,-99.80091,32.49423,osm_address_approx
+Goodnight,-101.36274,35.10811,osm_town
+Meta Hyperion,-91.62679,32.46764,osm_town
+OpenAI Stargate Shackelford,-99.33076,32.70888,osm_county
+QTS Eagle Mountain,-112.03429,40.26889,osm_address_approx
+Google Mesa,-111.83146,33.4151,osm_town
+Google Kansas City East,-94.57814,39.1001,osm_town
+Google Storey County,-119.5158,39.45722,osm_county
+Anthropic Barber Lake,-100.86351,32.39303,osm_town
+OpenAI Stargate Michigan,-83.83857,42.12452,osm_town
+OpenAI Stargate Milam,-96.99817,30.76269,osm_county
+OpenAI Stargate New Mexico,-106.68658,31.87003,osm_town
+OpenAI Stargate Wisconsin,-87.86928,43.38855,osm_town

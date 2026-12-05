@@ -1,0 +1,80 @@
+name,epoch_cooling
+Meta Eagle Mountain,Dry cooler
+Meta Prometheus,Unknown
+OpenAI Stargate Abilene,Air-cooled chiller
+Anthropic River Bend,Unknown
+Colossus 2,Air-cooled chiller + Unknown
+Google Omaha,Evaporative cooling tower
+Meta Hyperion,Air-cooled chiller + Unknown
+Google Fort Wayne,Evaporative cooling tower
+Microsoft Fairwater Atlanta,Air-cooled chiller
+Google Council Bluffs (East),Evaporative cooling tower
+Meta Huntsville,Dry cooler
+Google Midlothian,Evaporative cooling tower
+Google Kansas City East,Evaporative cooling tower
+CoreWeave Denton TX,Air-cooled chiller
+Google Red Oak,Evaporative cooling tower + Air-cooled condenser
+Meta Montgomery,Air-cooled chiller
+STACK Infrastructure NVA02,Air-cooled chiller
+Microsoft-Nebius New Jersey,Air-cooled chiller
+Meta-QTS Hillsboro 2,Unknown
+OpenAI Stargate Shackelford,Unknown
+Google Storey County,Air-cooled chiller + Air-cooled condenser
+Google Arcola,Evaporative cooling tower
+CoreWeave Muskogee OK,Air-cooled chiller
+Microsoft SAT14,Air-cooled chiller
+Google Papillion,Evaporative cooling tower
+QTS Richmond 2,Unknown
+Microsoft Goodyear,Air-cooled chiller
+OpenAI Stargate Lordstown,Unknown
+Meta Bowling Green,Dry cooler
+Core42 Lake Mariner,Dry cooler
+CoreWeave Ellendale ND,Air-cooled chiller
+Google Mesa,Air-cooled chiller
+OpenAI Stargate Michigan,Unknown
+CoreWeave Lancaster Greenfield site,Unknown
+Anthropic Lake Mariner,Dry cooler
+Meta Sarpy,Unknown
+AWS New Albany,Unknown
+Microsoft SAT40,Air-cooled chiller
+Google New Albany,Evaporative cooling tower
+xAI QTS Atlanta,Unknown
+Meta Los Lunas,Unknown
+Colossus 1,Unknown
+Meta Rosemount,Air-cooled chiller
+OpenAI Stargate Wisconsin,Unknown
+Meta Jeffersonville,Air-cooled chiller
+Google Cedar Rapids,Evaporative cooling tower
+Google Lancaster,Evaporative cooling tower
+Meta Aiken,Unknown
+Meta Cheyenne,Unknown
+Anthropic-Amazon New Carlisle,Unknown
+Microsoft Project Osmium,Air-cooled chiller
+CoreWeave Chester VA,Unknown
+QTS Eagle Mountain,Unknown
+OpenAI Stargate New Mexico,Unknown
+Google Lincoln,Evaporative cooling tower
+Stream Phoenix,Air-cooled chiller
+Meta Gallatin,Air-cooled condenser
+Google Pryor (North),Evaporative cooling tower
+Google Columbus,Evaporative cooling tower
+Amazon Ridgeland,Unknown
+Anthropic Barber Lake,Air-cooled chiller
+CoreWeave Dalton 1 & 2,Air-cooled chiller
+Google Bristow,Evaporative cooling tower
+Coreweave Helios,Air-cooled chiller
+QTS Cedar Rapids,Air-cooled chiller
+QTS Richmond 1,Unknown
+Anthropic Abernathy,Unknown
+Google The Dalles,Evaporative cooling tower
+Goodnight,Unknown
+Amazon Madison Mega Site,Unknown
+AWS Berwick,Unknown
+CoreWeave Marble NC,Air-cooled chiller
+Meta Kuna,Air-cooled condenser
+Vantage TX1,Air-cooled chiller
+QTS Richmond 3,Unknown
+Meta Temple,Air-cooled condenser
+Crusoe Abilene Expansion,Unknown
+Microsoft Fairwater Wisconsin,Air-cooled condenser
+OpenAI Stargate Milam,Unknown
