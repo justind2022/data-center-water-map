@@ -1,0 +1,35 @@
+export const fmtNum = (v: number, digits = 0) => v.toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: digits });
+
+/** Gallons per year -> million gallons per day, one decimal (two below 1). */
+export function mgd(galPerYear: number): string {
+  const v = galPerYear / 365 / 1e6;
+  if (v === 0) return '0';
+  if (v < 0.01) return '<0.01';
+  return fmtNum(v, v < 1 ? 2 : 1);
+}
+export function galYr(gal: number): string {
+  if (gal >= 1e9) return `${fmtNum(gal / 1e9, 2)} billion gal/yr`;
+  if (gal >= 1e6) return `${fmtNum(gal / 1e6, gal < 1e7 ? 1 : 0)} million gal/yr`;
+  return `${fmtNum(gal)} gal/yr`;
+}
+export function galMonth(gal: number): string {
+  if (gal >= 1e9) return `${fmtNum(gal / 1e9, 1)} billion gal`;
+  if (gal >= 1e6) return `${fmtNum(gal / 1e6, 0)} million gal`;
+  return `${fmtNum(gal)} gal`;
+}
+export function pct(v: number | null | undefined): string {
+  if (v == null || v < 0) return 'n/a';
+  if (v === 0) return '0%';
+  if (v < 0.001) return '<0.001%';
+  if (v < 0.01) return `${v.toFixed(3)}%`;
+  if (v < 1) return `${v.toFixed(2)}%`;
+  return `${v.toFixed(1)}%`;
+}
+export const mw = (v: number) => `${fmtNum(v)} MW`;
+export const sui = (v: number | null | undefined) => (v == null || v < 0 ? 'n/a' : v.toFixed(2));
+/** Domestic use 82 gal/person/day: Dieter et al. 2018, USGS Circular 1441 (2015 estimate). */
+export const GAL_PER_PERSON_DAY = 82;
+export function people(galPerYear: number): string {
+  const n = galPerYear / 365 / GAL_PER_PERSON_DAY;
+  return n >= 1e6 ? `${fmtNum(n / 1e6, 1)} million people` : `${fmtNum(n)} people`;
+}

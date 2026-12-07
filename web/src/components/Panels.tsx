@@ -1,0 +1,129 @@
+import type { Dataset, Site, WatershedProps } from '../data/types';
+import type { AppState, Drop } from '../state/url';
+import { MONTHS, peak, DRY_LOW_MEASURED_L_PER_KWH, type WaterResult } from '../model/water';
+import { DROP_RATE } from '../model/analysis';
+import { galYr, mgd, mw as fmw, pct, sui as fsui, fmtNum, people, galMonth } from '../util/format';
+import { ShareBars, SuiLines, ShapeBars } from './charts';
+import { LABEL_COLOR } from '../model/colors';
+
+const TIER_TEXT: Record<number, string> = {
+  1: 'Verified: the operator reports water for these buildings',
+  2: 'Operator-measured rate applied to Epoch IT power',
+  3: 'Cooling evidence + published rate (EPRI)',
+  4: 'Generic: US-average rate (planned site, design not published)',
+};
+
+function monthsAtRisk(ws: WatershedProps | undefined, r: WaterResult, thresh: number) {
+  let n = 0;
+  for (let m = 0; m < 12; m++) { const s = ws?.sui[m]; const p = r.pct[m]; if ((s != null && s >= 0.5) || (p != null && p >= thresh)) n++; }
+  return n;
+}
+
+export function SitePanel({ site, r, ds, state, onClose, onZoom }: { site: Site; r: WaterResult; ds: Dataset; state: AppState; onClose: () => void; onZoom: () => void }) {
+  const p = site.p; const ws = ds.wsByHuc8.get(p.huc8); const pk = peak(r.pct); const m = state.month;
+  const operating = r.mw > 0;
+  return (
+    <div>
+      <div className="row"><h2 className="grow" style={{ margin: 0 }}>{p.name}</h2><button className="small" onClick={onZoom}>Zoom</button><button className="small" onClick={onClose}>Close</button></div>
+      <div className="muted small" style={{ margin: '2px 0 8px' }}>{p.owner?.replace(' #confident', '') ?? 'Owner not published'}{p.address ? ` · ${p.address}` : ''}</div>
+      <div style={{ marginBottom: 8 }}>
+        <span className="badge"><span className="swatch" style={{ background: LABEL_COLOR[p.cooling_label] }} />{p.cooling_label}</span>
+        <span className="badge">{operating ? 'Operating' : 'Planned'}</span>
+        {r.basis === 'reported' ? <span className="badge ok">Verified: operator-reported water</span> : <span className="badge est">Estimated</span>}
+        <span className="badge tier">Tier {p.evidence_tier}</span>
+      </div>
+      <div className="tiles" style={{ gridTemplateColumns: '1fr 1fr', margin: '6px 0 10px' }}>
+        <div className="tile"><div className="label">On-site water</div><div className="value">{mgd(r.directGalYr)}</div><div className="sub">million gal/day · {galYr(r.directGalYr)}</div></div>
+        <div className="tile"><div className="label">Peak share of typical flow</div><div className="value">{pk.value >= 0 ? pct(pk.value) : 'n/a'}</div><div className="sub" title="Months in which the watershed's typical stress index is at least 0.5 or this site's share of typical flow is at least the risk threshold">{pk.month >= 0 ? `in ${MONTHS[pk.month]}` : ''} · {monthsAtRisk(ws, r, state.thresh)} months at risk (stress ≥ 0.5 or share ≥ {pct(state.thresh)})</div></div>
+        <div className="tile"><div className="label">IT power</div><div className="value">{fmtNum(r.mw)} MW</div><div className="sub">planned {fmtNum(p.mw_planned)} MW{p.planned_by ? ` by ${p.planned_by}` : ''}</div></div>
+        <div className="tile"><div className="label">Indirect water (power plants)</div><div className="value">{mgd(r.indirectGalYr)}</div><div className="sub">million gal/day, off-site</div></div>
+      </div>
+      {p.cooling_label === 'Dry' && p.evidence_tier === 3 && r.basis === 'estimated' && (state.cooling === 'default' || state.cooling === 'evidenced') && r.wue > DRY_LOW_MEASURED_L_PER_KWH && (
+        <div className="todo" style={{ background: '#eef4fb', borderColor: '#cfe0f5', color: '#163f7a', marginBottom: 10 }}>
+          Upper bound. This estimate uses EPRI’s published dry-cooling rate ({r.wue} L/kWh). The lowest operator-verified dry site (Google Storey County, 2025) measured {DRY_LOW_MEASURED_L_PER_KWH} L/kWh; at that rate this site would use {mgd(r.directGalYr * DRY_LOW_MEASURED_L_PER_KWH / r.wue)} million gal/day and peak at {pct(pk.value * DRY_LOW_MEASURED_L_PER_KWH / r.wue)} of typical flow. Sealed closed-loop designs can be lower still.
+        </div>
+      )}
+      <h3>Share of typical monthly streamflow</h3>
+      <ShareBars pct={r.pct} month={m} />
+      <h3 style={{ marginTop: 10 }}>Watershed stress index, typical vs with this site</h3>
+      <SuiLines before={ws?.sui ?? []} after={r.newSui} month={m} />
+      {r.seasonalShape && <><h3 style={{ marginTop: 10 }}>Seasonal model: relative monthly water use</h3><ShapeBars shape={r.seasonalShape} /><div className="hint">Annual total unchanged; months redistributed by local climate (see About).</div></>}
+      <h3 style={{ marginTop: 12 }}>This month ({MONTHS[m]})</h3>
+      <dl className="kv">
+        <dt>Water used</dt><dd>{galMonth(r.monthlyGal[m])}</dd>
+        <dt>Typical flow</dt><dd>{ws?.median_flow_gal[m] ? galMonth(ws.median_flow_gal[m] as number) : 'n/a'}</dd>
+        <dt>Stress index</dt><dd>{fsui(ws?.sui[m])} typical → {fsui(r.newSui[m])} with this site</dd>
+      </dl>
+      <h3 style={{ marginTop: 12 }}>Evidence</h3>
+      <dl className="kv">
+        <dt>Evidence tier</dt><dd>{p.evidence_tier}: {TIER_TEXT[p.evidence_tier]}</dd>
+        <dt>Water rate</dt><dd>{r.wue} L per kWh of IT energy{state.cooling !== 'default' && state.cooling !== 'evidenced' ? ' (scenario rate)' : ''}</dd>
+        {p.rate_basis && <><dt>Rate basis</dt><dd>{p.rate_basis}{p.rate_source && <> · <a href={p.rate_source} target="_blank" rel="noreferrer">source</a></>}</dd></>}
+        <dt>Cooling (Epoch)</dt><dd>{p.epoch_cooling}</dd>
+        {p.reported_gal_yr != null && <><dt>Operator report</dt><dd>{galYr(p.reported_gal_yr)} in {p.reported_year} ({p.reported_location}); {p.reported_scope}{p.reported_is_context ? ' — shown as context only' : ''}{p.reported_source && <> · <a href={p.reported_source} target="_blank" rel="noreferrer">source</a></>}</dd></>}
+        <dt>Utilization</dt><dd>{ds.constants.utilization * 100}% of IT power (LBNL 2024)</dd>
+        <dt>Watershed</dt><dd>{ws?.outlet_name} (HUC8 {p.huc8}), {fmtNum(ws?.upstream_km2 ?? 0)} km² upstream</dd>
+        <dt>Location</dt><dd>{p.geocode_method.replace(/_/g, ' ')}</dd>
+        {p.users && <><dt>Users</dt><dd>{p.users.replace(/ #confident/g, '')}</dd></>}
+      </dl>
+    </div>
+  );
+}
+
+export function DropPanel({ drop, r, ws, ds, state, drops, onChange, onRemove, onClose, onSelect }: {
+  drop: Drop; r: WaterResult; ws: WatershedProps | undefined; ds: Dataset; state: AppState;
+  drops: { d: Drop; r: WaterResult; ws: WatershedProps | undefined }[];
+  onChange: (p: Partial<Drop>) => void; onRemove: () => void; onClose: () => void; onSelect: (id: string) => void;
+}) {
+  const m = state.month; const pk = peak(r.pct); const pkSui = peak(r.newSui);
+  const coolName = (c: Drop['cool']) => (c === 'evap' ? 'Evaporative' : c === 'dry' ? 'Dry / closed-loop' : 'US average');
+  return (
+    <div>
+      <div className="row"><h2 className="grow" style={{ margin: 0 }}>Hypothetical data center</h2><button className="small" onClick={onRemove}>Remove</button><button className="small" onClick={onClose}>Close</button></div>
+      <div className="muted small" style={{ margin: '2px 0 8px' }}>{ws ? `${ws.outlet_name} watershed (HUC8 ${ws.huc8})` : 'Outside the mapped watersheds'} · {drop.lat.toFixed(3)}, {drop.lon.toFixed(3)} · drag the marker to move</div>
+      <div className="card" style={{ marginBottom: 10 }}>
+        <div className="row"><span className="grow">IT power: <b>{fmtNum(drop.mw)} MW</b></span>{ds.constants.size_presets_mw.map(v => <button key={v} className={`small${drop.mw === v ? ' on' : ''}`} onClick={() => onChange({ mw: v })}>{v}</button>)}</div>
+        <input type="range" min={10} max={2000} step={10} value={drop.mw} onChange={e => onChange({ mw: +e.target.value })} />
+        <div className="row"><span className="grow">Cooling</span>{(['dry', 'avg', 'evap'] as const).map(c => <button key={c} className={`small${drop.cool === c ? ' on' : ''}`} onClick={() => onChange({ cool: c })}>{coolName(c)} · {DROP_RATE(ds, c)} L/kWh</button>)}</div>
+      </div>
+      <div className="tiles" style={{ gridTemplateColumns: '1fr 1fr', margin: '6px 0 10px' }}>
+        <div className="tile"><div className="label">On-site water</div><div className="value">{mgd(r.directGalYr)}</div><div className="sub">million gal/day · {galYr(r.directGalYr)} · about {people(r.directGalYr)}</div></div>
+        <div className="tile"><div className="label">Peak share of typical flow</div><div className="value">{ws && pk.value >= 0 ? pct(pk.value) : 'n/a'}</div><div className="sub">{ws && pk.value >= 0 ? `in ${MONTHS[pk.month]}` : 'no streamflow data for this watershed'}</div></div>
+        <div className="tile"><div className="label">Stress this month ({MONTHS[m]})</div><div className="value">{fsui(ws?.sui[m])} → {fsui(r.newSui[m])}</div><div className="sub">typical → with this site{pkSui.value >= 0 ? ` · peak ${fsui(pkSui.value)} in ${MONTHS[pkSui.month]}` : ''}</div></div>
+        <div className="tile"><div className="label">Indirect water</div><div className="value">{mgd(r.indirectGalYr)}</div><div className="sub">million gal/day at power plants</div></div>
+      </div>
+      <h3>Share of typical monthly streamflow</h3>
+      <ShareBars pct={r.pct} month={m} />
+      <h3 style={{ marginTop: 10 }}>Watershed stress index, typical vs with this site</h3>
+      <SuiLines before={ws?.sui ?? []} after={r.newSui} month={m} />
+      {r.seasonalShape && <><h3 style={{ marginTop: 10 }}>Seasonal model: relative monthly water use</h3><ShapeBars shape={r.seasonalShape} /></>}
+      {drops.length > 1 && <>
+        <h3 style={{ marginTop: 12 }}>Compare your data centers</h3>
+        <table className="data"><thead><tr><th>Watershed</th><th className="num">MW</th><th>Cooling</th><th className="num">Water</th><th className="num">Peak share</th><th className="num">Peak stress</th></tr></thead>
+          <tbody>{drops.map(x => { const k = peak(x.r.pct), ks = peak(x.r.newSui); return (
+            <tr key={x.d.id} style={{ cursor: 'pointer', fontWeight: x.d.id === drop.id ? 600 : 400 }} onClick={() => onSelect(x.d.id)}>
+              <td>{x.ws?.outlet_name ?? 'n/a'}</td><td className="num">{fmtNum(x.d.mw)}</td><td>{coolName(x.d.cool)}</td><td className="num">{mgd(x.r.directGalYr)}</td><td className="num">{x.ws && k.value >= 0 ? `${pct(k.value)} ${MONTHS[k.month]}` : 'n/a'}</td><td className="num">{x.ws && ks.value >= 0 ? `${fsui(ks.value)} ${MONTHS[ks.month]}` : 'n/a'}</td>
+            </tr>); })}</tbody></table>
+        <div className="hint">Water in million gal/day. Peak share = highest month of on-site water as a share of typical monthly flow.</div>
+      </>}
+      <div className="hint" style={{ marginTop: 10 }}>Estimate = IT power × {ds.constants.utilization * 100}% utilization × rate. Shows exposure in the watershed the point falls in, not measured harm; many sites buy utility water or pump groundwater.</div>
+    </div>
+  );
+}
+
+export function EmptyPanel({ ds, n }: { ds: Dataset; n: number }) {
+  return (
+    <div>
+      <h2>Data center water analysis</h2>
+      <p className="muted">The {ds.sites.length} largest US AI data centers (Epoch AI) on monthly watershed water stress (USGS, typical month 2010–2020). {n} sites shown.</p>
+      <ul className="small muted" style={{ paddingLeft: 18 }}>
+        <li>Click a watershed for stress and typical flow; click a site for its water, evidence, and share of flow.</li>
+        <li>Move the month slider or press Play to see a year of stress.</li>
+        <li>Use <b>Drop a data center</b> to place a hypothetical site anywhere; drop two to compare.</li>
+        <li>Switch the layer to <b>Your data center</b> to see every watershed colored by its impact.</li>
+      </ul>
+      <p className="hint">Marker size = IT power. Fill color = cooling design. Dark ring = operator-reported water. Dashed hollow = planned, not yet operating.</p>
+    </div>
+  );
+}
+export { fmw };

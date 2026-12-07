@@ -1,0 +1,46 @@
+export type Monthly = (number | null)[]; // 12 values, January first
+
+export interface SiteProps {
+  id: string; name: string; owner: string | null; users: string | null; address: string | null;
+  status: 'operating' | 'planned';
+  mw_current: number; mw_planned: number; planned_by: string | null;
+  huc8: string; geocode_method: string;
+  epoch_cooling: string; cooling_class: string; wue_l_per_kwh: number;
+  rate_basis: string | null; rate_source: string | null;
+  direct_gal_yr_current: number; direct_gal_yr_planned: number;
+  indirect_gal_yr_current: number; indirect_gal_yr_planned: number;
+  pct_flow_current: Monthly | null; pct_flow_planned: Monthly | null;
+  cooling_label: 'Evaporative' | 'Dry' | 'Hybrid' | 'Not published';
+  evidence_tier: 1 | 2 | 3 | 4;
+  wue_class_l_per_kwh: number; verified: boolean; reported_is_context: boolean;
+  water_basis: 'reported' | 'estimated'; shown_gal_yr: number; pct_flow_shown: Monthly | null;
+  reported_gal_yr: number | null; reported_year: number | null; reported_location: string | null;
+  reported_scope: string | null; reported_source: string | null; pct_flow_reported: Monthly | null;
+}
+export interface Site { p: SiteProps; lon: number; lat: number }
+
+export interface WatershedProps {
+  huc8: string; outlet_name: string; upstream_km2: number; sui: Monthly; median_flow_gal: Monthly;
+}
+export interface WatershedFeature { type: 'Feature'; properties: WatershedProps; geometry: GeoJSON.Polygon | GeoJSON.MultiPolygon }
+export interface WatershedCollection { type: 'FeatureCollection'; features: WatershedFeature[] }
+
+export interface Constants {
+  wue_low_l_per_kwh: number; wue_typical_l_per_kwh: number; wue_high_l_per_kwh: number;
+  indirect_gal_per_kwh: number; utilization: number; size_presets_mw: number[];
+  liters_per_gallon: number; wue_google_evap_pooled_l_per_kwh: number;
+}
+export interface YearlyPower { years: number[]; sites: Record<string, number[]>; total_mw: number[] }
+
+export interface SiteClimate { twb: number[]; tdb: number[]; f_hot: number[]; elev_m?: number }
+export interface GridCell { lat: number; lon: number; twb: number[]; tdb: number[] }
+export interface Climate {
+  source: string; period: string; threshold_c: number; grid_step_deg: number;
+  sites: Record<string, SiteClimate>; grid: GridCell[];
+}
+
+export interface Dataset {
+  sites: Site[]; siteById: Map<string, Site>;
+  watersheds: WatershedCollection; wsByHuc8: Map<string, WatershedProps>;
+  constants: Constants; yearly: YearlyPower; climate: Climate | null;
+}

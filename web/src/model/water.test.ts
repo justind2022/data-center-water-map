@@ -1,0 +1,79 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { buildDataset } from '../data/load';
+import { waterFor, dropWater, peak, type Scenario, DEFAULT_SCENARIO } from './water';
+
+const P = resolve(__dirname, '../../../data/processed');
+const rd = (f: string) => JSON.parse(readFileSync(resolve(P, f), 'utf8'));
+const ds = buildDataset({ sitesFc: rd('data_centers.geojson'), watersheds: rd('watersheds.geojson'),
+  constants: rd('constants.json'), yearly: rd('yearly_power.json'), climate: null });
+
+const totalMgd = (sc: Scenario) => ds.sites.reduce((a, s) => a + waterFor(s, sc, ds).directGalYr, 0) / 365 / 1e6;
+const indirectMgd = (sc: Scenario) => ds.sites.reduce((a, s) => a + waterFor(s, sc, ds).indirectGalYr, 0) / 365 / 1e6;
+const sc = (o: Partial<Scenario>): Scenario => ({ ...DEFAULT_SCENARIO, ...o });
+
+describe('methods-doc results table (million gal/day)', () => {
+  it('default view: reported for 10 verified sites + estimates = 22.4', () => expect(totalMgd(sc({}))).toBeCloseTo(22.4, 0));
+  it('verified sites alone = 7.4', () => {
+    const v = ds.sites.filter(s => s.p.verified);
+    expect(v.length).toBe(10);
+    expect(v.reduce((a, s) => a + waterFor(s, sc({}), ds).directGalYr, 0) / 365 / 1e6).toBeCloseTo(7.4, 0);
+  });
+  it('each site’s own cooling, estimated: 26.5 current / 52.8 planned', () => {
+    expect(totalMgd(sc({ cooling: 'evidenced' }))).toBeCloseTo(26.5, 0);
+    expect(totalMgd(sc({ cooling: 'evidenced', power: 'planned' }))).toBeCloseTo(52.8, 0);
+  });
+  it('all dry: 8.5 / 21.9', () => {
+    expect(totalMgd(sc({ cooling: 'dry' }))).toBeCloseTo(8.5, 0);
+    expect(totalMgd(sc({ cooling: 'dry', power: 'planned' }))).toBeCloseTo(21.9, 0);
+  });
+  it('all US average: 15.3 / 39.4', () => {
+    expect(totalMgd(sc({ cooling: 'avg' }))).toBeCloseTo(15.3, 0);
+    expect(totalMgd(sc({ cooling: 'avg', power: 'planned' }))).toBeCloseTo(39.4, 0);
+  });
+  it('all evaporative: 118.9 / 306.6', () => {
+    expect(totalMgd(sc({ cooling: 'evap' }))).toBeCloseTo(118.9, 0);
+    expect(totalMgd(sc({ cooling: 'evap', power: 'planned' }))).toBeCloseTo(306.6, 0);
+  });
+  it('indirect water: ~193 current / ~497 planned', () => {
+    expect(indirectMgd(sc({}))).toBeCloseTo(193, -1);
+    expect(indirectMgd(sc({ power: 'planned' }))).toBeCloseTo(497, -1);
+  });
+  it('IT power totals 13,395 current / 34,539 planned', () => {
+    expect(Math.round(ds.sites.reduce((a, s) => a + s.p.mw_current, 0))).toBe(13395);
+    expect(Math.round(ds.sites.reduce((a, s) => a + s.p.mw_planned, 0))).toBe(34539);
+  });
+});
+
+describe('worked example: 100 MW at 50% utilization', () => {
+  const c = ds.constants;
+  it('direct 23 / 42 / 324 million gal/yr; indirect 526', () => {
+    expect(dropWater(100, c.wue_low_l_per_kwh, c.utilization, undefined, c, null).directGalYr / 1e6).toBeCloseTo(23.1, 0);
+    expect(dropWater(100, c.wue_typical_l_per_kwh, c.utilization, undefined, c, null).directGalYr / 1e6).toBeCloseTo(41.7, 0);
+    expect(dropWater(100, c.wue_high_l_per_kwh, c.utilization, undefined, c, null).directGalYr / 1e6).toBeCloseTo(324, 0);
+    expect(dropWater(100, c.wue_high_l_per_kwh, c.utilization, undefined, c, null).indirectGalYr / 1e6).toBeCloseTo(525.6, 0);
+  });
+});
+
+describe('per-site shares reproduce the processed file and the methods doc', () => {
+  it('estimated pct equals pct_flow_current for every operating site', () => {
+    for (const s of ds.sites) {
+      if (!s.p.pct_flow_current) continue;
+      const r = waterFor(s, sc({ cooling: 'evidenced' }), ds);
+      s.p.pct_flow_current.forEach((v, m) => { if (v != null) expect(r.pct[m]).toBeCloseTo(v, 3); });
+    }
+  });
+  it('largest peak shares: Helios 1.9% Aug, Abilene 1.7% Nov', () => {
+    const r1 = peak(waterFor(ds.siteById.get('coreweave_helios')!, sc({}), ds).pct);
+    const r2 = peak(waterFor(ds.siteById.get('openai_stargate_abilene')!, sc({}), ds).pct);
+    expect(r1.value).toBeCloseTo(1.9, 1); expect(r1.month).toBe(7);
+    expect(r2.value).toBeCloseTo(1.7, 1); expect(r2.month).toBe(10);
+  });
+  it('year slider totals match yearly_power.json', () => {
+    ds.yearly.years.forEach((y, k) => {
+      const tot = ds.sites.reduce((a, s) => a + waterFor(s, sc({ power: 'year', year: y }), ds).mw, 0);
+      expect(Math.round(tot)).toBe(ds.yearly.total_mw[k]);
+    });
+  });
+});
