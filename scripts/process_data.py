@@ -255,7 +255,7 @@ def stage_final():
         vals = [d[d.Date <= day]["IT power (MW)"].iloc[-1] if (d.Date <= day).any() else 0.0 for day in days25]
         return float(np.nanmean(vals))
     sites["reported_gal_yr"] = sites.name.map(meas.consumption_mgal) * 1e6
-    sites["reported_year"] = np.where(sites.reported_gal_yr.notna(), 2025, np.nan)
+    sites["reported_year"] = sites.name.map(meas.year)  # year of the operator figure (2025 for Google/Meta, 2026 for SpaceX)
     sites["reported_location"] = sites.name.map(meas.reported_location)
     sites["reported_scope"] = sites.name.map(meas.scope)
     sites["reported_source"] = sites.name.map(meas.source_url)
@@ -266,6 +266,8 @@ def stage_final():
             continue  # (Meta Prometheus is calibrate=False: one partial year, keeps the operator fleet rate)
         mw_ref = sites.loc[sites.name == name, "mw_current"].iloc[0] if meas.loc[name, "power_basis"] == "current" else mw_2025(name)
         kwh25 = mw_ref * 1000 * 8760 * c["utilization"]
+        if kwh25 <= 0:
+            raise SystemExit(f"calibrate=True for {name} but its reference IT power is 0; fix measured_water_2025.csv")
         rate = meas.loc[name, "consumption_mgal"] * 1e6 * c["liters_per_gallon"] / kwh25
         i = sites.name == name
         sites.loc[i, "wue_l_per_kwh"] = round(rate, 3)
@@ -277,6 +279,8 @@ def stage_final():
     cal = meas[meas.calibrate.astype(bool) & (meas.operator == "Google")]
     cal = cal[cal.index.isin(sites.loc[sites.cooling_class == "evaporative_calibrated", "name"])]
     kwh = sum(mw_2025(n) * 1000 * 8760 * c["utilization"] for n in cal.index)
+    if kwh <= 0:
+        raise SystemExit("no calibrated Google evaporative site with 2025 power; cannot pool a rate")
     pooled = round(cal.consumption_mgal.sum() * 1e6 * c["liters_per_gallon"] / kwh, 2)
     CONSTANTS["wue_google_evap_pooled_l_per_kwh"] = pooled
     g = sites.owner.fillna("").str.startswith("Google") & (sites.cooling_class == "evaporative")
@@ -354,7 +358,7 @@ def stage_final():
     for _, s in sites.iterrows():
         props = {k: (None if isinstance(s[k], float) and np.isnan(s[k]) else s[k]) for k in keep}
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [s.lon, s.lat]}, "properties": props})
-    json.dump({"type": "FeatureCollection", "features": feats}, open(OUT / "data_centers.geojson", "w"), default=float)
+    json.dump({"type": "FeatureCollection", "features": feats}, open(OUT / "data_centers.geojson", "w"), default=float, allow_nan=False)
 
     h8 = pd.concat([gpd.read_file(p) for p in sorted(WORK.glob("geom_*.geojson"))], ignore_index=True)
     h8 = h8[h8.huc8.isin(hydro)]
@@ -365,9 +369,9 @@ def stage_final():
         wfeats.append({"type": "Feature", "geometry": shapely.geometry.mapping(w.geometry), "properties": {
             "huc8": w.huc8, "outlet_name": hy["outlet_name"], "upstream_km2": hy["upstream_km2"],
             "sui": hy["sui"], "median_flow_gal": hy["median_flow_gal"]}})
-    json.dump({"type": "FeatureCollection", "features": wfeats}, open(OUT / "watersheds.geojson", "w"), separators=(",", ":"))
+    json.dump({"type": "FeatureCollection", "features": wfeats}, open(OUT / "watersheds.geojson", "w"), separators=(",", ":"), allow_nan=False)
 
-    json.dump({k: v for k, v in CONSTANTS.items() if k != "gallons_per_m3"}, open(OUT / "constants.json", "w"), indent=2)
+    json.dump({k: v for k, v in CONSTANTS.items() if k != "gallons_per_m3"}, open(OUT / "constants.json", "w"), indent=2, allow_nan=False)
     print(f"final: {len(feats)} sites written ({unmatched} outside the lower 48 dropped), {len(wfeats)} watersheds")
 
 
