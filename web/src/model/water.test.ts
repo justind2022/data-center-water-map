@@ -77,3 +77,31 @@ describe('per-site shares reproduce the processed file and the methods doc', () 
     });
   });
 });
+
+describe('map dots: size by water, color by scenario', async () => {
+  const { waterRadius } = await import('./colors');
+  const { shownCooling, dotWaterGalYr } = await import('./water');
+  it('circle area is proportional to water (10 px at 1 million gal/day, 3 px floor)', () => {
+    expect(waterRadius(365e6)).toBeCloseTo(10, 6);
+    expect(waterRadius(4 * 365e6)).toBeCloseTo(20, 6);
+    expect(waterRadius(0)).toBe(3);
+  });
+  it('Google Pryor draws bigger than Colossus 2 in the default view (more water, less power)', () => {
+    const size = (id: string) => { const s = ds.siteById.get(id)!; return waterRadius(dotWaterGalYr(s, waterFor(s, sc({}), ds), ds.constants)); };
+    expect(ds.siteById.get('colossus_2')!.p.mw_current).toBeGreaterThan(ds.siteById.get('google_pryor_north')!.p.mw_current);
+    expect(size('google_pryor_north')).toBeGreaterThan(size('colossus_2'));
+  });
+  it('planned sites are sized by their water at planned power', () => {
+    const s = ds.sites.find(x => x.p.mw_current === 0)!; const r = waterFor(s, sc({}), ds);
+    const expected = s.p.mw_planned * 1000 * 8760 * ds.constants.utilization * r.wue / ds.constants.liters_per_gallon;
+    expect(dotWaterGalYr(s, r, ds.constants)).toBeCloseTo(expected, 0);
+  });
+  it('an all-X scenario colors every site X; own-cooling views keep each label', () => {
+    for (const s of ds.sites) {
+      expect(shownCooling(s, 'evap')).toBe('Evaporative');
+      expect(shownCooling(s, 'dry')).toBe('Dry');
+      expect(shownCooling(s, 'avg')).toBe('US average');
+      expect(shownCooling(s, 'default')).toBe(s.p.cooling_label);
+    }
+  });
+});

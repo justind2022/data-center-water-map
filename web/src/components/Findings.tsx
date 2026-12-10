@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import type { Dataset } from '../data/types';
 import { allResults, buildout, evapShare, flowSeasonality, minFlowMonthHist, scatterData } from '../model/analysis';
 import { MONTHS, peak, seasonalKind, distribute, type Scenario } from '../model/water';
@@ -10,9 +10,8 @@ import { BuildoutLines, MonthHist, PairedBars, PeakScatter, ScenarioBars, Segmen
 const SRC_METHODS = 'Epoch AI (2026) sites and IT power; USGS NWAA monthly streamflow and stress, water years 2010–2020; rates from EPRI 2025, LBNL 2024 and operator reports (Google, Meta, AWS, SpaceX). Computed live by this tool from data/processed.';
 
 export default function Findings({ ds, fig }: { ds: Dataset; fig?: string | null }) {
-  const [seasonal, setSeasonal] = useState(false);
   const only = (id: string) => !fig || fig === id;
-  const sc = (o: Partial<Scenario>): Scenario => ({ cooling: 'default', power: 'current', year: 2026, seasonal, ...o });
+  const sc = (o: Partial<Scenario>): Scenario => ({ cooling: 'default', power: 'current', year: 2026, seasonal: false, ...o });
   const R = useMemo(() => ({
     def: allResults(ds, sc({})), evid: allResults(ds, sc({ cooling: 'evidenced' })), evidP: allResults(ds, sc({ cooling: 'evidenced', power: 'planned' })),
     dry: allResults(ds, sc({ cooling: 'dry' })), dryP: allResults(ds, sc({ cooling: 'dry', power: 'planned' })),
@@ -20,14 +19,14 @@ export default function Findings({ ds, fig }: { ds: Dataset; fig?: string | null
     evap: allResults(ds, sc({ cooling: 'evap' })), evapP: allResults(ds, sc({ cooling: 'evap', power: 'planned' })),
     flat: allResults(ds, { cooling: 'default', power: 'current', year: 2026, seasonal: false }),
     seas: ds.climate ? allResults(ds, { cooling: 'default', power: 'current', year: 2026, seasonal: true }) : null,
-  }), [ds, seasonal]); // eslint-disable-line react-hooks/exhaustive-deps
+  }), [ds]); // eslint-disable-line react-hooks/exhaustive-deps
   const sum = (m: Map<string, { directGalYr: number; indirectGalYr: number }>, k: 'directGalYr' | 'indirectGalYr') => [...m.values()].reduce((a, r) => a + r[k], 0) / 365 / 1e6;
   const rows = [
-    { name: 'Reported where published, else estimated', current: sum(R.def, 'directGalYr'), planned: null },
-    { name: 'Each site’s own cooling, all estimated', current: sum(R.evid, 'directGalYr'), planned: sum(R.evidP, 'directGalYr') },
-    { name: 'All dry / closed-loop (0.2 L/kWh)', current: sum(R.dry, 'directGalYr'), planned: sum(R.dryP, 'directGalYr') },
+    { name: 'Best estimate (reported where available)', current: sum(R.def, 'directGalYr'), planned: null },
+    { name: 'Best estimate, modeled for every site', current: sum(R.evid, 'directGalYr'), planned: sum(R.evidP, 'directGalYr') },
+    { name: 'All dry-cooled (0.2 L/kWh)', current: sum(R.dry, 'directGalYr'), planned: sum(R.dryP, 'directGalYr') },
     { name: 'All at US average (0.36 L/kWh)', current: sum(R.avg, 'directGalYr'), planned: sum(R.avgP, 'directGalYr') },
-    { name: 'All evaporative (2.8 L/kWh)', current: sum(R.evap, 'directGalYr'), planned: sum(R.evapP, 'directGalYr') },
+    { name: 'All evaporative (2.8 L/kWh), worst case', current: sum(R.evap, 'directGalYr'), planned: sum(R.evapP, 'directGalYr') },
     { name: 'Indirect water at power plants (any cooling)', current: sum(R.evid, 'indirectGalYr'), planned: sum(R.evidP, 'indirectGalYr') },
   ];
   const es = evapShare(ds, R.evid);
@@ -96,10 +95,11 @@ export default function Findings({ ds, fig }: { ds: Dataset; fig?: string | null
       </Figure>}
 
       {only('fig5-seasonal') && R.seas && seasonalRows.length > 0 && (
-        <Figure id="fig5-seasonal" title="Figure 5. Seasonal water use moves the peak: flat annual rate vs climate-driven monthly rate, evaporative and hybrid sites (top 12)" source="Seasonal shape: Li et al. 2023 (wet-bulb cubic) on ERA5 monthly wet-bulb normals (Open-Meteo), water years 2010–2020; annual totals unchanged."
-          extra={<label className="small muted"><input type="checkbox" checked={seasonal} onChange={e => setSeasonal(e.target.checked)} /> apply seasonal model to all figures</label>}>
+        <Figure id="fig5-seasonal" title="Figure 5 (exploratory). If water use followed the seasons: flat annual rate vs climate-driven monthly rate, evaporative and hybrid sites (top 12)" source="Seasonal shape: Li et al. 2023 (wet-bulb cubic) on ERA5 monthly wet-bulb normals (Open-Meteo), water years 2010–2020; annual totals unchanged."
+          >
           <PairedBars rows={seasonalRows} aName="Flat annual rate" bName="Seasonal model" height={360} />
           <div className="hint">Median of the {seasonalAll.length} evaporative and hybrid operating sites: peak-month share rises {fmtNum((medianRise - 1) * 100)}% with the seasonal model. {seasonalRows[0]?.name}: peak month {MONTHS[seasonalRows[0]?.am ?? 0]} → {MONTHS[seasonalRows[0]?.bm ?? 0]}, {pct(seasonalRows[0]?.a ?? 0)} → {pct(seasonalRows[0]?.b ?? 0)}. Robustness: with the curve’s winter floor raised from 0.01 to 1.0 L/kWh the median rise is {fmtNum((medianRiseHighFloor - 1) * 100)}%.</div>
+          <div className="hint" style={{ marginTop: 6 }}><b>Exploratory, not used anywhere else in the tool.</b> The evaporative curve (Li et al. 2023, arXiv:2304.03271v1) was fitted to one cooling tower and is applied here to monthly averages. The hybrid sites’ shape uses a 24 °C hot-hour cutoff and a 0.1 baseline weight that have no published source, and it puts some water in October–March at Amazon New Carlisle, where Amazon reports none.</div>
         </Figure>
       )}
 

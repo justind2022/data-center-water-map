@@ -21,7 +21,7 @@ export default function Cases({ ds, onOpen }: { ds: Dataset; onOpen: (id: string
   return (
     <div className="page"><div className="inner">
       <h1>Case studies</h1>
-      <p className="muted">Numbers are the tool's default view (reported where published, otherwise estimated; current power). Click a site name to open it on the map.</p>
+      <p className="muted">Numbers are the tool's best estimate (reported water where available, otherwise estimated; current power). Click a site name to open it on the map.</p>
       <div className="cases">
         {CASES.map(c => (
           <div className="figure" key={c.key} style={{ margin: 0 }}>

@@ -1,4 +1,4 @@
-import type { Climate, Dataset, GridCell, Site, WatershedProps } from '../data/types';
+import type { Climate, Dataset, GridCell, Monthly, Site, WatershedProps } from '../data/types';
 import type { AppState, Drop } from '../state/url';
 import { shapeFor } from './seasonal';
 import { dropWater, peak, waterFor, type Scenario, type WaterResult } from './water';
@@ -6,21 +6,22 @@ import { dropWater, peak, waterFor, type Scenario, type WaterResult } from './wa
 export const DROP_RATE = (ds: Dataset, cool: Drop['cool']) =>
   cool === 'dry' ? ds.constants.wue_low_l_per_kwh : cool === 'avg' ? ds.constants.wue_typical_l_per_kwh : ds.constants.wue_high_l_per_kwh;
 
-export function scenarioOf(s: AppState): Scenario { return { cooling: s.cooling, power: s.power, year: s.year, seasonal: s.seasonal }; }
+/** The map always shows today's operating sites at current power; planned growth lives on the Findings page. */
+export function scenarioOf(s: AppState): Scenario { return { cooling: s.cooling, power: 'current', year: 2026, seasonal: false }; } // seasonal model: Findings Figure 5 only (exploratory)
 
 export function allResults(ds: Dataset, sc: Scenario): Map<string, WaterResult> {
   return new Map(ds.sites.map(s => [s.p.id, waterFor(s, sc, ds)]));
 }
 
+/** Map filter: operating sites only (planned sites rest on announcements), then cooling label and verified-only. */
 export function isShown(site: Site, r: WaterResult, s: AppState): boolean {
-  const operating = r.mw > 0;
-  if (s.status === 'operating' && !operating) return false;
-  if (s.status === 'planned' && operating) return false;
+  if (r.mw <= 0) return false;
   if (s.label !== 'all' && site.p.cooling_label !== s.label) return false;
-  if (s.tier && site.p.evidence_tier !== s.tier) return false;
+  if (s.verified && !site.p.verified) return false;
   return true;
 }
 
+/** Totals for a set of sites (used by the unused SummaryBar component). */
 export interface Totals { direct: number; indirect: number; mw: number; n: number; nOperating: number; nAbove: number }
 export function totals(sites: Site[], results: Map<string, WaterResult>, thresh: number): Totals {
   const t: Totals = { direct: 0, indirect: 0, mw: 0, n: 0, nOperating: 0, nAbove: 0 };
@@ -54,9 +55,26 @@ export function dropResult(ds: Dataset, d: Drop, ws: WatershedProps | undefined,
   return dropWater(d.mw, DROP_RATE(ds, d.cool), ds.constants.utilization, ws, ds.constants, dropShape(ds, d, seasonal));
 }
 
-/** Peak-month share of typical flow (%) for the drop spec placed in every watershed. */
-export function sitingPeaks(ds: Dataset, mw: number, cool: Drop['cool'], seasonal: boolean, centroids: Map<string, [number, number]>): Map<string, number> {
-  const out = new Map<string, number>();
+/**
+ * Real data centers' combined share of each watershed's typical flow, by month (%): the sum of the shown sites'
+ * on-site water in a HUC8 divided by that HUC8's median monthly flow. Same arithmetic as each site's own share.
+ */
+export interface WatershedImpact { pct: (number | null)[]; n: number }
+export function dcShareByHuc8(ds: Dataset, sites: Site[], results: Map<string, WaterResult>): Map<string, WatershedImpact> {
+  const out = new Map<string, WatershedImpact>();
+  for (const s of sites) {
+    const r = results.get(s.p.id)!; const ws = ds.wsByHuc8.get(s.p.huc8);
+    if (!ws || r.directGalYr <= 0) continue;
+    const cur = out.get(s.p.huc8) ?? { pct: Array(12).fill(0), n: 0 };
+    r.monthlyGal.forEach((g, m) => { const flow = ws.median_flow_gal[m]; cur.pct[m] = flow && cur.pct[m] != null ? (cur.pct[m] as number) + 100 * g / flow : null; });
+    cur.n++; out.set(s.p.huc8, cur);
+  }
+  return out;
+}
+
+/** Monthly share of typical flow (%) a hypothetical site with the drop spec would take in every watershed with flow data. */
+export function sitingShares(ds: Dataset, mw: number, cool: Drop['cool'], seasonal: boolean, centroids: Map<string, [number, number]>): Map<string, Monthly> {
+  const out = new Map<string, Monthly>();
   const wue = DROP_RATE(ds, cool);
   for (const f of ds.watersheds.features) {
     const p = f.properties;
@@ -66,10 +84,14 @@ export function sitingPeaks(ds: Dataset, mw: number, cool: Drop['cool'], seasona
       const c = centroids.get(p.huc8); const cell = c ? nearestCell(ds.climate, c[1], c[0]) : null;
       shape = cell ? shapeFor('evap', { twb: cell.twb }) : null;
     }
-    const r = dropWater(mw, wue, ds.constants.utilization, p, ds.constants, shape);
-    out.set(p.huc8, peak(r.pct).value);
+    out.set(p.huc8, dropWater(mw, wue, ds.constants.utilization, p, ds.constants, shape).pct);
   }
   return out;
+}
+
+/** Peak-month share of typical flow (%) for the drop spec placed in every watershed. */
+export function sitingPeaks(ds: Dataset, mw: number, cool: Drop['cool'], seasonal: boolean, centroids: Map<string, [number, number]>): Map<string, number> {
+  return new Map([...sitingShares(ds, mw, cool, seasonal, centroids)].map(([h, pct]) => [h, peak(pct).value]));
 }
 
 // ---------- findings helpers

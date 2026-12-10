@@ -21,12 +21,30 @@ export interface Scenario { cooling: Cooling; power: PowerMode; year: number; se
 export const DEFAULT_SCENARIO: Scenario = { cooling: 'default', power: 'current', year: 2026, seasonal: false };
 
 export const COOLING_LABELS: Record<Cooling, string> = {
-  default: 'Reported where published, otherwise estimated',
-  evidenced: 'Each site’s own cooling, all estimated',
-  dry: 'All dry / closed-loop (0.2 L/kWh)',
-  avg: 'All at US average (0.36 L/kWh)',
-  evap: 'All evaporative (2.8 L/kWh)',
+  default: 'Best estimate (reported water where available)',
+  evidenced: 'Best estimate, modeled for every site',
+  dry: 'What if every site were dry-cooled (0.2 L/kWh)',
+  avg: 'What if every site used the US average (0.36 L/kWh)',
+  evap: 'What if every site were evaporative (2.8 L/kWh)',
 };
+/** One-line explanation shown under the cooling dropdown. */
+export const COOLING_HINTS: Record<Cooling, string> = {
+  default: 'Operator-reported water at the 10 verified sites; everywhere else, estimated from each site’s power and cooling type.',
+  evidenced: 'Every site estimated the same way (power × its cooling type’s water rate), so sites compare like for like.',
+  dry: 'Every site cooled with closed-loop or dry coolers, which use little water. The low end.',
+  avg: 'Every site at the average rate of US data centers in 2023 (LBNL).',
+  evap: 'Every site cooled with evaporative cooling towers, which use the most water. The worst case.',
+};
+
+/** Cooling a site is drawn with: its own label, or the one design an "all X" scenario assumes for every site. */
+export function shownCooling(site: Site, cooling: Cooling): string {
+  return cooling === 'dry' ? 'Dry' : cooling === 'evap' ? 'Evaporative' : cooling === 'avg' ? 'US average' : site.p.cooling_label;
+}
+
+/** Water that sets a dot's size: this view's water, or for a site not yet built, its water at planned power at this view's rate. */
+export function dotWaterGalYr(site: Site, r: WaterResult, c: Constants): number {
+  return r.mw > 0 ? r.directGalYr : directGalPerYear(site.p.mw_planned, r.wue, c.utilization, c);
+}
 
 export function kwhPerYear(mw: number, util: number): number { return mw * 1000 * HOURS_PER_YEAR * util; }
 export function directGalPerYear(mw: number, wue: number, util: number, c: Constants): number {

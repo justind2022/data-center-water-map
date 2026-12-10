@@ -93,3 +93,29 @@ describe('review fixes', () => {
     expect(ds.siteById.get('google_new_albany')!.p.reported_year).toBe(2025);
   });
 });
+
+describe('data center share of flow by watershed', async () => {
+  const { dcShareByHuc8 } = await import('./analysis');
+  it('a watershed with one site matches that site’s own share; sites in one watershed add up', () => {
+    const operating = ds.sites.filter(s => s.p.mw_current > 0);
+    const res = new Map(operating.map(s => [s.p.id, waterFor(s, DEFAULT_SCENARIO, ds)]));
+    const imp = dcShareByHuc8(ds, operating, res);
+    const byHuc = new Map<string, typeof operating>();
+    operating.forEach(s => byHuc.set(s.p.huc8, [...(byHuc.get(s.p.huc8) ?? []), s]));
+    for (const [h, ss] of byHuc) for (let m = 0; m < 12; m++) {
+      const sum = ss.reduce((a, s) => a + (res.get(s.p.id)!.pct[m] ?? 0), 0);
+      expect(imp.get(h)!.pct[m]).toBeCloseTo(sum, 9);
+    }
+    expect(byHuc.size).toBe(imp.size);
+  });
+});
+
+describe('placing preview matches the drop panel', async () => {
+  const { sitingShares } = await import('./analysis');
+  it('the share shown for a watershed in a month equals the dropped site’s share that month', () => {
+    const f = ds.watersheds.features.find(x => x.properties.huc8 === '12060102')!;
+    const shares = sitingShares(ds, 500, 'evap', false, new Map([[f.properties.huc8, [-99.73, 32.45] as [number, number]]]));
+    const r = dropResult(ds, { id: 'x', lat: 32.45, lon: -99.73, mw: 500, cool: 'evap' }, f.properties, false);
+    for (let m = 0; m < 12; m++) expect(shares.get('12060102')![m]).toBeCloseTo(r.pct[m]!, 9);
+  });
+});

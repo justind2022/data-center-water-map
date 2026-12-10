@@ -1,6 +1,6 @@
 import type { Dataset, Site, WatershedProps } from '../data/types';
 import type { AppState, Drop } from '../state/url';
-import { MONTHS, peak, DRY_LOW_MEASURED_L_PER_KWH, type WaterResult } from '../model/water';
+import { MONTHS, peak, DRY_LOW_MEASURED_L_PER_KWH, shownCooling, waterFor, type WaterResult } from '../model/water';
 import { DROP_RATE } from '../model/analysis';
 import { galYr, mgd, mw as fmw, pct, sui as fsui, fmtNum, people, galMonth } from '../util/format';
 import { ShareBars, SuiLines, ShapeBars } from './charts';
@@ -13,12 +13,6 @@ const TIER_TEXT: Record<number, string> = {
   4: 'Generic: US-average rate (planned site, design not published)',
 };
 
-function monthsAtRisk(ws: WatershedProps | undefined, r: WaterResult, thresh: number) {
-  let n = 0;
-  for (let m = 0; m < 12; m++) { const s = ws?.sui[m]; const p = r.pct[m]; if ((s != null && s >= 0.5) || (p != null && p >= thresh)) n++; }
-  return n;
-}
-
 export function SitePanel({ site, r, ds, state, onClose, onZoom }: { site: Site; r: WaterResult; ds: Dataset; state: AppState; onClose: () => void; onZoom: () => void }) {
   const p = site.p; const ws = ds.wsByHuc8.get(p.huc8); const pk = peak(r.pct); const m = state.month;
   const operating = r.mw > 0;
@@ -27,15 +21,15 @@ export function SitePanel({ site, r, ds, state, onClose, onZoom }: { site: Site;
       <div className="row"><h2 className="grow" style={{ margin: 0 }}>{p.name}</h2><button className="small" onClick={onZoom}>Zoom</button><button className="small" onClick={onClose}>Close</button></div>
       <div className="muted small" style={{ margin: '2px 0 8px' }}>{p.owner?.replace(' #confident', '') ?? 'Owner not published'}{p.address ? ` · ${p.address}` : ''}</div>
       <div style={{ marginBottom: 8 }}>
-        <span className="badge"><span className="swatch" style={{ background: LABEL_COLOR[p.cooling_label] }} />{p.cooling_label}</span>
+        <span className="badge"><span className="swatch" style={{ background: LABEL_COLOR[shownCooling(site, state.cooling)] }} />{shownCooling(site, state.cooling) === p.cooling_label ? p.cooling_label : `${shownCooling(site, state.cooling)} (scenario; actual: ${p.cooling_label})`}</span>
         <span className="badge">{operating ? 'Operating' : 'Planned'}</span>
         {r.basis === 'reported' ? <span className="badge ok">Verified: operator-reported water</span> : <span className="badge est">Estimated</span>}
         <span className="badge tier">Tier {p.evidence_tier}</span>
       </div>
       <div className="tiles" style={{ gridTemplateColumns: '1fr 1fr', margin: '6px 0 10px' }}>
         <div className="tile"><div className="label">On-site water</div><div className="value">{mgd(r.directGalYr)}</div><div className="sub">million gal/day · {galYr(r.directGalYr)}</div></div>
-        <div className="tile"><div className="label">Peak share of typical flow</div><div className="value">{pk.value >= 0 ? pct(pk.value) : 'n/a'}</div><div className="sub" title="Months in which the watershed's typical stress index is at least 0.5 or this site's share of typical flow is at least the risk threshold">{pk.month >= 0 ? `in ${MONTHS[pk.month]}` : ''} · {monthsAtRisk(ws, r, state.thresh)} months at risk (stress ≥ 0.5 or share ≥ {pct(state.thresh)})</div></div>
-        <div className="tile"><div className="label">IT power</div><div className="value">{fmtNum(r.mw)} MW</div><div className="sub">planned {fmtNum(p.mw_planned)} MW{p.planned_by ? ` by ${p.planned_by}` : ''}</div></div>
+        <div className="tile"><div className="label">Peak share of typical flow</div><div className="value">{pk.value >= 0 ? pct(pk.value) : 'n/a'}</div><div className="sub">{pk.month >= 0 ? `in ${MONTHS[pk.month]}` : ''}</div></div>
+        <div className="tile"><div className="label">IT power</div><div className="value">{fmtNum(r.mw)} MW</div><div className="sub">{p.mw_planned > r.mw ? `announced: ${fmtNum(p.mw_planned)} MW${p.planned_by ? ` by ${p.planned_by}` : ''}` : 'current power, Dec 2026'}</div></div>
         <div className="tile"><div className="label">Indirect water (power plants)</div><div className="value">{mgd(r.indirectGalYr)}</div><div className="sub">million gal/day, off-site</div></div>
       </div>
       {p.cooling_label === 'Dry' && p.evidence_tier === 3 && r.basis === 'estimated' && (state.cooling === 'default' || state.cooling === 'evidenced') && r.wue > DRY_LOW_MEASURED_L_PER_KWH && (
@@ -111,18 +105,57 @@ export function DropPanel({ drop, r, ws, ds, state, drops, onChange, onRemove, o
   );
 }
 
-export function EmptyPanel({ ds, n }: { ds: Dataset; n: number }) {
+/** At a glance: the view's totals, each with something to compare it to. Recomputed for the current scenario and filters. */
+function AtAGlance({ ds, sites, results, label }: { ds: Dataset; sites: Site[]; results: Map<string, WaterResult>; label: string }) {
+  if (!sites.length) return <p className="muted">No sites match the filters.</p>;
+  const direct = sites.reduce((a, s) => a + results.get(s.p.id)!.directGalYr, 0);
+  const indirect = sites.reduce((a, s) => a + results.get(s.p.id)!.indirectGalYr, 0);
+  // the same sites under the best estimate, so a "what if" shows how far it moves the total (annual totals ignore the seasonal toggle)
+  const best = sites.reduce((a, s) => a + waterFor(s, { cooling: 'default', power: 'current', year: 2026, seasonal: false }, ds).directGalYr, 0);
+  const diff = (direct - best) / 365 / 1e6;
+  const peaks = sites.map(s => ({ s, v: peak(results.get(s.p.id)!.pct).value })).filter(x => x.v >= 0).sort((a, b) => a.v - b.v);
+  const median = peaks.length ? peaks[Math.floor(peaks.length / 2)].v : null;
+  const top = peaks[peaks.length - 1];
+  const all = sites.length === ds.sites.filter(s => s.p.mw_current > 0).length;
+  return (
+    <div className="glance">
+      <h3>At a glance</h3>
+      <div className="glance-scope">{all ? `All ${sites.length} operating sites` : `${sites.length} of ${ds.sites.filter(s => s.p.mw_current > 0).length} operating sites (filtered)`} · {label}</div>
+      <div className="stat">
+        <div className="stat-label">On-site water</div>
+        <div className="stat-value">{mgd(direct)}<span className="stat-unit">million gal/day</span></div>
+        <div className="stat-sub">about what <b>{people(direct)}</b> use at home</div>
+        {Math.abs(diff) >= 0.05 && <div className={`stat-delta ${diff > 0 ? 'up' : 'down'}`}>{diff > 0 ? '▲' : '▼'} {fmtNum(Math.abs(diff), 1)} vs best estimate ({mgd(best)})</div>}
+      </div>
+      {median != null && top && <div className="stat">
+        <div className="stat-label">Share of local streamflow, peak month</div>
+        <div className="stat-value">{pct(median)}<span className="stat-unit">typical site</span></div>
+        <div className="stat-sub">highest: <b>{pct(top.v)}</b>, {top.s.p.name}</div>
+      </div>}
+      {direct > 0 && <div className="stat">
+        <div className="stat-label">Power plant water (off site)</div>
+        <div className="stat-value">{mgd(indirect)}<span className="stat-unit">million gal/day</span></div>
+        <div className="stat-sub"><b>{fmtNum(indirect / direct, 1)}×</b> the on-site water · our estimate, {ds.constants.indirect_gal_per_kwh} gal/kWh (LBNL 2024)</div>
+      </div>}
+      <p className="hint">This map focuses on direct water: what each site uses on site for cooling, compared with its own watershed. Power plant water is shown for scale only; it uses a national average rate and the plants can be in other watersheds.</p>
+    </div>
+  );
+}
+
+export function EmptyPanel({ ds, sites, results, label }: { ds: Dataset; sites: Site[]; results: Map<string, WaterResult>; label: string }) {
   return (
     <div>
-      <h2>Data center water analysis</h2>
-      <p className="muted">The {ds.sites.length} largest US AI data centers (Epoch AI) on monthly watershed water stress (USGS, typical month 2010–2020). {n} sites shown.</p>
-      <ul className="small muted" style={{ paddingLeft: 18 }}>
-        <li>Click a watershed for stress and typical flow; click a site for its water, evidence, and share of flow.</li>
-        <li>Move the month slider or press Play to see a year of stress.</li>
-        <li>Use <b>Drop a data center</b> to place a hypothetical site anywhere; drop two to compare.</li>
-        <li>Switch the layer to <b>Your data center</b> to see every watershed colored by its impact.</li>
-      </ul>
-      <p className="hint">Marker size = IT power. Fill color = cooling design. Dark ring = operator-reported water. Dashed hollow = planned, not yet operating.</p>
+      <AtAGlance ds={ds} sites={sites} results={results} label={label} />
+      <div className="help">
+        <h2 style={{ marginTop: 16 }}>How to use the map</h2>
+        <ul className="small muted" style={{ paddingLeft: 18 }}>
+          <li>Click a watershed for stress and typical flow; click a site for its water, evidence, and share of flow.</li>
+          <li>Move the month slider or press Play to see a year of stress.</li>
+          <li>Use <b>Drop a data center</b> to place a hypothetical site anywhere; drop two to compare.</li>
+          <li>Switch <b>Color by</b> to <b>Share of flow</b> to see how much of each watershed's flow its data centers use.</li>
+        </ul>
+        <p className="hint">Dot size = on-site water. Fill color = cooling design (all one color under an all-dry, all-evaporative or US-average scenario). Dark ring = operator-reported water. Only operating sites are shown; planned growth is on the Findings page.</p>
+      </div>
     </div>
   );
 }

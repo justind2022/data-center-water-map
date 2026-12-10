@@ -72,8 +72,8 @@ export function ScenarioBars({ rows, height = 260, mwCurrent, mwPlanned }: { row
         <CartesianGrid horizontal={false} {...grid} />
         <XAxis type="number" tick={tick} axisLine={axis} tickLine={false} tickFormatter={v => fmtNum(v)} />
         <YAxis type="category" dataKey="name" tick={{ ...tick, fill: '#191919' }} axisLine={false} tickLine={false} width={230} />
-        <Tooltip formatter={(v, n) => [`${fmtNum(Number(v), 1)} Mgal/day`, n === 'current' ? 'Current power (Dec 2026)' : 'Planned power']} />
-        <Legend verticalAlign="top" height={22} wrapperStyle={{ fontSize: 11 }} formatter={v => (v === 'current' ? `Current power, ${fmtNum(mwCurrent)} MW` : `Planned power, ${fmtNum(mwPlanned)} MW`)} />
+        <Tooltip formatter={(v, n) => [`${fmtNum(Number(v), 1)} Mgal/day`, n === 'current' ? 'Current power (Dec 2026)' : 'Planned power (announced)']} />
+        <Legend verticalAlign="top" height={22} wrapperStyle={{ fontSize: 11 }} formatter={v => (v === 'current' ? `Current power, ${fmtNum(mwCurrent)} MW` : `Planned power (announced), ${fmtNum(mwPlanned)} MW`)} />
         <Bar dataKey="current" fill={C1} radius={[0, 4, 4, 0]} maxBarSize={18} isAnimationActive={false}><LabelList dataKey="current" position="right" formatter={(v: unknown) => fmtNum(Number(v), 1)} style={{ fontSize: 11, fill: '#191919' }} /></Bar>
         <Bar dataKey="planned" fill={C2} radius={[0, 4, 4, 0]} maxBarSize={18} isAnimationActive={false}><LabelList dataKey="planned" position="right" formatter={(v: unknown) => (v == null ? '' : fmtNum(Number(v), 1))} style={{ fontSize: 11, fill: '#191919' }} /></Bar>
       </BarChart>

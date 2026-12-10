@@ -1,33 +1,50 @@
 import type { AppState } from '../state/url';
-import { LABEL_COLOR, STRESS_RAMP, SITING_BINS } from '../model/colors';
+import { LABEL_COLOR, STRESS_RAMP, SITING_RAMP, SITING_BINS, waterRadius } from '../model/colors';
+import { MONTHS } from '../model/water';
 import { fmtNum } from '../util/format';
 
+const SCENARIO_LABEL: Record<string, string> = { dry: 'Dry', evap: 'Evaporative', avg: 'US average' };
+const SIZE_KEY = [0.1, 1, 2];
+
+/** Compact map key, bottom right. Longer definitions live in hover titles and on the About page. */
 export default function Legend({ state }: { state: AppState }) {
+  const own = state.cooling === 'default' || state.cooling === 'evidenced';
   return (
     <div className="legend card">
-      {state.layer === 'sui' ? (
-        <>
-          <h3>Water stress index, typical month</h3>
+      {state.dropMode ? (
+        <section title="While placing a site: the share of each watershed's typical flow that a site with the Drop a data center settings would use on site in this month.">
+          <h4>If you place a {fmtNum(state.dropMw)} MW {state.dropCool === 'evap' ? 'evaporative' : state.dropCool === 'dry' ? 'dry-cooled' : 'US-average'} site: share of flow, {MONTHS[state.month]}</h4>
+          <div className="ramp">{SITING_RAMP.map(c => <span key={c} style={{ background: c }} />)}</div>
+          <div className="ticks"><span>&lt;{SITING_BINS[0]}%</span><span>{SITING_BINS[2]}%</span><span>{SITING_BINS[4]}%</span><span>≥{SITING_BINS[5]}%</span></div>
+        </section>
+      ) : state.layer === 'sui' ? (
+        <section title="Share of a typical month's water that is unavailable (dry conditions + consumptive use). USGS, medians of 2010–2020, at each HUC8 watershed's outlet.">
+          <h4>Water stress, typical month</h4>
           <div className="ramp">{STRESS_RAMP.map(c => <span key={c} style={{ background: c }} />)}</div>
-          <div className="row small muted" style={{ justifyContent: 'space-between' }}><span>0 · none used</span><span>0.5</span><span>1 · fully used</span></div>
-          <div className="hint">Share of a typical month's water that is unavailable (dry conditions + consumptive use). USGS, 2010–2020 medians, HUC8 outlets.</div>
-        </>
+          <div className="ticks"><span>0 none used</span><span>0.5</span><span>1 fully used</span></div>
+        </section>
       ) : (
-        <>
-          <h3>Your {fmtNum(state.dropMw)} MW {state.dropCool === 'evap' ? 'evaporative' : state.dropCool === 'dry' ? 'dry-cooled' : 'US-average'} data center: peak share of typical flow</h3>
-          <div className="ramp">{STRESS_RAMP.map(c => <span key={c} style={{ background: c }} />)}</div>
-          <div className="row small muted" style={{ justifyContent: 'space-between' }}><span>&lt;{SITING_BINS[0]}%</span><span>{SITING_BINS[2]}%</span><span>{SITING_BINS[4]}%</span><span>≥{SITING_BINS[5]}%</span></div>
-          <div className="hint">Highest month of on-site water as a share of the watershed's typical monthly streamflow.</div>
-        </>
+        <section title="Share of each watershed's typical flow that the data centers in it use on site this month (summed when there are several). Blank watersheds have no data center shown.">
+          <h4>Data center share of flow, {MONTHS[state.month]}</h4>
+          <div className="ramp">{SITING_RAMP.map(c => <span key={c} style={{ background: c }} />)}</div>
+          <div className="ticks"><span>&lt;{SITING_BINS[0]}%</span><span>{SITING_BINS[2]}%</span><span>{SITING_BINS[4]}%</span><span>≥{SITING_BINS[5]}%</span></div>
+        </section>
       )}
-      <div className="row small" style={{ marginTop: 8, gap: 10 }}>
-        {(['Evaporative', 'Dry', 'Hybrid', 'Not published'] as const).map(k => <span key={k}><span className="swatch" style={{ background: LABEL_COLOR[k] }} />{k}</span>)}
-      </div>
-      <div className="row small muted" style={{ marginTop: 4, gap: 10 }}>
-        <span><span className="swatch" style={{ background: '#fff', borderColor: '#191919', boxShadow: 'none' }} />Verified</span>
-        <span><span className="swatch" style={{ background: '#fff', border: '2px dashed #9c9c9c', boxShadow: 'none' }} />Planned</span>
-        <span>Size = IT power</span>
-      </div>
+      <section>
+        <h4>Data centers</h4>
+        {own ? (
+          <div className="keys">
+            {(['Evaporative', 'Dry', 'Hybrid'] as const).map(k => <span key={k}><i className="dot" style={{ background: LABEL_COLOR[k] }} />{k}</span>)}
+            <span><i className="dot ring" />Verified</span>
+          </div>
+        ) : (
+          <div className="keys one"><span><i className="dot" style={{ background: LABEL_COLOR[SCENARIO_LABEL[state.cooling]] }} />All {SCENARIO_LABEL[state.cooling] === 'US average' ? 'at US average' : SCENARIO_LABEL[state.cooling].toLowerCase()} (scenario)</span></div>
+        )}
+        <div className="sizes" title="Circle area is proportional to on-site water">
+          {SIZE_KEY.map(v => { const r = waterRadius(v * 365e6); return <span key={v}><svg width={2 * r + 2} height={2 * r + 2}><circle cx={r + 1} cy={r + 1} r={r} /></svg>{v}</span>; })}
+          <span className="unit">million gal/day</span>
+        </div>
+      </section>
     </div>
   );
 }

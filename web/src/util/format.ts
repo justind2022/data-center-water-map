@@ -27,7 +27,12 @@ export function pct(v: number | null | undefined): string {
 }
 export const mw = (v: number) => `${fmtNum(v)} MW`;
 export const sui = (v: number | null | undefined) => (v == null || v < 0 ? 'n/a' : v.toFixed(2));
-/** Domestic use 82 gal/person/day: Dieter et al. 2018, USGS Circular 1441 (2015 estimate). */
+/**
+ * Water used at home, 82 gal/person/day. Source: EPA WaterSense, "Statistics and facts"
+ * (https://www.epa.gov/watersense/statistics-and-facts): "Each American uses an average of 82 gallons of water a day
+ * at home", crediting USGS, Estimated Use of Water in the United States in 2015 (Dieter et al. 2018, Circular 1441).
+ * Used only for the "about N people" comparison.
+ */
 export const GAL_PER_PERSON_DAY = 82;
 export function people(galPerYear: number): string {
   const n = galPerYear / 365 / GAL_PER_PERSON_DAY;
