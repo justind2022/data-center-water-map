@@ -11,7 +11,7 @@ The full methods, every source and every decision are in the project's methods d
 | Path | What it is |
 |---|---|
 | `data/processed/` | **The three files the map loads.** `watersheds.geojson` (2,119 HUC8 watersheds with monthly stress and typical flow), `data_centers.geojson` (79 sites with power, cooling, water and share of flow), `constants.json` (rates shared by the script and the map) |
-| `data/reference/` | Files we compiled, each with its sources: geocodes, Epoch cooling types, operator-reported water (`measured_water_2025.csv`), site-specific cooling evidence (`cooling_overrides.csv`), and a one-row-per-site evidence summary (`site_evidence.csv`) |
+| `data/reference/` | Files we compiled, each with its sources: geocodes, Epoch cooling types, operator-reported water (`measured_water_2025.csv`), site-specific cooling evidence (`cooling_overrides.csv`), a one-row-per-site evidence summary (`site_evidence.csv`), and the power-grid files for indirect water: each site's grid with its source (`site_balancing_authority.csv`), water per kWh by grid (`ba_water_factors.csv`), each grid's electricity and water by fuel (`ba_fuel_mix.csv`) and the approximate grid of every watershed (`huc8_balancing_authority.csv`); the last three are built by the `grid` stage |
 | `data/raw/epoch/`, `data/raw/pnnl/` | Downloaded datasets, unchanged |
 | `scripts/process_data.py` | One script from raw files to the processed outputs; every source is cited in its header |
 
@@ -51,11 +51,18 @@ Three raw files are over GitHub's 100 MB limit, so they are attached to the [**r
 - `data/raw/usgs/strflow_iwa-assessment-outputs-conus-2025_CONUS_200910-202009_wide.csv`
 - `data/raw/watershed_boundaries/102020_wbd_hu12.gdb.zip` (attached in two parts; rejoin with `cat 102020_wbd_hu12.gdb.zip.part-* > 102020_wbd_hu12.gdb.zip`)
 
+The power-grid water data isn't in the Release: `--stage grid` downloads it into `data/raw/siddik2024/` (git-ignored) the first time it runs:
+
+- Hourly water intensity by balancing authority, 2022 (`WaterIMPACT_data/Water IMPACT-Data_Consumption_2022_v1.1.csv`) the matching generation file, and the ID table, from [HydroShare](https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/)
+- Balancing authority names: EIA-930 Reference Tables
+- Grid boundaries: public copies of HIFLD Control Areas and Electric Retail Service Territories (URLs in `scripts/process_data.py`)
+
 ## Rerunning the pipeline
 
 ```
-pip install pandas geopandas shapely pyogrio numpy
+pip install pandas geopandas shapely pyogrio numpy scipy openpyxl   # Python 3.9+
 python3 scripts/process_data.py            # all stages
+python3 scripts/process_data.py --stage grid    # rebuild the power-grid water factors (downloads ~320 MB on first use)
 python3 scripts/process_data.py --stage final   # just recompute outputs from cached work files
 ```
 
@@ -68,11 +75,16 @@ python3 scripts/process_data.py --stage final   # just recompute outputs from ca
 
 Every operating site is in tiers 1-3. Field-by-field definitions are in the methods doc.
 
+## Indirect water (at power plants)
+
+IT electricity x PUE 1.4 (LBNL 2024) x the water consumed per kWh by the power plants supplying the site's regional grid (Siddik et al. 2024, 2022 data, imports included). Hydropower reservoir evaporation is excluded; `indirect_with_reservoir_gal_yr_*` keeps the figure that includes it, for reference. Real sites use the grid at their exact location; dropped sites use the approximate grid of their watershed. Indirect water is never added to share of flow or stress.
+
 ## Main sources and licenses
 
 - Epoch AI, *AI data centers* (CC BY 4.0) - https://epoch.ai/data/ai-data-centers
 - USGS National Water Availability Assessment Data Companion: SUI and streamflow, water years 2010-2020 (public domain)
 - USGS Watershed Boundary Dataset, Oct 2020 (public domain)
 - EPRI (2025), *Fresh water consumption in data centers*; Shehabi et al. (2024), LBNL *US data center energy usage report*
+- Siddik et al. (2024), *Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use*, https://doi.org/10.1029/2024WR038350; data CC BY 4.0 on HydroShare. Grid boundaries: HIFLD. Grid names: U.S. EIA
 - Operator reports: Google 2026 Environmental Report, Meta 2026 Sustainability Report, AWS state fact sheets, SpaceX Mid-South page
 - Geocodes: U.S. Census Geocoder and OpenStreetMap Nominatim (geocoded points derived from OpenStreetMap data, (c) OpenStreetMap contributors, ODbL)

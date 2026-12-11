@@ -4,7 +4,10 @@ import { MONTHS, peak, DRY_LOW_MEASURED_L_PER_KWH, shownCooling, waterFor, type 
 import { DROP_RATE } from '../model/analysis';
 import { galYr, mgd, mw as fmw, pct, sui as fsui, fmtNum, people, galMonth } from '../util/format';
 import { ShareBars, SuiLines, ShapeBars } from './charts';
+import GridMix from './GridMix';
 import { LABEL_COLOR } from '../model/colors';
+
+const INDIRECT_NOTE = 'used at power plants, which can be in other watersheds';
 
 const TIER_TEXT: Record<number, string> = {
   1: 'Verified: the operator reports water for these buildings',
@@ -30,8 +33,9 @@ export function SitePanel({ site, r, ds, state, onClose, onZoom }: { site: Site;
         <div className="tile"><div className="label">On-site water</div><div className="value">{mgd(r.directGalYr)}</div><div className="sub">million gal/day · {galYr(r.directGalYr)}</div></div>
         <div className="tile"><div className="label">Peak share of typical flow</div><div className="value">{pk.value >= 0 ? pct(pk.value) : 'n/a'}</div><div className="sub">{pk.month >= 0 ? `in ${MONTHS[pk.month]}` : ''}</div></div>
         <div className="tile"><div className="label">IT power</div><div className="value">{fmtNum(r.mw)} MW</div><div className="sub">{p.mw_planned > r.mw ? `announced: ${fmtNum(p.mw_planned)} MW${p.planned_by ? ` by ${p.planned_by}` : ''}` : 'current power, Dec 2026'}</div></div>
-        <div className="tile"><div className="label">Indirect water (power plants)</div><div className="value">{mgd(r.indirectGalYr)}</div><div className="sub">million gal/day, off-site</div></div>
+        <div className="tile"><div className="label">Indirect water (power plants)</div><div className="value">{mgd(r.indirectGalYr)}</div><div className="sub">million gal/day, {INDIRECT_NOTE}</div></div>
       </div>
+      <GridMix grid={ds.gridMix.grids[p.ba]} fuels={ds.gridMix.fuel_groups} />
       {p.cooling_label === 'Dry' && p.evidence_tier === 3 && r.basis === 'estimated' && (state.cooling === 'default' || state.cooling === 'evidenced') && r.wue > DRY_LOW_MEASURED_L_PER_KWH && (
         <div className="todo" style={{ background: '#eef4fb', borderColor: '#cfe0f5', color: '#163f7a', marginBottom: 10 }}>
           Upper bound. This estimate uses EPRI’s published dry-cooling rate ({r.wue} L/kWh). The lowest operator-verified dry site (Google Storey County, 2025) measured {DRY_LOW_MEASURED_L_PER_KWH} L/kWh; at that rate this site would use {mgd(r.directGalYr * DRY_LOW_MEASURED_L_PER_KWH / r.wue)} million gal/day and peak at {pct(pk.value * DRY_LOW_MEASURED_L_PER_KWH / r.wue)} of typical flow. Sealed closed-loop designs can be lower still.
@@ -84,8 +88,9 @@ export function DropPanel({ drop, r, ws, ds, state, drops, onChange, onRemove, o
         <div className="tile"><div className="label">On-site water</div><div className="value">{mgd(r.directGalYr)}</div><div className="sub">million gal/day · {galYr(r.directGalYr)} · about {people(r.directGalYr)}</div></div>
         <div className="tile"><div className="label">Peak share of typical flow</div><div className="value">{ws && pk.value >= 0 ? pct(pk.value) : 'n/a'}</div><div className="sub">{ws && pk.value >= 0 ? `in ${MONTHS[pk.month]}` : 'no streamflow data for this watershed'}</div></div>
         <div className="tile"><div className="label">Stress this month ({MONTHS[m]})</div><div className="value">{fsui(ws?.sui[m])} → {fsui(r.newSui[m])}</div><div className="sub">typical → with this site{pkSui.value >= 0 ? ` · peak ${fsui(pkSui.value)} in ${MONTHS[pkSui.month]}` : ''}</div></div>
-        <div className="tile"><div className="label">Indirect water</div><div className="value">{mgd(r.indirectGalYr)}</div><div className="sub">million gal/day at power plants</div></div>
+        <div className="tile"><div className="label">Indirect water (power plants)</div><div className="value">{isFinite(r.indirectGalYr) ? mgd(r.indirectGalYr) : 'n/a'}</div><div className="sub">{ws ? `million gal/day, ${INDIRECT_NOTE}` : 'no grid region outside the mapped watersheds'}</div></div>
       </div>
+      {ws && <GridMix grid={ds.gridMix.grids[ws.ba]} fuels={ds.gridMix.fuel_groups} approximate />}
       <h3>Share of typical monthly streamflow</h3>
       <ShareBars pct={r.pct} month={m} />
       <h3 style={{ marginTop: 10 }}>Watershed stress index, typical vs with this site</h3>
@@ -135,9 +140,9 @@ function AtAGlance({ ds, sites, results, label }: { ds: Dataset; sites: Site[]; 
       {direct > 0 && <div className="stat">
         <div className="stat-label">Power plant water (off site)</div>
         <div className="stat-value">{mgd(indirect)}<span className="stat-unit">million gal/day</span></div>
-        <div className="stat-sub"><b>{fmtNum(indirect / direct, 1)}×</b> the on-site water · our estimate, {ds.constants.indirect_gal_per_kwh} gal/kWh (LBNL 2024)</div>
+        <div className="stat-sub"><b>{fmtNum(indirect / direct, 1)}×</b> the on-site water · our estimate from each site’s grid (Siddik et al. 2024). Excludes hydropower reservoir evaporation</div>
       </div>}
-      <p className="hint">This map focuses on direct water: what each site uses on site for cooling, compared with its own watershed. Power plant water is shown for scale only; it uses a national average rate and the plants can be in other watersheds.</p>
+      <p className="hint">This map focuses on direct water: what each site uses on site for cooling, compared with its own watershed. Power plant water is shown for scale only; it uses each regional grid’s average, and the plants can be in other watersheds.</p>
     </div>
   );
 }
@@ -152,7 +157,7 @@ export function EmptyPanel({ ds, sites, results, label }: { ds: Dataset; sites: 
           <li>Click a watershed for stress and typical flow; click a site for its water, evidence, and share of flow.</li>
           <li>Move the month slider or press Play to see a year of stress.</li>
           <li>Use <b>Drop a data center</b> to place a hypothetical site anywhere; drop two to compare.</li>
-          <li>Switch <b>Color by</b> to <b>Share of flow</b> to see how much of each watershed's flow its data centers use.</li>
+          <li>Switch <b>Color by</b> to <b>Share of flow</b> to see how much of each watershed's flow its data centers use, or to <b>Power plant water</b> to see how much water each region's power plants use per kWh.</li>
         </ul>
         <p className="hint">Dot size = on-site water. Fill color = cooling design (all one color under an all-dry, all-evaporative or US-average scenario). Dark ring = operator-reported water. Only operating sites are shown; planned growth is on the Findings page.</p>
       </div>

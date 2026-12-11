@@ -20,6 +20,7 @@ export default function Controls({ ds, state, update }: { ds: Dataset; state: Ap
           <span className="small muted">Color by</span>
           <button className={`small${state.layer === 'sui' ? ' on' : ''}`} onClick={() => update({ layer: 'sui' })}>Water stress</button>
           <button className={`small${state.layer === 'impact' ? ' on' : ''}`} onClick={() => update({ layer: 'impact' })} title="Share of each watershed's typical flow that the data centers in it use, this month">Share of flow</button>
+          <button className={`small${state.layer === 'grid' ? ' on' : ''}`} onClick={() => update({ layer: 'grid' })} title="Power plant water (grid factor): water used at power plants per kWh, by regional grid. Does not change by month or scenario">Power plant water</button>
         </div>
       </div>
       <div className="card">

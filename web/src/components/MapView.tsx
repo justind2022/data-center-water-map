@@ -9,7 +9,7 @@ import type { WatershedImpact } from '../model/analysis';
 import { MONTHS, peak, shownCooling, dotWaterGalYr } from '../model/water';
 import { galMonth, pct, sui as fsui, fmtNum, mgd } from '../util/format';
 
-import { LABEL_COLOR, stressColor, sitingColor, waterRadius } from '../model/colors';
+import { LABEL_COLOR, gridColor, stressColor, sitingColor, waterRadius } from '../model/colors';
 
 interface Props {
   ds: Dataset; state: AppState; results: Map<string, WaterResult>; shown: Set<string>;
@@ -84,6 +84,7 @@ function Watersheds({ ds, state, impact, preview, onDrop }: Props) {
       // watersheds with no data center stay nearly blank, so the few that have one stand out
       return v == null ? { color: '#ffffff', weight: 0.6, fillColor: '#ffffff', fillOpacity: 0.35, opacity: 0.9 } : { color: '#ffffff', weight: 0.6, fillColor: sitingColor(v), fillOpacity: 0.85, opacity: 0.9 };
     }
+    if (s.layer === 'grid') return { color: '#ffffff', weight: 0.6, fillColor: gridColor(p.ba_factor_l_per_kwh), fillOpacity: 0.85, opacity: 0.9 };
     return { color: '#ffffff', weight: 0.6, fillColor: stressColor(p.sui[s.month]), fillOpacity: 0.78, opacity: 0.9 };
   }, []);
 
@@ -98,7 +99,7 @@ function Watersheds({ ds, state, impact, preview, onDrop }: Props) {
             const s = stRef.current; const m = s.month;
             const im = s.impact?.get(p.huc8);
             const pv = s.preview?.get(p.huc8)?.[m];
-            const extra = s.preview ? `<br>A ${fmtNum(s.dropMw)} MW ${s.dropCool === 'evap' ? 'evaporative' : s.dropCool === 'dry' ? 'dry-cooled' : 'US-average'} site here would use <b>${pct(pv)}</b> of typical ${MONTHS[m]} flow` : s.layer !== 'impact' ? '' : im ? `<br>Data centers here (${im.n}) use <b>${pct(im.pct[m])}</b> of typical ${MONTHS[m]} flow` : '<br>No data center shown in this watershed';
+            const extra = s.preview ? `<br>A ${fmtNum(s.dropMw)} MW ${s.dropCool === 'evap' ? 'evaporative' : s.dropCool === 'dry' ? 'dry-cooled' : 'US-average'} site here would use <b>${pct(pv)}</b> of typical ${MONTHS[m]} flow` : s.layer === 'grid' ? `<br>Grid: <b>${p.ba_name}</b><br>Water used at power plants: <b>${p.ba_factor_l_per_kwh.toFixed(2)} L/kWh</b>` : s.layer !== 'impact' ? '' : im ? `<br>Data centers here (${im.n}) use <b>${pct(im.pct[m])}</b> of typical ${MONTHS[m]} flow` : '<br>No data center shown in this watershed';
             l.bindTooltip(`<b>${p.outlet_name}</b> <span style="color:#666">HUC8 ${p.huc8}</span><br>${MONTHS[m]} stress index: <b>${fsui(p.sui[m])}</b><br>Typical ${MONTHS[m]} flow: ${p.median_flow_gal[m] ? galMonth(p.median_flow_gal[m] as number) : 'n/a'}<br>Upstream area: ${fmtNum(p.upstream_km2)} km²${extra}`, { sticky: true, className: 'ws' }).openTooltip(); },
           mouseout: e => { const l = e.target as L.Path; l.setStyle({ weight: 0.6, color: '#ffffff' }); l.closeTooltip(); },
         });

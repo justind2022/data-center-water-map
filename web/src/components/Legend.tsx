@@ -1,5 +1,5 @@
 import type { AppState } from '../state/url';
-import { LABEL_COLOR, STRESS_RAMP, SITING_RAMP, SITING_BINS, waterRadius } from '../model/colors';
+import { GRID_BREAKS, GRID_RAMP, LABEL_COLOR, STRESS_RAMP, SITING_RAMP, SITING_BINS, waterRadius } from '../model/colors';
 import { MONTHS } from '../model/water';
 import { fmtNum } from '../util/format';
 
@@ -16,6 +16,13 @@ export default function Legend({ state }: { state: AppState }) {
           <h4>If you place a {fmtNum(state.dropMw)} MW {state.dropCool === 'evap' ? 'evaporative' : state.dropCool === 'dry' ? 'dry-cooled' : 'US-average'} site: share of flow, {MONTHS[state.month]}</h4>
           <div className="ramp">{SITING_RAMP.map(c => <span key={c} style={{ background: c }} />)}</div>
           <div className="ticks"><span>&lt;{SITING_BINS[0]}%</span><span>{SITING_BINS[2]}%</span><span>{SITING_BINS[4]}%</span><span>≥{SITING_BINS[5]}%</span></div>
+        </section>
+      ) : state.layer === 'grid' ? (
+        <section>
+          <h4>Power plant water (grid factor)</h4>
+          <div className="ramp">{GRID_RAMP.map(c => <span key={c} style={{ background: c }} />)}</div>
+          <div className="ticks between">{GRID_BREAKS.map(b => <span key={b}>{b}</span>)}</div>
+          <div className="note">Water used at power plants per kWh, L/kWh (2022, excluding hydropower reservoirs). Shading is approximate near grid borders; site popups use each site’s exact grid.</div>
         </section>
       ) : state.layer === 'sui' ? (
         <section title="Share of a typical month's water that is unavailable (dry conditions + consumptive use). USGS, medians of 2010–2020, at each HUC8 watershed's outlet.">

@@ -74,6 +74,19 @@ h1 { font-size: 1.35rem; } h2 { font-size: 1.15rem; } h3 { font-size: 1rem; }
 .legend .sizes span { display: inline-flex; align-items: center; gap: 3px; }
 .legend .sizes circle { fill: none; stroke: #666; }
 .legend .sizes .unit { margin-left: auto; }
+.legend .ticks.between { justify-content: flex-start; }
+.legend .ticks.between span { width: 40%; margin: 0 -10%; text-align: center; }
+.legend .ticks.between span:first-child { margin-left: 0; }
+.legend .note { margin-top: 4px; font-size: 10.5px; color: var(--text-2); }
+.mix { margin-bottom: 12px; }
+.mix-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.mix-label { width: 40px; font-size: 12px; color: var(--text-2); }
+.mix-bar { flex: 1; min-width: 0; display: flex; gap: 2px; height: 20px; }
+.mix-bar span { flex: 0 1 0; min-width: 2px; border-radius: 2px; font-size: 11px; font-weight: 600; line-height: 20px; text-align: center; overflow: hidden; white-space: nowrap; }
+.mix-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.mix-table th { color: var(--text-2); font-weight: 600; } .mix-table th, .mix-table td { text-align: right; padding: 1px 0; }
+.mix-table th:first-child, .mix-table td:first-child { text-align: left; }
+.mix-table .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
 .ramp { display: flex; height: 12px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
 .ramp span { flex: 1; }
 .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border); vertical-align: -2px; margin-right: 6px; }

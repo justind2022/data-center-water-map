@@ -27,7 +27,7 @@ export default function Findings({ ds, fig }: { ds: Dataset; fig?: string | null
     { name: 'All dry-cooled (0.2 L/kWh)', current: sum(R.dry, 'directGalYr'), planned: sum(R.dryP, 'directGalYr') },
     { name: 'All at US average (0.36 L/kWh)', current: sum(R.avg, 'directGalYr'), planned: sum(R.avgP, 'directGalYr') },
     { name: 'All evaporative (2.8 L/kWh), worst case', current: sum(R.evap, 'directGalYr'), planned: sum(R.evapP, 'directGalYr') },
-    { name: 'Indirect water at power plants (any cooling)', current: sum(R.evid, 'indirectGalYr'), planned: sum(R.evidP, 'indirectGalYr') },
+    { name: 'Power plant water, excl. reservoirs (any cooling)', current: sum(R.evid, 'indirectGalYr'), planned: sum(R.evidP, 'indirectGalYr') },
   ];
   const es = evapShare(ds, R.evid);
   const pts = scatterData(ds, R.def);
@@ -52,9 +52,9 @@ export default function Findings({ ds, fig }: { ds: Dataset; fig?: string | null
   })();
 
   const csv = () => {
-    const h = ['name', 'owner', 'status', 'state_address', 'cooling_label', 'evidence_tier', 'water_basis', 'mw_current', 'mw_planned', 'wue_l_per_kwh', 'direct_mgd', 'indirect_mgd', 'peak_share_pct', 'peak_month', 'watershed', 'huc8', 'peak_sui_typical'];
+    const h = ['name', 'owner', 'status', 'state_address', 'cooling_label', 'evidence_tier', 'water_basis', 'mw_current', 'mw_planned', 'wue_l_per_kwh', 'direct_mgd', 'indirect_mgd', 'grid_ba', 'grid_l_per_kwh', 'peak_share_pct', 'peak_month', 'watershed', 'huc8', 'peak_sui_typical'];
     const lines = ds.sites.map(s => { const r = R.def.get(s.p.id)!; const pk = peak(r.pct); const ws = ds.wsByHuc8.get(s.p.huc8);
-      return [s.p.name, s.p.owner?.replace(' #confident', '') ?? '', r.mw > 0 ? 'operating' : 'planned', s.p.address ?? '', s.p.cooling_label, s.p.evidence_tier, r.basis, r.mw, s.p.mw_planned, r.wue, (r.directGalYr / 365 / 1e6).toFixed(3), (r.indirectGalYr / 365 / 1e6).toFixed(2), pk.value >= 0 ? pk.value.toFixed(4) : '', pk.month >= 0 ? MONTHS[pk.month] : '', ws?.outlet_name ?? '', s.p.huc8, ws ? Math.max(...ws.sui.map(v => v ?? 0)).toFixed(2) : '']
+      return [s.p.name, s.p.owner?.replace(' #confident', '') ?? '', r.mw > 0 ? 'operating' : 'planned', s.p.address ?? '', s.p.cooling_label, s.p.evidence_tier, r.basis, r.mw, s.p.mw_planned, r.wue, (r.directGalYr / 365 / 1e6).toFixed(3), (r.indirectGalYr / 365 / 1e6).toFixed(2), s.p.ba, s.p.ba_factor_l_per_kwh, pk.value >= 0 ? pk.value.toFixed(4) : '', pk.month >= 0 ? MONTHS[pk.month] : '', ws?.outlet_name ?? '', s.p.huc8, ws ? Math.max(...ws.sui.map(v => v ?? 0)).toFixed(2) : '']
         .map(v => `"${String(v).replace(/"/g, '""')}"`).join(','); });
     downloadText('data_center_water_sites.csv', [h.join(','), ...lines].join('\n'));
   };
@@ -106,7 +106,7 @@ export default function Findings({ ds, fig }: { ds: Dataset; fig?: string | null
       {only('fig6-buildout') && <Figure id="fig6-buildout" title="Figure 6. Build-out 2022–2030: on-site water under three cooling designs, million gallons per day" source="Epoch AI timelines (IT power at year-end; planned values are announcements). Rates as in Figure 1.">
         <BuildoutLines rows={bo} keys={[{ k: 'evap', name: 'All evaporative', color: C2 }, { k: 'evidenced', name: 'Each site’s own cooling', color: C1 }, { k: 'dry', name: 'All dry', color: C3 }]} />
         <div className="small muted">Indirect water at power plants, same build-out (separate scale):</div>
-        <BuildoutLines rows={bo} keys={[{ k: 'indirect', name: 'Indirect water (1.2 gal/kWh)', color: GRAY }]} height={160} />
+        <BuildoutLines rows={bo} keys={[{ k: 'indirect', name: 'Indirect water (each site’s regional grid, excluding reservoir evaporation)', color: GRAY }]} height={160} />
       </Figure>}
 
       {!fig && <div className="figure">

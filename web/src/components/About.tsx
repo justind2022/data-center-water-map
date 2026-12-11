@@ -32,7 +32,7 @@ export default function About({ ds }: { ds: Dataset }) {
       <h2 style={{ marginTop: 20 }}>Formulas and constants</h2>
       <pre className="card" style={{ fontSize: 12.5, overflow: 'auto' }}>{`kWh per year      = IT power (MW) × 1000 × 8,760 h × utilization (${c.utilization})
 on-site gallons   = kWh × rate (L/kWh) ÷ ${c.liters_per_gallon.toFixed(3)}
-indirect gallons  = kWh × ${c.indirect_gal_per_kwh} gal/kWh            (water consumed at power plants, LBNL 2024)
+indirect gallons  = kWh × PUE (${c.pue}) × the grid’s L/kWh ÷ ${c.liters_per_gallon.toFixed(3)}   (at power plants; never added to share of flow or stress)
 share of flow (m) = 100 × on-site gallons (m) ÷ typical streamflow gallons (m)
 new SUI (m)       = min(1, SUI (m) + on-site gallons (m) ÷ typical streamflow gallons (m))
 people-equivalent = gallons per day ÷ ${GAL_PER_PERSON_DAY} gal per person per day at home (EPA WaterSense, citing USGS Circular 1441)`}</pre>
@@ -41,7 +41,8 @@ people-equivalent = gallons per day ÷ ${GAL_PER_PERSON_DAY} gal per person per 
         <tr><td>Rate, evaporative cooling</td><td className="num">{c.wue_high_l_per_kwh} L/kWh</td><td>EPRI (2025), same facility with water-cooled chiller</td></tr>
         <tr><td>Rate, US average</td><td className="num">{c.wue_typical_l_per_kwh} L/kWh</td><td>Shehabi et al. (2024), LBNL 2024 US Data Center Energy Usage Report</td></tr>
         <tr><td>Rate, Google evaporative (pooled, measured)</td><td className="num">{c.wue_google_evap_pooled_l_per_kwh} L/kWh</td><td>Google 2026 Environmental Report ÷ estimated 2025 electricity at 7 calibrated sites</td></tr>
-        <tr><td>Indirect water</td><td className="num">{c.indirect_gal_per_kwh} gal/kWh</td><td>Shehabi et al. (2024): 211 billion gal ÷ 176 TWh (2023)</td></tr>
+        <tr><td>PUE (total ÷ IT electricity)</td><td className="num">{c.pue}</td><td>Shehabi et al. (2024), p. 47: US annual average, 2023. Used for indirect water only</td></tr>
+        <tr><td>Indirect water, per kWh of total electricity</td><td className="num">{Math.min(...ds.sites.map(s => s.p.ba_factor_l_per_kwh)).toFixed(2)}–{Math.max(...ds.sites.map(s => s.p.ba_factor_l_per_kwh)).toFixed(2)} L/kWh</td><td>Siddik et al. (2024), 2022 data: water consumed by the power plants supplying each site’s balancing authority (regional grid), including imports, weighted by hourly electricity use. Excludes hydropower reservoir evaporation</td></tr>
         <tr><td>Utilization</td><td className="num">{c.utilization * 100}%</td><td>Shehabi et al. (2024), average capacity utilization</td></tr>
         <tr><td>Seasonal model: cycles of concentration</td><td className="num">{CYCLES_OF_CONCENTRATION}</td><td>Li et al. (2023), arXiv:2304.03271v1: blowdown factor S/(S−1), S = 5</td></tr>
         <tr><td>Seasonal model: hybrid hot-hour threshold</td><td className="num">{ds.climate?.threshold_c ?? 24} °C</td><td>No published source (design choice)</td></tr>
@@ -60,7 +61,9 @@ people-equivalent = gallons per day ÷ ${GAL_PER_PERSON_DAY} gal per person per 
         <li>A site is compared with the watershed it sits in. Many buy utility water or pump groundwater (Memphis), so the watershed is an exposure proxy, not the actual source. {ds.sites.filter(s => /town|county/.test(s.p.geocode_method)).length} sites are placed at a town or county center.</li>
         <li>Stress and flow are typical-month medians for 2010–2020, not a specific year or drought.</li>
         <li>USGS cautions that in arid basins the median flow is small, so small departures give large SUI values. The same holds for share of flow here: the Abilene watershed’s typical November flow is about 0.9 billion gallons against 43 billion for the Scioto at New Albany, so West Texas sites rank high on share of flow at any plausible rate.</li>
-        <li>Indirect water uses a national average rate; real rates depend on the regional power mix and fall in other watersheds. Dry cooling’s extra electricity is not modeled.</li>
+        <li>Indirect water uses the 2022 average of each site’s regional grid. It leaves out companies’ own power purchase agreements and on-site generation, and the power plants can be in other watersheds. A dropped site uses the grid covering most of its watershed, so its region is approximate.</li>
+        <li>Indirect water excludes evaporation from hydropower reservoirs. Reservoirs evaporate based on their surface area and climate, not on how much power they generate (Masanet 2026), and almost no new hydropower is being built (EIA: new capacity is mostly solar, batteries, wind and some gas). So new data center load doesn’t add reservoir evaporation. Counting it (all of a reservoir’s evaporation assigned to its dam’s primary purpose, Siddik et al. 2024) would raise the current total from {Math.round(ds.sites.reduce((a, s) => a + s.p.indirect_gal_yr_current, 0) / 365e6)} to {Math.round(ds.sites.reduce((a, s) => a + s.p.indirect_with_reservoir_gal_yr_current, 0) / 365e6)} million gallons a day.</li>
+        <li>Indirect water uses LBNL’s national average PUE (1.4) for every site; hyperscale and colocation sites average slightly lower, so this is a modest upper bound. Dry cooling uses more electricity than evaporative cooling (EPRI 2025 describes air-cooled chillers as “less energy efficient”; one measured comparison in Nevada found 6.4–10.2% higher PUE at a non-evaporative site, and company statements claim water-cooled sites use 25–35% less electricity), so dry sites’ indirect water is likely somewhat understated and evaporative sites’ somewhat overstated. We don’t model this because no source gives a consistent figure. (Sources: EPRI 2025; Han et al. 2026.)</li>
         <li>A high share of flow or a stressed watershed shows exposure, not measured harm.</li>
       </ul>
 
@@ -72,6 +75,11 @@ people-equivalent = gallons per day ÷ ${GAL_PER_PERSON_DAY} gal per person per 
         <li>Electric Power Research Institute (2025). Fresh water consumption in data centers.</li>
         <li>Shehabi, A., et al. (2024). 2024 United States Data Center Energy Usage Report, LBNL-2001637.</li>
         <li>Google (2026) 2026 Environmental Report; Meta (2026) 2026 Sustainability Report; AWS state sustainability fact sheets (Indiana, Ohio); SpaceX, Memphis / Mid-South (2026).</li>
+        <li>Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use. Water Resources Research, 60(12), e2024WR038350. <a href="https://doi.org/10.1029/2024WR038350">doi:10.1029/2024WR038350</a>; data on <a href="https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/">HydroShare</a> (CC BY 4.0).</li>
+        <li>Masanet, E. (2026). Estimating data center water use: Best practices and critical questions. <a href="https://arxiv.org/abs/2610.04735">arXiv:2610.04735</a> (p. 20, gross vs net reservoir evaporation).</li>
+        <li>U.S. EIA (Feb 20, 2026). New U.S. electric generating capacity expected to reach a record high in 2026. <a href="https://www.eia.gov/todayinenergy/detail.php?id=67205">Today in Energy</a>: planned 2026 additions are 51% solar, 28% batteries and 14% wind, plus 6.3 GW of natural gas. Conventional hydropower is 21 MW of 86 GW in the same inventory (<a href="https://www.eia.gov/electricity/data/eia860m/">EIA-860M, December 2025</a>).</li>
+        <li>HIFLD Electric Retail Service Territories and Control Areas (grid regions); U.S. EIA, EIA-930 Reference Tables (grid names).</li>
+        <li>Han, Y., Li, P., Wierman, A., & Ren, S. (2026). Small bottle, big pipe: Quantifying and addressing the impact of data centers on public water systems. <a href="https://arxiv.org/abs/2603.02705">arXiv:2603.02705</a>.</li>
         <li>Li, P., Yang, J., Islam, M. A., & Ren, S. (2023). Making AI less “thirsty”. arXiv:2304.03271.</li>
         <li>Open-Meteo historical weather API (ERA5 / ERA5-Land reanalysis; Hersbach et al. 2020).</li>
         <li>U.S. Environmental Protection Agency. Statistics and facts (WaterSense). <a href="https://www.epa.gov/watersense/statistics-and-facts">epa.gov/watersense/statistics-and-facts</a>. Citing Dieter, C. A., et al. (2018), Estimated use of water in the United States in 2015, USGS Circular 1441.</li>

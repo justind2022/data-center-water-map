@@ -2,7 +2,9 @@
  * All water arithmetic in one place. Formulas are the methods doc's, verbatim:
  *   kWh = MW x 1000 x hours x utilization
  *   direct gal = kWh x WUE (L/kWh) / 3.785
- *   indirect gal = kWh x 1.2
+ *   indirect gal = kWh x PUE (1.4, LBNL 2024 p. 47) x grid factor (L per kWh of total electricity) / 3.785
+ *     grid factor = the site's balancing authority (a dropped site: its HUC8's), Siddik et al. 2024, 2022 data,
+ *     excluding hydropower reservoir evaporation. Indirect water never enters share of flow or stress.
  *   share of typical flow (month m) = 100 x direct gal_m / median flow gal_m
  *   new SUI_m = min(1, SUI_m + direct gal_m / median flow gal_m)
  */
@@ -50,8 +52,8 @@ export function kwhPerYear(mw: number, util: number): number { return mw * 1000 
 export function directGalPerYear(mw: number, wue: number, util: number, c: Constants): number {
   return kwhPerYear(mw, util) * wue / c.liters_per_gallon;
 }
-export function indirectGalPerYear(mw: number, util: number, c: Constants): number {
-  return kwhPerYear(mw, util) * c.indirect_gal_per_kwh;
+export function indirectGalPerYear(mw: number, util: number, gridLPerKwh: number, c: Constants): number {
+  return kwhPerYear(mw, util) * c.pue * gridLPerKwh / c.liters_per_gallon;
 }
 
 /** Fraction of annual water used in each month (sums to 1). Flat = hours in month / hours in year. */
@@ -108,7 +110,7 @@ export function waterFor(site: Site, sc: Scenario, ds: Dataset): WaterResult {
   const useReported = sc.cooling === 'default' && sc.power === 'current' && site.p.verified;
   const wue = useReported ? site.p.wue_l_per_kwh : rateFor(site, sc.cooling, c);
   const directGalYr = useReported ? site.p.shown_gal_yr : directGalPerYear(mw, wue, c.utilization, c);
-  const indirectGalYr = indirectGalPerYear(mw, c.utilization, c);
+  const indirectGalYr = indirectGalPerYear(mw, c.utilization, site.p.ba_factor_l_per_kwh, c);
   const clim = sc.seasonal ? ds.climate?.sites[site.p.id] ?? null : null;
   const kind = seasonalKind(site, sc.cooling);
   const shape = clim && kind !== 'dry' ? shapeFor(kind, clim) : null;
@@ -134,7 +136,7 @@ export function distribute(directGalYr: number, shape: number[] | null, ws: Wate
 export function dropWater(mw: number, wue: number, util: number, ws: WatershedProps | undefined, c: Constants,
   shape: number[] | null): WaterResult {
   const directGalYr = directGalPerYear(mw, wue, util, c);
-  const indirectGalYr = indirectGalPerYear(mw, util, c);
+  const indirectGalYr = ws ? indirectGalPerYear(mw, util, ws.ba_factor_l_per_kwh, c) : NaN; // outside the mapped watersheds: no grid region
   return { mw, wue, basis: 'estimated', directGalYr, indirectGalYr, ...distribute(directGalYr, shape, ws), seasonalShape: shape };
 }
 

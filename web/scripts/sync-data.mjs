@@ -6,7 +6,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const src = resolve(here, '../../data/processed');
 const dst = resolve(here, '../public/data');
 mkdirSync(dst, { recursive: true });
-const files = ['watersheds.geojson', 'data_centers.geojson', 'constants.json', 'yearly_power.json', 'climate.json'];
+const files = ['watersheds.geojson', 'data_centers.geojson', 'constants.json', 'yearly_power.json', 'climate.json', 'ba_fuel_mix.json'];
 for (const f of files) {
   const p = resolve(src, f);
   const out = f.replace(/\.geojson$/, '.json'); // Pages compresses .json reliably

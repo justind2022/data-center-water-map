@@ -8,7 +8,10 @@ export interface SiteProps {
   epoch_cooling: string; cooling_class: string; wue_l_per_kwh: number;
   rate_basis: string | null; rate_source: string | null;
   direct_gal_yr_current: number; direct_gal_yr_planned: number;
-  indirect_gal_yr_current: number; indirect_gal_yr_planned: number;
+  indirect_gal_yr_current: number; indirect_gal_yr_planned: number; // at power plants, excluding reservoir evaporation
+  indirect_with_reservoir_gal_yr_current: number; indirect_with_reservoir_gal_yr_planned: number; // reference only
+  ba: string; ba_name: string; ba_factor_l_per_kwh: number; // grid (balancing authority) at the site's exact location
+  ba_basis: 'HIFLD control area' | 'retail utility' | 'company-utility-press';
   pct_flow_current: Monthly | null; pct_flow_planned: Monthly | null;
   cooling_label: 'Evaporative' | 'Dry' | 'Hybrid' | 'Not published';
   evidence_tier: 1 | 2 | 3 | 4;
@@ -21,15 +24,20 @@ export interface Site { p: SiteProps; lon: number; lat: number }
 
 export interface WatershedProps {
   huc8: string; outlet_name: string; upstream_km2: number; sui: Monthly; median_flow_gal: Monthly;
+  ba: string; ba_name: string; ba_factor_l_per_kwh: number; // approximate grid region, for dropped sites' indirect water only
 }
 export interface WatershedFeature { type: 'Feature'; properties: WatershedProps; geometry: GeoJSON.Polygon | GeoJSON.MultiPolygon }
 export interface WatershedCollection { type: 'FeatureCollection'; features: WatershedFeature[] }
 
 export interface Constants {
   wue_low_l_per_kwh: number; wue_typical_l_per_kwh: number; wue_high_l_per_kwh: number;
-  indirect_gal_per_kwh: number; utilization: number; size_presets_mw: number[];
+  pue: number; utilization: number; size_presets_mw: number[];
   liters_per_gallon: number; wue_google_evap_pooled_l_per_kwh: number;
 }
+export type FuelGroup = 'nuclear' | 'coal' | 'gas' | 'hydro' | 'wind+solar' | 'other';
+/** One grid's electricity use by fuel, and its water factor by fuel: fractions in the order of GridMix.fuel_groups. */
+export interface FuelMix { name: string; l_per_kwh: number; power: number[]; water: number[] }
+export interface GridMix { year: number; fuel_groups: FuelGroup[]; grids: Record<string, FuelMix> }
 export interface YearlyPower { years: number[]; sites: Record<string, number[]>; total_mw: number[] }
 
 export interface SiteClimate { twb: number[]; tdb: number[]; f_hot: number[]; elev_m?: number }
@@ -42,5 +50,5 @@ export interface Climate {
 export interface Dataset {
   sites: Site[]; siteById: Map<string, Site>;
   watersheds: WatershedCollection; wsByHuc8: Map<string, WatershedProps>;
-  constants: Constants; yearly: YearlyPower; climate: Climate | null;
+  constants: Constants; yearly: YearlyPower; climate: Climate | null; gridMix: GridMix;
 }

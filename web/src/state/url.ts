@@ -6,7 +6,7 @@ export type DropCool = 'dry' | 'avg' | 'evap';
 export interface Drop { id: string; lat: number; lon: number; mw: number; cool: DropCool }
 export interface AppState {
   view: View; month: number; cooling: Cooling;
-  layer: 'sui' | 'impact'; site: string | null; drops: Drop[]; sel: string | null;
+  layer: 'sui' | 'impact' | 'grid'; site: string | null; drops: Drop[]; sel: string | null;
   label: 'all' | 'Evaporative' | 'Dry' | 'Hybrid'; verified: boolean;
   present: boolean; panel: boolean; play: boolean; dropMode: boolean; dropMw: number; dropCool: DropCool; fig: string | null;
 }
@@ -24,7 +24,7 @@ function parse(): AppState {
   s.view = str('view', s.view, ['map', 'findings', 'cases', 'about']);
   s.month = Math.min(11, Math.max(0, num('month', s.month + 1) - 1));
   s.cooling = str('cooling', s.cooling, ['default', 'dry', 'avg', 'evap']); // the all-modeled view lives on Findings only
-  s.layer = str('layer', s.layer, ['sui', 'impact']); s.site = q.get('site');
+  s.layer = str('layer', s.layer, ['sui', 'impact', 'grid']); s.site = q.get('site');
   s.label = str('label', s.label, ['all', 'Evaporative', 'Dry', 'Hybrid']); s.verified = q.get('verified') === '1';
   s.present = q.get('present') === '1'; s.panel = q.get('panel') !== '0'; s.play = q.get('play') === '1';
   s.dropMw = num('dropMw', s.dropMw); s.dropCool = str('dropCool', s.dropCool, ['dry', 'avg', 'evap']);

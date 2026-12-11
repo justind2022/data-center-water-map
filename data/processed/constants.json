@@ -2,7 +2,7 @@
   "wue_low_l_per_kwh": 0.2,
   "wue_typical_l_per_kwh": 0.36,
   "wue_high_l_per_kwh": 2.8,
-  "indirect_gal_per_kwh": 1.2,
+  "pue": 1.4,
   "utilization": 0.5,
   "size_presets_mw": [
     20,

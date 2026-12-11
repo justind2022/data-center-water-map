@@ -1,0 +1,80 @@
+site,ba,basis,source_url
+Colossus 2,TVA,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+OpenAI Stargate Abilene,ERCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Anthropic-Amazon New Carlisle,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Meta Prometheus,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Microsoft Fairwater Atlanta,SOCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Google Pryor (North),SWPP,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Microsoft Fairwater Wisconsin,MISO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Google Fort Wayne,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Google Columbus,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Google New Albany,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Anthropic Lake Mariner,NYIS,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Google Mesa,SRP,company-utility-press,https://blog.google/outreach-initiatives/sustainability/google-carbon-free-data-center-arizona ; https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0
+Google Red Oak,ERCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Colossus 1,TVA,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Google Council Bluffs (East),MISO,retail utility,https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0
+CoreWeave Denton TX,ERCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+QTS Richmond 1,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Meta Rosemount,MISO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Amazon Madison Mega Site,MISO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Google Bristow,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Microsoft Goodyear,AZPS,company-utility-press,https://aps.com/runway ; https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0
+Meta Jeffersonville,MISO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Google Kansas City East,SWPP,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Meta Temple,ERCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+AWS New Albany,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Google Omaha,SWPP,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Google Lincoln,SWPP,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+QTS Richmond 2,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Google The Dalles,BPAT,retail utility,https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0
+QTS Richmond 3,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Meta Montgomery,SOCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Meta Kuna,IPCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Meta Cheyenne,WACM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Amazon Ridgeland,MISO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Meta Huntsville,TVA,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Coreweave Helios,ERCO,company-utility-press,https://www.galaxy.com/newsroom/secures-ercot-approval-at-helios-data-center
+Microsoft Project Osmium,MISO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Meta Eagle Mountain,PACE,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Meta Aiken,SC,company-utility-press,https://www.utilitydive.com/news/meta-silicon-ranch-partner-south-carolina-solar-farm-aiken-data-center/758112/ ; https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0
+Google Midlothian,ERCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Google Storey County,NEVP,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Meta Los Lunas,PNM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Google Lancaster,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Meta-QTS Hillsboro 2,PGE,retail utility,https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0
+Google Arcola,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Google Papillion,SWPP,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Meta Gallatin,TVA,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+CoreWeave Ellendale ND,MISO,company-utility-press,https://www.psc.nd.gov/webdocs/case/23-0322/001-010.pdf
+Meta Sarpy,SWPP,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+CoreWeave Chester VA,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+AWS Berwick,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+CoreWeave Marble NC,DUK,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Core42 Lake Mariner,NYIS,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Microsoft SAT40,ERCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+STACK Infrastructure NVA02,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Microsoft-Nebius New Jersey,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Stream Phoenix,AZPS,company-utility-press,https://datacenterfrontier.com/cloud/article/11429759/voices-of-the-industry ; https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0
+Microsoft SAT14,ERCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Vantage TX1,ERCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+CoreWeave Dalton 1 & 2,SOCO,company-utility-press,https://daltoncitizen.com/news/local_news/new-data-center-will-be-large-electricity-customer-for-dalton-utilities/article_10cc2b65-3885-504c-b2f7-49aa00eb7d81.html ; https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0
+xAI QTS Atlanta,SOCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Anthropic Abernathy,SWPP,company-utility-press,https://d1io3yog0oux5.cloudfront.net/_d10add556f156af05e3fc697819b21c1/terawulf/db/2265/21631/pdf/Abernathy+JV+Announcement+Pres+Oct+2025vF.pdf
+Anthropic Barber Lake,ERCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Anthropic River Bend,MISO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+CoreWeave Lancaster Greenfield site,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+CoreWeave Muskogee OK,SWPP,company-utility-press,https://www.datacenterknowledge.com/build-design/core-scientific-bets-on-1-5-gw-ai-campus-in-oklahoma ; https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0
+Crusoe Abilene Expansion,ERCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Goodnight,ERCO,company-utility-press,https://interchange.puc.texas.gov/Documents/59220_12_1611675.PDF
+Google Cedar Rapids,MISO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Meta Bowling Green,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+Meta Hyperion,MISO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+OpenAI Stargate Lordstown,PJM,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+OpenAI Stargate Michigan,MISO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+OpenAI Stargate Milam,ERCO,company-utility-press,https://baxtel.com/campus/sb-energy-stargate-milam-campus
+OpenAI Stargate New Mexico,EPE,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+OpenAI Stargate Shackelford,ERCO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+OpenAI Stargate Wisconsin,MISO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+QTS Cedar Rapids,MISO,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
+QTS Eagle Mountain,PACE,HIFLD control area,https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0
