@@ -1,3 +1,4 @@
+import { SHOW_FINDINGS } from '../config';
 import { useCallback, useState } from 'react';
 import type { Cooling } from '../model/water';
 
@@ -21,7 +22,7 @@ function parse(): AppState {
   const s: AppState = { ...DEFAULTS, drops: [] };
   const num = (k: string, d: number) => (q.has(k) && !isNaN(Number(q.get(k))) ? Number(q.get(k)) : d);
   const str = <T extends string>(k: string, d: T, ok: readonly T[]): T => (ok.includes(q.get(k) as T) ? (q.get(k) as T) : d);
-  s.view = str('view', s.view, ['map', 'findings', 'cases', 'about']);
+  s.view = str('view', s.view, SHOW_FINDINGS ? ['map', 'findings', 'cases', 'about'] : ['map', 'cases', 'about']);
   s.month = Math.min(11, Math.max(0, num('month', s.month + 1) - 1));
   s.cooling = str('cooling', s.cooling, ['default', 'dry', 'avg', 'evap']); // the all-modeled view lives on Findings only
   s.layer = str('layer', s.layer, ['sui', 'impact', 'grid']); s.site = q.get('site');

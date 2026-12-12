@@ -1,6 +1,7 @@
 import type { Dataset } from '../data/types';
 import { CYCLES_OF_CONCENTRATION, HYBRID_BASE } from '../model/seasonal';
-import { ABOUT_INTRO, AI_DISCLOSURE } from '../content/text';
+import { ABOUT_INTRO, AI_DISCLOSURE, CONTRIBUTIONS } from '../content/text';
+import SOURCES from '../content/sources.json';
 import { GAL_PER_PERSON_DAY } from '../util/format';
 
 const TIERS = [
@@ -15,9 +16,11 @@ export default function About({ ds }: { ds: Dataset }) {
   const count = (t: number) => ds.sites.filter(s => s.p.evidence_tier === t).length;
   return (
     <div className="page"><div className="inner" style={{ maxWidth: 860 }}>
-      <h1>About this tool</h1>
+      <h1>Project info</h1>
       {ABOUT_INTRO ? <p>{ABOUT_INTRO}</p> : <div className="todo">Team introduction to be written (src/content/text.ts → ABOUT_INTRO).</div>}
 
+      <details className="section">
+      <summary><h2>Methods notes</h2><span className="muted small">What is on the map, how each site’s water is set, formulas, constants and limitations</span></summary>
       <h2 style={{ marginTop: 20 }}>What is on the map</h2>
       <ul>
         <li><b>Sites:</b> the {ds.sites.length} US sites in Epoch AI’s <i>AI data centers</i> dataset ({ds.sites.filter(s => s.p.status === 'operating').length} operating, {ds.sites.filter(s => s.p.status === 'planned').length} planned), with IT power by date from Epoch’s timelines. Coordinates from the U.S. Census Geocoder and OpenStreetMap Nominatim.</li>
@@ -67,28 +70,27 @@ people-equivalent = gallons per day ÷ ${GAL_PER_PERSON_DAY} gal per person per 
         <li>A high share of flow or a stressed watershed shows exposure, not measured harm.</li>
       </ul>
 
-      <h2 style={{ marginTop: 20 }}>Sources</h2>
-      <ul className="small">
-        <li>Epoch AI (2026). AI data centers [data set], CC BY 4.0. <a href="https://epoch.ai/data/ai-data-centers">epoch.ai/data/ai-data-centers</a></li>
-        <li>Miller, O. L., et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020. USGS. <a href="https://doi.org/10.5066/P1CFYEHO">doi:10.5066/P1CFYEHO</a>; USGS National Water Availability Assessment Data Companion (SUI and streamflow).</li>
-        <li>U.S. Geological Survey. Watershed Boundary Dataset, October 2020. ScienceBase item 67082a0fd34e969edc5a1cca.</li>
-        <li>Electric Power Research Institute (2025). Fresh water consumption in data centers.</li>
-        <li>Shehabi, A., et al. (2024). 2024 United States Data Center Energy Usage Report, LBNL-2001637.</li>
-        <li>Google (2026) 2026 Environmental Report; Meta (2026) 2026 Sustainability Report; AWS state sustainability fact sheets (Indiana, Ohio); SpaceX, Memphis / Mid-South (2026).</li>
-        <li>Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use. Water Resources Research, 60(12), e2024WR038350. <a href="https://doi.org/10.1029/2024WR038350">doi:10.1029/2024WR038350</a>; data on <a href="https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/">HydroShare</a> (CC BY 4.0).</li>
-        <li>Masanet, E. (2026). Estimating data center water use: Best practices and critical questions. <a href="https://arxiv.org/abs/2610.04735">arXiv:2610.04735</a> (p. 20, gross vs net reservoir evaporation).</li>
-        <li>U.S. EIA (Feb 20, 2026). New U.S. electric generating capacity expected to reach a record high in 2026. <a href="https://www.eia.gov/todayinenergy/detail.php?id=67205">Today in Energy</a>: planned 2026 additions are 51% solar, 28% batteries and 14% wind, plus 6.3 GW of natural gas. Conventional hydropower is 21 MW of 86 GW in the same inventory (<a href="https://www.eia.gov/electricity/data/eia860m/">EIA-860M, December 2025</a>).</li>
-        <li>HIFLD Electric Retail Service Territories and Control Areas (grid regions); U.S. EIA, EIA-930 Reference Tables (grid names).</li>
-        <li>Han, Y., Li, P., Wierman, A., & Ren, S. (2026). Small bottle, big pipe: Quantifying and addressing the impact of data centers on public water systems. <a href="https://arxiv.org/abs/2603.02705">arXiv:2603.02705</a>.</li>
-        <li>Li, P., Yang, J., Islam, M. A., & Ren, S. (2023). Making AI less “thirsty”. arXiv:2304.03271.</li>
-        <li>Open-Meteo historical weather API (ERA5 / ERA5-Land reanalysis; Hersbach et al. 2020).</li>
-        <li>U.S. Environmental Protection Agency. Statistics and facts (WaterSense). <a href="https://www.epa.gov/watersense/statistics-and-facts">epa.gov/watersense/statistics-and-facts</a>. Citing Dieter, C. A., et al. (2018), Estimated use of water in the United States in 2015, USGS Circular 1441.</li>
-        <li>U.S. Census Bureau Geocoder; OpenStreetMap contributors (Nominatim), ODbL. Basemap tiles © Esri, HERE, Garmin, © OpenStreetMap contributors (Esri World Light Gray Canvas).</li>
-        <li>Full methods, validation checks and decisions: the project’s methods document and <a href="https://github.com/justind2022/data-center-water-map">github.com/justind2022/data-center-water-map</a>.</li>
-      </ul>
+      </details>
 
-      <h2 style={{ marginTop: 20 }}>AI assistance disclosure</h2>
+      <h2 style={{ marginTop: 24 }}>Team contributions</h2>
+      {CONTRIBUTIONS ? <p>{CONTRIBUTIONS}</p> : <div className="todo">Team contributions to be written (src/content/text.ts → CONTRIBUTIONS).</div>}
+
+      <h2 style={{ marginTop: 24 }}>Use of AI</h2>
       {AI_DISCLOSURE ? <p>{AI_DISCLOSURE}</p> : <div className="todo">Team disclosure statement to be written (src/content/text.ts → AI_DISCLOSURE). Must state that the web tool’s code was written with AI coding assistance (Claude) under the team’s direction and review, with the professor’s approval; that data selection, methods, assumptions, analysis choices, narration and on-screen text are the team’s own.</div>}
+
+      <details className="section">
+      <summary><h2>Sources</h2><span className="muted small">{SOURCES.entries.length} references, grouped by what they were used for</span></summary>
+      <p className="small muted">Generated from the project’s methods document and the source columns of its reference data files (web/scripts/build-sources.mjs). Code and data: <a href="https://github.com/justind2022/data-center-water-map">github.com/justind2022/data-center-water-map</a>.</p>
+      {SOURCES.groups.map(g => (
+        <div key={g}>
+          <h3 style={{ marginTop: 14 }}>{g}</h3>
+          <ul className="sources">{SOURCES.entries.filter(e => e.group === g).map(e => (
+            <li key={e.citation}>{e.citation}{' '}
+              {e.url ? <a href={e.url} target="_blank" rel="noreferrer">link</a> : <span className="muted">(no link recorded)</span>}
+              {'more' in e && e.more?.map((u, i) => <span key={u}>{' · '}<a href={u} target="_blank" rel="noreferrer">link {i + 2}</a></span>)}
+            </li>))}</ul>
+        </div>))}
+      </details>
     </div></div>
   );
 }

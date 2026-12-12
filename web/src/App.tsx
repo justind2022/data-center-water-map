@@ -11,6 +11,7 @@ import Controls from './components/Controls';
 import Legend from './components/Legend';
 import { DropPanel, EmptyPanel, SitePanel } from './components/Panels';
 import Findings from './components/Findings';
+import { SHOW_FINDINGS } from './config';
 import Cases from './components/Cases';
 import About from './components/About';
 
@@ -20,6 +21,12 @@ export default function App() {
   const [state, update] = useAppState();
   useEffect(() => { loadDataset().then(setDs).catch(e => setErr(String(e))); }, []);
   useEffect(() => { document.body.classList.toggle('present', state.present); }, [state.present]);
+  useEffect(() => {
+    if (!state.present) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') update({ present: false }); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [state.present, update]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') update({ dropMode: false, play: false }); };
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
@@ -71,13 +78,13 @@ function Loaded({ ds, state, update }: { ds: Dataset; state: AppState; update: (
     <div className="app">
       <nav className="nav">
         <span className="brand">Data Center Water Map</span>
-        {(['map', 'findings', 'cases', 'about'] as const).map(v => <a key={v} className={`tab${state.view === v ? ' on' : ''}`} onClick={() => update({ view: v })}>{v === 'map' ? 'Map' : v === 'findings' ? 'Findings' : v === 'cases' ? 'Case studies' : 'About'}</a>)}
+        {(['map', 'findings', 'cases', 'about'] as const).filter(v => v !== 'findings' || SHOW_FINDINGS).map(v => <a key={v} className={`tab${state.view === v ? ' on' : ''}`} onClick={() => update({ view: v })}>{v === 'map' ? 'Map' : v === 'findings' ? 'Findings' : v === 'cases' ? 'Case studies' : 'Project info'}</a>)}
         <span className="spacer" />
         <span className="small muted credit">EEPS 830 · Brown University · Justin Dang and Joohyun Cha</span>
         <button className="small" onClick={() => navigator.clipboard.writeText(window.location.href)}>Copy link</button>
         <button className="small" onClick={() => update({ present: true })}>Presentation mode</button>
       </nav>
-      {state.present && <button className="small" style={{ position: 'fixed', bottom: 8, right: 8, zIndex: 1000, opacity: 0.4 }} onClick={() => update({ present: false })}>exit presentation</button>}
+      {state.present && <button className="exit-present" onClick={() => update({ present: false })} title="Exit presentation mode (Esc)">Exit presentation <span className="muted">Esc</span></button>}
       <div className={`main${state.view === 'map' ? ' map-view' : ''}`}>
         {state.view === 'map' && (
           <>
@@ -103,7 +110,7 @@ function Loaded({ ds, state, update }: { ds: Dataset; state: AppState; update: (
             )}
           </>
         )}
-        {state.view === 'findings' && <Findings ds={ds} fig={state.fig} />}
+        {SHOW_FINDINGS && state.view === 'findings' && <Findings ds={ds} fig={state.fig} />}
         {state.view === 'cases' && <Cases ds={ds} onOpen={openSite} />}
         {state.view === 'about' && <About ds={ds} />}
       </div>

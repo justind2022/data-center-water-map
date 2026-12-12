@@ -1,3 +1,4 @@
+import { SHOW_FINDINGS } from '../config';
 import type { Dataset, Site, WatershedProps } from '../data/types';
 import type { AppState, Drop } from '../state/url';
 import { MONTHS, peak, DRY_LOW_MEASURED_L_PER_KWH, shownCooling, waterFor, type WaterResult } from '../model/water';
@@ -159,7 +160,7 @@ export function EmptyPanel({ ds, sites, results, label }: { ds: Dataset; sites: 
           <li>Use <b>Drop a data center</b> to place a hypothetical site anywhere; drop two to compare.</li>
           <li>Switch <b>Color by</b> to <b>Share of flow</b> to see how much of each watershed's flow its data centers use, or to <b>Power plant water</b> to see how much water each region's power plants use per kWh.</li>
         </ul>
-        <p className="hint">Dot size = on-site water. Fill color = cooling design (all one color under an all-dry, all-evaporative or US-average scenario). Dark ring = operator-reported water. Only operating sites are shown; planned growth is on the Findings page.</p>
+        <p className="hint">Dot size = on-site water. Fill color = cooling design (all one color under an all-dry, all-evaporative or US-average scenario). Dark ring = operator-reported water. Only operating sites are shown{SHOW_FINDINGS ? '; planned growth is on the Findings page' : ''}.</p>
       </div>
     </div>
   );

@@ -1,0 +1,396 @@
+{
+ "generated_by": "web/scripts/build-sources.mjs",
+ "groups": [
+  "Datasets",
+  "Water use rates and constants",
+  "Grid and power data",
+  "Site-specific sources",
+  "Validation"
+ ],
+ "entries": [
+  {
+   "group": "Datasets",
+   "citation": "Epoch AI. (2026). AI data centers [Data set]. CC BY 4.0. Retrieved December 4, 2026.",
+   "url": "https://epoch.ai/data/ai-data-centers",
+   "more": [
+    "https://epoch.ai/data/data-centers-documentation/methodology"
+   ],
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Datasets",
+   "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+   "url": "https://doi.org/10.5066/P1CFYEHO",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Datasets",
+   "citation": "U.S. Geological Survey. (2025). National Water Availability Assessment Data Companion [Data set]. SUI README; streamflow README",
+   "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/sui/sui_iwa-assessment-outputs-conus-2025_README.html",
+   "more": [
+    "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/strflow/strflow_iwa-assessment-outputs-conus-2025_README.html"
+   ],
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Datasets",
+   "citation": "U.S. Geological Survey. October 2020 version of the Watershed Boundary Dataset [Data set]. ScienceBase.",
+   "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Datasets",
+   "citation": "U.S. Census Bureau. Census Geocoder (Public_AR_Current benchmark).",
+   "url": "https://geocoding.geo.census.gov/geocoder/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Datasets",
+   "citation": "OpenStreetMap contributors. Nominatim. Data under the Open Database License.",
+   "url": "https://nominatim.openstreetmap.org/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Datasets",
+   "citation": "Open-Meteo historical weather API (ERA5 / ERA5-Land reanalysis; Hersbach et al. 2020). Used for the seasonal model’s wet-bulb temperatures.",
+   "url": null,
+   "from": "About page (not yet in docs/methods.md)"
+  },
+  {
+   "group": "Datasets",
+   "citation": "Basemap tiles © Esri, HERE, Garmin, © OpenStreetMap contributors (Esri World Light Gray Canvas).",
+   "url": null,
+   "from": "About page (not yet in docs/methods.md)"
+  },
+  {
+   "group": "Water use rates and constants",
+   "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+   "url": "https://doi.org/10.71468/P1WC7Q",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Water use rates and constants",
+   "citation": "Electric Power Research Institute. (2025). Fresh water consumption in data centers.",
+   "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Water use rates and constants",
+   "citation": "U.S. Environmental Protection Agency. (2026). Statistics and facts (WaterSense). Citing Dieter, C. A., et al. (2018). Estimated use of water in the United States in 2015 (USGS Circular 1441).",
+   "url": "https://www.epa.gov/watersense/statistics-and-facts",
+   "more": [
+    "https://doi.org/10.3133/cir1441"
+   ],
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Water use rates and constants",
+   "citation": "Google. (2026). 2026 environmental report.",
+   "url": "https://sustainability.google/reports/google-2026-environmental-report/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Water use rates and constants",
+   "citation": "Meta. (2026). 2026 sustainability report.",
+   "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Water use rates and constants",
+   "citation": "Amazon Web Services. (2026). Indiana sustainability fact sheet.",
+   "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Water use rates and constants",
+   "citation": "Amazon Web Services. (2026). Ohio sustainability fact sheet.",
+   "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-ohio.pdf",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Water use rates and constants",
+   "citation": "Amazon. (2026). Madison County, MS [Brochure].",
+   "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Water use rates and constants",
+   "citation": "Amazon. Reducing water usage in AWS data centers.",
+   "url": "https://aboutamazon.com/news/aws/reducing-water-usage-in-aws-data-centers",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Water use rates and constants",
+   "citation": "Li, P., Yang, J., Islam, M. A., & Ren, S. (2023). Making AI less “thirsty”: Uncovering and addressing the secret water footprint of AI models. arXiv:2304.03271.",
+   "url": null,
+   "from": "About page (not yet in docs/methods.md)"
+  },
+  {
+   "group": "Water use rates and constants",
+   "citation": "Han, Y., Li, P., Wierman, A., & Ren, S. (2026). Small bottle, big pipe: Quantifying and addressing the impact of data centers on public water systems. arXiv:2603.02705.",
+   "url": "https://arxiv.org/abs/2603.02705",
+   "from": "About page (not yet in docs/methods.md)"
+  },
+  {
+   "group": "Grid and power data",
+   "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. HydroShare. (file used: Water IMPACT-Data_Consumption_2022_v1.1.csv)",
+   "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Grid and power data",
+   "citation": "Homeland Infrastructure Foundation-Level Data (HIFLD). Control Areas [Data set], public copy: ArcGIS FeatureServer",
+   "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Grid and power data",
+   "citation": "HIFLD. Electric Retail Service Territories [Data set]: ArcGIS FeatureServer",
+   "url": "https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Grid and power data",
+   "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use. Water Resources Research, 60(12), e2024WR038350. (open copy)",
+   "url": "https://doi.org/10.1029/2024WR038350",
+   "more": [
+    "https://par.nsf.gov/servlets/purl/10621331"
+   ],
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Grid and power data",
+   "citation": "Masanet, E. (2026). Estimating data center water use: Best practices and critical questions. arXiv 2610.04735, p. 20.",
+   "url": "https://arxiv.org/pdf/2610.04735",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Grid and power data",
+   "citation": "U.S. Energy Information Administration. (2026, February 20). New U.S. electric generating capacity expected to reach a record high in 2026.",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=67205",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Grid and power data",
+   "citation": "U.S. Energy Information Administration. (2025). Preliminary Monthly Electric Generator Inventory (EIA-860M), December 2025.",
+   "url": "https://www.eia.gov/electricity/data/eia860m/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Grid and power data",
+   "citation": "U.S. Energy Information Administration. EIA-930 Reference Tables (balancing authority names).",
+   "url": null,
+   "from": "About page (not yet in docs/methods.md)"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS.",
+   "url": "https://www.spacex.com/Mid-South",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Daily Memphian. (2025). What a year's worth of xAI power bills tell us.",
+   "url": "https://dailymemphian.com/article/58474/analyzing-xai-mlgw-bills",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "QTS Data Centers. How QTS data centers use closed-loop cooling to eliminate ongoing water use.",
+   "url": "https://q.com/resources/how-qts-data-centers-use-closed-loop-cooling-to-eliminate-ongoing-water-use/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Data Center Frontier. Thinking hyperscale: QTS positions Richmond as cloud campus.",
+   "url": "https://www.datacenterfrontier.com/cloud/article/11430780/thinking-hyperscale-qts-positions-richmond-as-cloud-campus",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Chesterfield County. (2026). Data centers.",
+   "url": "https://www.chesterfield.gov/datacenters",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Datacenter Map. QTS Atlanta-Metro DC 1.",
+   "url": "https://www.datacentermap.com/usa/georgia/atlanta/qts-atlanta/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Meta. (2026). Meta's Cheyenne data center [Fact sheet].",
+   "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Cheyenne-Data-Center.pdf",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Meta. (2026). Meta's Aiken data center [Fact sheet].",
+   "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Aiken-Data-Center.pdf",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Meta Engineering. (2026, October 19). Inside Prometheus: Meta's journey to a gigawatt-scale supercluster.",
+   "url": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Meta. (2022). Public water reporting: Expanding the operating envelope.",
+   "url": "https://sustainability.atmeta.com/wp-content/uploads/2022/02/Public-Water-Reporting_Expanding-the-Operating-Envelope.pdf",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Grist. (2026). Nebraska wants data centers to come clean about water usage.",
+   "url": "https://grist.org/climate-energy/nebraska-wants-data-centers-to-come-clean-about-water-usage/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Nebraska Examiner. (2026, July 9). Data centers can guzzle serious water.",
+   "url": "https://nebraskaexaminer.com/2026/07/09/data-centers-can-guzzle-serious-water-as-some-nebraskans-worry-tech-giants-seek-solutions/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Cowboy State Daily. (2026, May 8). As data centers boom, Wyomingites want to know where the water's coming.",
+   "url": "https://cowboystatedaily.com/2026/05/08/as-data-centers-boom-wyomingites-want-to-know-where-the-waters-coming-from/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Citizen Portal. (2026). Meta says Aiken data center will use closed-loop cooling [SC Senate Judiciary Committee testimony].",
+   "url": "https://citizenportal.ai/articles/7719757/South-Carolina/2026-Legislative-Meetings/Meta-says-Aiken-data-center-will-use-closed-loop-cooling-create-construction-jobs-and-report-operational-metrics",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "WABE. Atlanta claims one of the largest data centers in the world.",
+   "url": "https://www.wabe.org/atlanta-claims-one-largest-data-centers-world/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "datacenterHawk. QTS DC 2, 1025 Jefferson Street NW.",
+   "url": "https://www.datacenterhawk.com/marketplace/providers/qts/1025-jefferson-street-nw/dc-2",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Neocloud Group. Chirisa Technology Park, Chester.",
+   "url": "https://neocloudgroup.com/registry/ctp-chester-va-coreweave",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Epoch AI site timelines (building-by-building notes) for QTS Richmond 1–3, Meta-QTS Hillsboro 2, CoreWeave Chester VA, Colossus 1 and Meta Los Lunas, in the Epoch dataset cited above",
+   "url": null,
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Grid region (balancing authority) for Goodnight: Texas PUC filing, docket 59220",
+   "url": "https://interchange.puc.texas.gov/Documents/59220_12_1611675.PDF",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Grid region (balancing authority) for CoreWeave Helios: Galaxy, ERCOT approval",
+   "url": "https://www.galaxy.com/newsroom/secures-ercot-approval-at-helios-data-center",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Grid region (balancing authority) for Anthropic Abernathy: TeraWulf JV presentation, Oct 2025",
+   "url": "https://d1io3yog0oux5.cloudfront.net/_d10add556f156af05e3fc697819b21c1/terawulf/db/2265/21631/pdf/Abernathy+JV+Announcement+Pres+Oct+2025vF.pdf",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Grid region (balancing authority) for CoreWeave Muskogee: Business Wire, May 2026",
+   "url": "https://www.businesswire.com/news/home/20260506005927/en/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Grid region (balancing authority) for Google Mesa: Google blog",
+   "url": "https://blog.google/outreach-initiatives/sustainability/google-carbon-free-data-center-arizona",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Grid region (balancing authority) for Microsoft Goodyear: APS",
+   "url": "https://aps.com/runway",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Grid region (balancing authority) for Meta Aiken: Utility Dive",
+   "url": "https://www.utilitydive.com/news/meta-silicon-ranch-partner-south-carolina-solar-farm-aiken-data-center/758112/",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Grid region (balancing authority) for CoreWeave Dalton: Daily Citizen-News",
+   "url": "https://www.dailycitizen.news/news/local_news/new-data-center-will-be-large-electricity-customer-for-dalton-utilities/article_10cc2b65-3885-504c-b2f7-49aa00eb7d81.html",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Grid region (balancing authority) for CoreWeave Ellendale: North Dakota PSC case 23-0322",
+   "url": "https://www.psc.nd.gov/webdocs/case/23-0322/001-010.pdf",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Grid region (balancing authority) for Stargate Milam: Baxtel (weakest: one industry directory)",
+   "url": "https://baxtel.com/campus/sb-energy-stargate-milam-campus",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Grid region (balancing authority) for Stream Phoenix: datacenterfrontier.com.",
+   "url": "https://datacenterfrontier.com/cloud/article/11429759/voices-of-the-industry",
+   "from": "data/reference/site_balancing_authority.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Grid region (balancing authority) for CoreWeave Dalton 1 & 2: daltoncitizen.com.",
+   "url": "https://daltoncitizen.com/news/local_news/new-data-center-will-be-large-electricity-customer-for-dalton-utilities/article_10cc2b65-3885-504c-b2f7-49aa00eb7d81.html",
+   "from": "data/reference/site_balancing_authority.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Grid region (balancing authority) for CoreWeave Muskogee OK: datacenterknowledge.com.",
+   "url": "https://www.datacenterknowledge.com/build-design/core-scientific-bets-on-1-5-gw-ai-campus-in-oklahoma",
+   "from": "data/reference/site_balancing_authority.csv"
+  },
+  {
+   "group": "Validation",
+   "citation": "Iseri, K. T., & Langbein, W. B. (1974). Large rivers of the United States (USGS Circular 686).",
+   "url": "https://pubs.usgs.gov/circ/1974/0686/report.pdf",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Validation",
+   "citation": "National Park Service. Mississippi River facts.",
+   "url": "https://nps.gov/miss/riverfacts.htm",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Validation",
+   "citation": "Lee, U., Han, J., & Elgowainy, A. (2016). Water consumption factors for electricity generation in the United States (Argonne National Laboratory, GREET), pp. 1 and 22.",
+   "url": "https://greet.anl.gov/files/wcf-2016",
+   "from": "docs/methods.md"
+  },
+  {
+   "group": "Validation",
+   "citation": "Torcellini, P., Long, N., & Judkoff, R. (2003). Consumptive water use for U.S. power production (NREL/TP-550-33905). PDF",
+   "url": "https://19january2021snapshot.epa.gov/sites/static/files/documents/33905.pdf",
+   "from": "docs/methods.md"
+  }
+ ]
+}

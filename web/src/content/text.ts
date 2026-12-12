@@ -9,4 +9,5 @@ export const CASE_TEXT: Record<'memphis' | 'westTexas' | 'nebraska', string> = {
 };
 export const ABOUT_INTRO = '';
 export const AI_DISCLOSURE = '';
+export const CONTRIBUTIONS = '';
 export const TAKEAWAY = '';

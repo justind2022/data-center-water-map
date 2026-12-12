@@ -1,3 +1,4 @@
+import { SHOW_FINDINGS } from '../config';
 import type { Dataset } from '../data/types';
 import type { AppState } from '../state/url';
 import { COOLING_HINTS, COOLING_LABELS, MONTHS, type Cooling } from '../model/water';
@@ -36,7 +37,7 @@ export default function Controls({ ds, state, update }: { ds: Dataset; state: Ap
           <button className={state.dropMode ? 'on' : 'primary'} onClick={() => update({ dropMode: !state.dropMode })}>{state.dropMode ? 'Click the map to place · done' : 'Place on map'}</button>
           {state.drops.length > 0 && <button className="small" onClick={() => update({ drops: [], sel: null })}>Clear {state.drops.length}</button>}
         </div>
-        <div className="row" style={{ marginTop: 6 }}><span className="grow small">IT power <b>{fmtNum(state.dropMw)} MW</b></span>{ds.constants.size_presets_mw.map(v => <button key={v} className={`small${state.dropMw === v ? ' on' : ''}`} onClick={() => update({ dropMw: v })}>{v}</button>)}</div>
+        <div className="row" style={{ marginTop: 6 }}><span className="grow small" style={{ whiteSpace: 'nowrap' }}>IT power <b>{fmtNum(state.dropMw)} MW</b></span>{ds.constants.size_presets_mw.map(v => <button key={v} className={`small${state.dropMw === v ? ' on' : ''}`} onClick={() => update({ dropMw: v })}>{v}</button>)}</div>
         <input type="range" min={10} max={2000} step={10} value={state.dropMw} onChange={e => update({ dropMw: +e.target.value })} />
         <div className="row tight">{(['dry', 'avg', 'evap'] as const).map(c => <button key={c} className={`small${state.dropCool === c ? ' on' : ''}`} onClick={() => update({ dropCool: c })}>{c === 'evap' ? 'Evaporative' : c === 'dry' ? 'Dry' : 'US avg'} · {DROP_RATE(ds, c)}</button>)}<span className="small muted">L/kWh</span></div>
       </div>
@@ -47,7 +48,7 @@ export default function Controls({ ds, state, update }: { ds: Dataset; state: Ap
           <input type="checkbox" checked={state.verified} onChange={e => update({ verified: e.target.checked })} />
           <span>Only operator-verified sites</span>
         </label>
-        <div className="hint" style={{ marginTop: 4 }}>Map shows the {ds.sites.filter(s => s.p.mw_current > 0).length} operating sites. Planned growth is on the Findings page.</div>
+        <div className="hint" style={{ marginTop: 4 }}>Map shows the {ds.sites.filter(s => s.p.mw_current > 0).length} operating sites.{SHOW_FINDINGS && ' Planned growth is on the Findings page.'}</div>
       </div>
     </div>
   );
