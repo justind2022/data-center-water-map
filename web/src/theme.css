@@ -124,6 +124,8 @@ details.section { margin-top: 20px; border-top: 1px solid var(--border); padding
 details.section > summary { cursor: pointer; list-style: revert; }
 details.section > summary h2 { display: inline; margin-right: 10px; }
 ul.sources { font-size: 13px; padding-left: 20px; margin: 4px 0; } ul.sources li { margin: 3px 0; }
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0 4px; }
+.people .card { padding: 14px 16px; } .people ul { margin: 8px 0 0; padding-left: 18px; } .people li { margin: 5px 0; }
 /* Presentation mode: hide secondary chrome, enlarge type. */
 .present { --fs: 17px; }
 .present .nav, .present .filters, .present .secondary, .present .hint { display: none !important; }

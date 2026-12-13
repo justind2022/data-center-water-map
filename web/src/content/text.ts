@@ -7,7 +7,27 @@ export const CASE_TEXT: Record<'memphis' | 'westTexas' | 'nebraska', string> = {
   westTexas: '',
   nebraska: '',
 };
-export const ABOUT_INTRO = '';
 export const AI_DISCLOSURE = '';
-export const CONTRIBUTIONS = '';
+export const CONTRIBUTIONS: { intro: string; people: { name: string; items: string[] }[] } | null = {
+  intro: 'The contributions between Justin Dang and Joohyun Cha were approximately 50/50. The breakdown of work was as follows:',
+  people: [
+    {
+      name: 'Justin Dang',
+      items: [
+        'Led project management and scope planning',
+        'Sourced and chose the datasets, water reports, and fact sheets',
+        'Defined the analysis methodology, constants, and formulas',
+        'Programmed the data pipeline, transformation, and classification',
+      ],
+    },
+    {
+      name: 'Joohyun Cha',
+      items: [
+        'Programmed the interactive map web application',
+        'Researched and wrote the case studies',
+        'Created the project overview',
+      ],
+    },
+  ],
+};
 export const TAKEAWAY = '';

@@ -139,11 +139,11 @@ function AtAGlance({ ds, sites, results, label }: { ds: Dataset; sites: Site[]; 
         <div className="stat-sub">highest: <b>{pct(top.v)}</b>, {top.s.p.name}</div>
       </div>}
       {direct > 0 && <div className="stat">
-        <div className="stat-label">Power plant water (off site)</div>
+        <div className="stat-label">Indirect water (power plants)</div>
         <div className="stat-value">{mgd(indirect)}<span className="stat-unit">million gal/day</span></div>
         <div className="stat-sub"><b>{fmtNum(indirect / direct, 1)}×</b> the on-site water · our estimate from each site’s grid (Siddik et al. 2024). Excludes hydropower reservoir evaporation</div>
       </div>}
-      <p className="hint">This map focuses on direct water: what each site uses on site for cooling, compared with its own watershed. Power plant water is shown for scale only; it uses each regional grid’s average, and the plants can be in other watersheds.</p>
+      <p className="hint">This map focuses on direct water: what each site uses on site for cooling, compared with its own watershed. Indirect water, used at the power plants that supply the electricity, is shown for scale only; it uses each regional grid’s average, and the plants can be in other watersheds.</p>
     </div>
   );
 }
@@ -158,7 +158,7 @@ export function EmptyPanel({ ds, sites, results, label }: { ds: Dataset; sites: 
           <li>Click a watershed for stress and typical flow; click a site for its water, evidence, and share of flow.</li>
           <li>Move the month slider or press Play to see a year of stress.</li>
           <li>Use <b>Drop a data center</b> to place a hypothetical site anywhere; drop two to compare.</li>
-          <li>Switch <b>Color by</b> to <b>Share of flow</b> to see how much of each watershed's flow its data centers use, or to <b>Power plant water</b> to see how much water each region's power plants use per kWh.</li>
+          <li>Switch <b>Color by</b> to <b>Share of flow</b> to see how much of each watershed's flow its data centers use, or to <b>Indirect water</b> to see how much water each region's power plants use per kWh.</li>
         </ul>
         <p className="hint">Dot size = on-site water. Fill color = cooling design (all one color under an all-dry, all-evaporative or US-average scenario). Dark ring = operator-reported water. Only operating sites are shown{SHOW_FINDINGS ? '; planned growth is on the Findings page' : ''}.</p>
       </div>

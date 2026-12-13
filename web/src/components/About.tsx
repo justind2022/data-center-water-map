@@ -1,6 +1,6 @@
 import type { Dataset } from '../data/types';
 import { CYCLES_OF_CONCENTRATION, HYBRID_BASE } from '../model/seasonal';
-import { ABOUT_INTRO, AI_DISCLOSURE, CONTRIBUTIONS } from '../content/text';
+import { AI_DISCLOSURE, CONTRIBUTIONS } from '../content/text';
 import SOURCES from '../content/sources.json';
 import { GAL_PER_PERSON_DAY } from '../util/format';
 
@@ -17,7 +17,6 @@ export default function About({ ds }: { ds: Dataset }) {
   return (
     <div className="page"><div className="inner" style={{ maxWidth: 860 }}>
       <h1>Project info</h1>
-      {ABOUT_INTRO ? <p>{ABOUT_INTRO}</p> : <div className="todo">Team introduction to be written (src/content/text.ts → ABOUT_INTRO).</div>}
 
       <details className="section">
       <summary><h2>Methods notes</h2><span className="muted small">What is on the map, how each site’s water is set, formulas, constants and limitations</span></summary>
@@ -73,7 +72,14 @@ people-equivalent = gallons per day ÷ ${GAL_PER_PERSON_DAY} gal per person per 
       </details>
 
       <h2 style={{ marginTop: 24 }}>Team contributions</h2>
-      {CONTRIBUTIONS ? <p>{CONTRIBUTIONS}</p> : <div className="todo">Team contributions to be written (src/content/text.ts → CONTRIBUTIONS).</div>}
+      {CONTRIBUTIONS ? <>
+        <p>{CONTRIBUTIONS.intro}</p>
+        <div className="people">
+          {CONTRIBUTIONS.people.map(p => (
+            <div className="card" key={p.name}><h3>{p.name}</h3><ul>{p.items.map(i => <li key={i}>{i}</li>)}</ul></div>
+          ))}
+        </div>
+      </> : <div className="todo">Team contributions to be written (src/content/text.ts → CONTRIBUTIONS).</div>}
 
       <h2 style={{ marginTop: 24 }}>Use of AI</h2>
       {AI_DISCLOSURE ? <p>{AI_DISCLOSURE}</p> : <div className="todo">Team disclosure statement to be written (src/content/text.ts → AI_DISCLOSURE). Must state that the web tool’s code was written with AI coding assistance (Claude) under the team’s direction and review, with the professor’s approval; that data selection, methods, assumptions, analysis choices, narration and on-screen text are the team’s own.</div>}

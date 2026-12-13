@@ -27,7 +27,7 @@ export default function Findings({ ds, fig }: { ds: Dataset; fig?: string | null
     { name: 'All dry-cooled (0.2 L/kWh)', current: sum(R.dry, 'directGalYr'), planned: sum(R.dryP, 'directGalYr') },
     { name: 'All at US average (0.36 L/kWh)', current: sum(R.avg, 'directGalYr'), planned: sum(R.avgP, 'directGalYr') },
     { name: 'All evaporative (2.8 L/kWh), worst case', current: sum(R.evap, 'directGalYr'), planned: sum(R.evapP, 'directGalYr') },
-    { name: 'Power plant water, excl. reservoirs (any cooling)', current: sum(R.evid, 'indirectGalYr'), planned: sum(R.evidP, 'indirectGalYr') },
+    { name: 'Indirect water, excl. reservoirs (any cooling)', current: sum(R.evid, 'indirectGalYr'), planned: sum(R.evidP, 'indirectGalYr') },
   ];
   const es = evapShare(ds, R.evid);
   const pts = scatterData(ds, R.def);

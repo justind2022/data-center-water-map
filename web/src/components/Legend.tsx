@@ -19,10 +19,10 @@ export default function Legend({ state }: { state: AppState }) {
         </section>
       ) : state.layer === 'grid' ? (
         <section>
-          <h4>Power plant water (grid factor)</h4>
+          <h4>Indirect water per kWh</h4>
           <div className="ramp">{GRID_RAMP.map(c => <span key={c} style={{ background: c }} />)}</div>
           <div className="ticks between">{GRID_BREAKS.map(b => <span key={b}>{b}</span>)}</div>
-          <div className="note">Water used at power plants per kWh, L/kWh (2022, excluding hydropower reservoirs). Shading is approximate near grid borders; site popups use each site’s exact grid.</div>
+          <div className="note">Water the region’s power plants use to make each kWh of electricity, in L/kWh (2022, excluding hydropower reservoirs). Shading is approximate near grid borders; site popups use each site’s exact grid.</div>
         </section>
       ) : state.layer === 'sui' ? (
         <section title="Share of a typical month's water that is unavailable (dry conditions + consumptive use). USGS, medians of 2010–2020, at each HUC8 watershed's outlet.">

@@ -28,7 +28,7 @@ export default function GridMix({ grid, fuels, approximate }: { grid: FuelMix; f
         <thead><tr><th>Fuel</th><th>Power</th><th>Water</th></tr></thead>
         <tbody>{fuels.map((f, i) => <tr key={f}><td><i className="dot" style={{ background: FUEL_COLOR[f] }} />{FUEL_LABEL[f]}</td><td>{share(grid.power[i])}</td><td>{share(grid.water[i])}</td></tr>)}</tbody>
       </table>
-      <div className="hint">{grid.name} grid{approximate ? ' (approximate grid region)' : ''}, 2022 · Water used at power plants: {grid.l_per_kwh.toFixed(2)} L/kWh · hydropower reservoirs not counted</div>
+      <div className="hint">{grid.name} grid{approximate ? ' (approximate grid region)' : ''}, 2022 · Indirect water: {grid.l_per_kwh.toFixed(2)} L/kWh · hydropower reservoirs not counted</div>
     </div>
   );
 }
