@@ -152,12 +152,19 @@ function Watersheds({ ds, state, impact, preview, onDrop }: Props) {
   return null;
 }
 
+/** The circles have their own layer above the place names, so a city label never covers one. SVG, because only the circles
+ *  themselves catch the mouse: everywhere else it passes through to the watersheds underneath. */
+const SITES_PANE = 'sites';
+
 function SiteMarkers({ ds, state, results, shown, onSelectSite }: Props) {
   const map = useMap();
   const groupRef = useRef<L.LayerGroup | null>(null);
+  const renderer = useRef<L.Renderer | null>(null);
   const cb = useRef(onSelectSite); const dropRef = useRef(state.dropMode);
   useEffect(() => { cb.current = onSelectSite; dropRef.current = state.dropMode; });
   useEffect(() => {
+    if (!map.getPane(SITES_PANE)) map.createPane(SITES_PANE).style.zIndex = '550'; // place names are 500, dropped sites 600
+    renderer.current ??= L.svg({ pane: SITES_PANE });
     const g = L.layerGroup().addTo(map); groupRef.current = g;
     return () => { g.remove(); };
   }, [map]);
@@ -171,6 +178,7 @@ function SiteMarkers({ ds, state, results, shown, onSelectSite }: Props) {
       const cool = shownCooling(s, state.cooling);
       const sel = state.site === s.p.id;
       const m = L.circleMarker([s.lat, s.lon], {
+        pane: SITES_PANE, renderer: renderer.current ?? undefined,
         radius: waterRadius(water.get(s.p.id)!), fillColor: LABEL_COLOR[cool], fillOpacity: !operating ? 0.12 : state.layer === 'impact' ? 0.3 : 0.8, // see-through on the % of flow layer, so the watershed under it shows
         color: sel || r.basis === 'reported' ? '#191919' : '#ffffff', weight: sel ? 3 : r.basis === 'reported' ? 2 : 1.5, // dark ring = the operator’s own figure in this view
         dashArray: operating ? undefined : '3 3',
