@@ -13,7 +13,6 @@ import { MONTHS, peak, shownCooling, dotWaterGalYr } from '../model/water';
 import { galMonth, pct, sui as fsui, fmtNum, mgd } from '../util/format';
 
 import { LABEL_COLOR, SITING_RAMP, gridColor, stressColor, sitingColor, waterRadius } from '../model/colors';
-import { HL } from '../content/highlights';
 
 interface Props {
   ds: Dataset; state: AppState; results: Map<string, WaterResult>; shown: Set<string>;
@@ -48,7 +47,6 @@ export default function MapView(props: Props) {
 function FitUS() {
   const map = useMap();
   useEffect(() => {
-    map.attributionControl?.getContainer()?.setAttribute('data-hl', HL.mapCredits);
     map.attributionControl?.setPrefix(false); // just the credits; every source is listed on Methods and sources
     let fitting = false, moved = false;
     const onMove = () => { if (!fitting) moved = true; };

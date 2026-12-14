@@ -672,13 +672,6 @@
   "off_map": "validation, not shown on the map"
  },
  {
-  "id": "nist-2025",
-  "group": "Water use rates and constants",
-  "citation": "National Institute of Standards and Technology. (2025, August 18). NIST guide to the SI, Appendix B.8: Factors for units listed alphabetically.",
-  "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
-  "used_for": "Liters in a US gallon, 3.785"
- },
- {
   "id": "usgs-watershed-names",
   "group": "Datasets",
   "citation": "U.S. Geological Survey. (n.d.). Watershed Boundary Dataset, 8-digit hydrologic units [Map service]. The National Map (accessed December 14, 2026).",

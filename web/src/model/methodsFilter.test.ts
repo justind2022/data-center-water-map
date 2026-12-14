@@ -73,7 +73,7 @@ describe('links between the page and the map', () => {
       if (c.show.site) expect(rows.some(r => r.id === c.show!.site), c.id).toBe(true);
       if (c.show.layer) expect(['sui', 'impact', 'grid']).toContain(c.show.layer); if (c.show.cooling) expect(['dry', 'avg', 'evap']).toContain(c.show.cooling);
     }
-    expect(ALL_CLAIMS.filter(c => !c.show).every(c => c.section === 'Hover boxes' || c.where === 'Map')).toBe(true); // the only ones with no clear place
+    expect(ALL_CLAIMS.filter(c => !c.show).map(c => c.id)).toEqual([]); // every claim has a place on the map
   });
   it('the map’s ⓘ notes cite no shared constant, formula or source directly: they link to Methods', () => {
     for (const file of ['Panels', 'Controls', 'Legend', 'CoolingTypes']) {

@@ -57,7 +57,7 @@ export default function Methods({ ds, m, jump, update, onShow }: { ds: Dataset; 
           <p className="small muted">At level 1 the water comes first: it is the operator’s own figure, and the rate is worked back from it using the power running at the time. So multiplying a level 1 row across at today’s power can give a different number.</p>
         </section>
         <section id="claims"><h2>Every number on the map</h2>
-          <p className="small muted"><span className="tag src">sourced</span> comes straight from the source. <span className="tag calc">calculated from sourced inputs</span> is our own calculation, using the sources listed. Display choices, like colors and button sizes, are ours and aren’t listed.</p>
+          <p className="small muted"><span className="tag src">sourced</span> comes straight from the source. <span className="tag calc">calculated from sourced inputs</span> is our own calculation, using the sources listed. Display choices, like colors and button sizes, are ours and aren’t listed, and neither are plain labels or common knowledge.</p>
           <Claims siteName={siteName} onShow={onShow} />
         </section>
         <section id="sources"><h2>Sources</h2><Sources siteName={siteName} /></section>

@@ -21,7 +21,6 @@ export function Calculation({ ds }: { ds: Dataset }) {
     ['US average rate', `${c.wue_typical_l_per_kwh} L/kWh`, <>used only when simulating cooling or placing your own site, <Cite id="lbnl-2024">LBNL 2024</Cite></>],
     ['Google’s rate', `${c.wue_google_evap_pooled_l_per_kwh} L/kWh`, <>our calculation: water reported at 7 Google sites with cooling towers ÷ our estimate of their electricity, <Cite id="google-2026">Google 2026</Cite></>],
     ['Lowest dry rate', `${DRY_LOW_MEASURED_L_PER_KWH} L/kWh`, <>our calculation for Google Storey County, behind “Likely high” in the site panels, <Cite id="google-2026">Google 2026</Cite></>],
-    ['Liters per gallon', L, <Cite id="nist-2025">NIST 2025</Cite>],
     ['Home water use', `${GAL_PER_PERSON_DAY} gallons`, <>per person per day, for “about what … people use at home”, <Cite id="epa-2026">EPA 2026</Cite></>],
   ];
   return (
@@ -30,9 +29,9 @@ export function Calculation({ ds }: { ds: Dataset }) {
         <h3>Formulas</h3>
         <ol>
           <li><b>Electricity (IT kWh)</b> = <Cite id="epoch-data">IT power in MW</Cite> × 1,000 × 8,760 hours × utilization</li>
-          <li><b>Direct (on-site) gallons</b> = IT kWh × water rate (WUE, source in each row) ÷ liters per gallon. For verified sites, the operator’s own figure instead</li>
+          <li><b>Direct (on-site) gallons</b> = IT kWh × water rate (WUE, source in each row) ÷ {L} liters per gallon. For verified sites, the operator’s own figure instead</li>
           <li><b>% of typical flow</b> = direct gallons ÷ <Cite id="usgs-water-budget">median monthly streamflow</Cite> at the watershed’s outlet</li>
-          <li><b>Indirect (off-site) gallons</b> = IT kWh × PUE × <Cite id="siddik-2024-data">the grid’s water factor</Cite> ÷ liters per gallon</li>
+          <li><b>Indirect (off-site) gallons</b> = IT kWh × PUE × <Cite id="siddik-2024-data">the grid’s water factor</Cite> ÷ {L}</li>
           <li><b>Water stress</b> = 1 − (streamflow − water used up) ÷ median streamflow, the USGS <Cite id="usgs-stress-definition">supply and use index</Cite>. A site adds its direct % of typical flow, up to 1</li>
         </ol>
         <h3>Evidence levels</h3>

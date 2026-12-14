@@ -269,24 +269,6 @@
      }
     },
     {
-     "id": "C008",
-     "where": "Water use › Direct ⓘ",
-     "claim": "Water used at the data centers themselves, mostly for cooling",
-     "kind": "sourced",
-     "sources": [
-      {
-       "id": "masanet-2026",
-       "short": "Masanet (2026). Estimating data center water use: Best practices and critical questions, p. 20",
-       "citation": "Masanet, E. (2026). Estimating data center water use: Best practices and critical questions. arXiv:2610.04735.",
-       "url": "https://arxiv.org/pdf/2610.04735"
-      }
-     ],
-     "sites": [],
-     "show": {
-      "target": "overview-water"
-     }
-    },
-    {
      "id": "C009",
      "where": "Water use › Direct ⓘ",
      "claim": "For 24 of these sites we use the operator’s own figure (10 reported, 14 from statements or projections)",
@@ -899,48 +881,6 @@
    "name": "Cooling types",
    "rows": [
     {
-     "id": "C031",
-     "where": "Evaporative",
-     "claim": "Evaporative: cooling towers carry heat away by evaporating water, which uses that water up",
-     "kind": "sourced",
-     "sources": [
-      {
-       "id": "masanet-2026",
-       "short": "Masanet (2026). Estimating data center water use: Best practices and critical questions, p. 20",
-       "citation": "Masanet, E. (2026). Estimating data center water use: Best practices and critical questions. arXiv:2610.04735.",
-       "url": "https://arxiv.org/pdf/2610.04735"
-      },
-      {
-       "id": "epri-2025",
-       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
-       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
-       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
-      }
-     ],
-     "sites": [],
-     "show": {
-      "target": "legend-sites"
-     }
-    },
-    {
-     "id": "C032",
-     "where": "Dry",
-     "claim": "Dry: air-cooled chillers and dry coolers release heat to the outside air, using little water",
-     "kind": "sourced",
-     "sources": [
-      {
-       "id": "epri-2025",
-       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, pp. 1, 3",
-       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
-       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
-      }
-     ],
-     "sites": [],
-     "show": {
-      "target": "legend-sites"
-     }
-    },
-    {
      "id": "C033",
      "where": "Dry",
      "claim": "Amazon’s sites use outside air most of the time and water on the hottest days",
@@ -992,171 +932,6 @@
    ]
   },
   {
-   "name": "Hover boxes",
-   "rows": [
-    {
-     "id": "C049",
-     "where": "Watershed",
-     "claim": "Watershed: name, water stress and typical river flow for the month",
-     "kind": "sourced",
-     "sources": [
-      {
-       "id": "usgs-water-budget",
-       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
-       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
-       "url": "https://doi.org/10.5066/P1CFYEHO"
-      },
-      {
-       "id": "usgs-stress-definition",
-       "short": "U.S. Geological Survey (2025). National Water Availability Assessment Data Companion: Surface water supply and use index",
-       "citation": "U.S. Geological Survey. (2025). National Water Availability Assessment Data Companion: Surface water supply and use index [Data set README].",
-       "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/sui/sui_iwa-assessment-outputs-conus-2025_README.html"
-      },
-      {
-       "id": "usgs-streamflow-definition",
-       "short": "U.S. Geological Survey (2025). National Water Availability Assessment Data Companion: Streamflow",
-       "citation": "U.S. Geological Survey. (2025). National Water Availability Assessment Data Companion: Streamflow [Data set README].",
-       "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/strflow/strflow_iwa-assessment-outputs-conus-2025_README.html"
-      },
-      {
-       "id": "usgs-watersheds",
-       "short": "U.S. Geological Survey (2020). Watershed Boundary Dataset, October 2020 version",
-       "citation": "U.S. Geological Survey. (2020). Watershed Boundary Dataset, October 2020 version [Data set]. ScienceBase.",
-       "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca"
-      }
-     ],
-     "sites": []
-    },
-    {
-     "id": "C050",
-     "where": "Watershed › Indirect layer",
-     "claim": "Watershed: its grid, and the water used per kWh there",
-     "kind": "sourced",
-     "sources": [
-      {
-       "id": "siddik-2024-data",
-       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
-       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
-       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
-      },
-      {
-       "id": "hifld-grids",
-       "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Control areas",
-       "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Control areas [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
-       "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0"
-      },
-      {
-       "id": "hifld-utilities",
-       "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Electric retail service territories",
-       "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Electric retail service territories [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
-       "url": "https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0"
-      },
-      {
-       "id": "eia-930-names",
-       "short": "U.S. Energy Information Administration (n.d.). EIA-930 reference tables",
-       "citation": "U.S. Energy Information Administration. (n.d.). EIA-930 reference tables [Data set] (accessed December 14, 2026).",
-       "url": "https://www.eia.gov/electricity/930-content/EIA930_Reference_Tables.xlsx"
-      }
-     ],
-     "sites": []
-    },
-    {
-     "id": "C051",
-     "where": "Data center",
-     "claim": "Data center: power, cooling, direct and indirect water, and direct % of flow",
-     "kind": "calculated",
-     "how": "The same numbers as its side panel",
-     "sources": [
-      {
-       "id": "epoch-data",
-       "short": "Epoch AI (2026). AI data centers",
-       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
-       "url": "https://epoch.ai/data/ai-data-centers"
-      }
-     ],
-     "sites": "all"
-    },
-    {
-     "id": "C052",
-     "where": "Hypothetical site / placing",
-     "claim": "Your own site: direct % of flow",
-     "kind": "calculated",
-     "how": "IT power × 8,760 hours × 50% utilization × water rate ÷ 3.785, ÷ the watershed’s typical flow",
-     "sources": [
-      {
-       "id": "epri-2025",
-       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
-       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
-       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
-      },
-      {
-       "id": "lbnl-2024",
-       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
-       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
-       "url": "https://doi.org/10.71468/P1WC7Q"
-      },
-      {
-       "id": "usgs-water-budget",
-       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
-       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
-       "url": "https://doi.org/10.5066/P1CFYEHO"
-      }
-     ],
-     "sites": []
-    }
-   ]
-  },
-  {
-   "name": "Background map",
-   "rows": [
-    {
-     "id": "C047",
-     "where": "Map credits",
-     "claim": "Map credits: background map by Esri, data from Epoch AI and USGS",
-     "kind": "sourced",
-     "sources": [
-      {
-       "id": "esri-basemap",
-       "short": "Esri (2011). World Light Gray Base and World Light Gray Reference",
-       "citation": "Esri. (2011; updated February 17, 2026). World Light Gray Base and World Light Gray Reference [Map services]. Sources: Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS User Community.",
-       "url": "https://www.arcgis.com/home/item.html?id=ed712cb1db3e4bae9e85329040fb9a49"
-      },
-      {
-       "id": "epoch-data",
-       "short": "Epoch AI (2026). AI data centers",
-       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
-       "url": "https://epoch.ai/data/ai-data-centers"
-      },
-      {
-       "id": "usgs-water-budget",
-       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
-       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
-       "url": "https://doi.org/10.5066/P1CFYEHO"
-      }
-     ],
-     "sites": [],
-     "show": {
-      "target": "map-credits"
-     }
-    },
-    {
-     "id": "C048",
-     "where": "Map",
-     "claim": "State borders and US outline",
-     "kind": "sourced",
-     "sources": [
-      {
-       "id": "census-borders",
-       "short": "U.S. Census Bureau (2025). Cartographic boundary files, 2024: States, 1:20,000,000",
-       "citation": "U.S. Census Bureau. (2025). Cartographic boundary files, 2024: States, 1:20,000,000 [Data set].",
-       "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_20m.zip"
-      }
-     ],
-     "sites": []
-    }
-   ]
-  },
-  {
    "name": "Site panel: numbers",
    "rows": [
     {
@@ -1170,37 +945,6 @@
        "short": "Epoch AI (2026). AI data centers",
        "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
        "url": "https://epoch.ai/data/ai-data-centers"
-      }
-     ],
-     "sites": "all",
-     "show": {
-      "target": "site-head",
-      "site": "google_pryor_north"
-     }
-    },
-    {
-     "id": "C054",
-     "where": "Header",
-     "claim": "City and state",
-     "kind": "sourced",
-     "sources": [
-      {
-       "id": "epoch-data",
-       "short": "Epoch AI (2026). AI data centers",
-       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
-       "url": "https://epoch.ai/data/ai-data-centers"
-      },
-      {
-       "id": "census-geocoder",
-       "short": "U.S. Census Bureau (n.d.). Census Geocoder, Public_AR_Current benchmark",
-       "citation": "U.S. Census Bureau. (n.d.). Census Geocoder, Public_AR_Current benchmark [Web service] (accessed December 14, 2026).",
-       "url": "https://geocoding.geo.census.gov/geocoder/"
-      },
-      {
-       "id": "openstreetmap",
-       "short": "OpenStreetMap contributors (n.d.). Nominatim",
-       "citation": "OpenStreetMap contributors. (n.d.). Nominatim [Geocoding service]. Open Database License (accessed December 14, 2026).",
-       "url": "https://nominatim.openstreetmap.org/"
       }
      ],
      "sites": "all",
@@ -1639,25 +1383,6 @@
        "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
        "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
        "url": "https://doi.org/10.5066/P1CFYEHO"
-      }
-     ],
-     "sites": "all",
-     "show": {
-      "target": "site-flow",
-      "site": "google_pryor_north"
-     }
-    },
-    {
-     "id": "C065",
-     "where": "% of typical flow ⓘ",
-     "claim": "The water may come from a utility or wells",
-     "kind": "sourced",
-     "sources": [
-      {
-       "id": "han-2026",
-       "short": "Han et al. (2026). Small bottle, big pipe: Quantifying and addressing the impact of data centers on public water systems, p. 7",
-       "citation": "Han, Y., Li, P., Wierman, A., & Ren, S. (2026). Small bottle, big pipe: Quantifying and addressing the impact of data centers on public water systems. arXiv:2603.02705.",
-       "url": "https://arxiv.org/abs/2603.02705"
       }
      ],
      "sites": "all",

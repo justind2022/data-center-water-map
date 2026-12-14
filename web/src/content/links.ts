@@ -15,7 +15,6 @@ export const WATERSHEDS = 'https://www.sciencebase.gov/catalog/item/67082a0fd34e
 export const HIFLD_GRIDS = 'https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0';
 export const HIFLD_UTILITIES = 'https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0';
 export const EPA = 'https://www.epa.gov/watersense/statistics-and-facts';
-export const NIST = 'https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8';
 export const SUI = 'https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/sui/sui_iwa-assessment-outputs-conus-2025_README.html';
 export const WATERSHED_NAMES = 'https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4';
 export const MS_FACTS = 'https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf';
