@@ -32,7 +32,7 @@ export default function Claims({ siteName, onShow }: { siteName: (id: string) =>
               <tr>
                 <td className="muted">{c.where}{c.show && <div className="row-links"><button type="button" className="link" onClick={() => onShow(target(c))}>Show on map</button></div>}</td>
                 <td>{c.claim}<div><span className={`tag ${c.kind === 'sourced' ? 'src' : 'calc'}`}>{c.kind === 'sourced' ? 'sourced' : 'calculated from sourced inputs'}</span></div></td>
-                <td>{all.slice(0, SHOWN)}{all.length > SHOWN && <details className="more"><summary>+{all.length - SHOWN} more</summary>{all.slice(SHOWN)}</details>}</td>
+                <td>{!all.length && <span className="muted">–</span>}{all.slice(0, SHOWN)}{all.length > SHOWN && <details className="more"><summary>+{all.length - SHOWN} more</summary>{all.slice(SHOWN)}</details>}</td>
                 <td>{c.how ?? <span className="muted">–</span>}</td>
               </tr>
             </Fragment>); })}

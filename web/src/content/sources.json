@@ -158,15 +158,6 @@
    "from": "AWS defines its rate as water withdrawn (limitations)"
   },
   {
-   "id": "usgs-2018-water-use",
-   "group": "Water use rates and constants",
-   "short": "Dieter et al. (2018). Estimated use of water in the United States in 2015 (Circular 1441)",
-   "citation": "Dieter, C. A., Maupin, M. A., Caldwell, R. R., Harris, M. A., Ivahnenko, T. I., Lovelace, J. K., Barber, N. L., & Linsey, K. S. (2018). Estimated use of water in the United States in 2015 (Circular 1441). U.S. Geological Survey.",
-   "url": "https://doi.org/10.3133/cir1441",
-   "used_for": "What the EPA figure is based on",
-   "from": "docs/methods.md"
-  },
-  {
    "id": "epri-2025",
    "group": "Water use rates and constants",
    "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight",
