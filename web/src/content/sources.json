@@ -64,7 +64,7 @@
    "citation": "U.S. Geological Survey. (2020). Watershed Boundary Dataset, October 2020 version [Data set]. ScienceBase.",
    "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca",
    "used_for": "Watershed shapes",
-   "from": "docs/methods.md"
+   "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
    "group": "Datasets",
@@ -218,14 +218,14 @@
    "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Control areas [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
    "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0",
    "used_for": "Grid boundaries",
-   "from": "data/reference/site_balancing_authority.csv; docs/methods.md"
+   "from": "data/reference/site_balancing_authority.csv; docs/methods.md; web/src/content/links.ts"
   },
   {
    "group": "Grid and power data",
    "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Electric retail service territories [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
    "url": "https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0",
    "used_for": "Utility boundaries",
-   "from": "data/reference/site_balancing_authority.csv; docs/methods.md"
+   "from": "data/reference/site_balancing_authority.csv; docs/methods.md; web/src/content/links.ts"
   },
   {
    "group": "Grid and power data",
@@ -277,7 +277,7 @@
    "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
    "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/",
    "used_for": "Water per kWh of each grid, 2022 (data)",
-   "from": "docs/methods.md"
+   "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
    "group": "Grid and power data",

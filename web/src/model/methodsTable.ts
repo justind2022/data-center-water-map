@@ -1,5 +1,5 @@
 import type { Dataset } from '../data/types';
-import { rateSource } from '../content/links';
+import { EPOCH, HIFLD_GRIDS, HIFLD_UTILITIES, USGS, WATERSHEDS, WATER_IMPACT, rateSource } from '../content/links';
 import { cityState, ownerName } from '../util/place';
 import { waterFor, peak, isUpperBound, MONTHS, DEFAULT_SCENARIO } from './water';
 
@@ -30,6 +30,36 @@ export const methodsTotals = (rows: MethodsRow[]) =>
   rows.reduce((t, r) => ({ mw: t.mw + r.mw, directMgd: t.directMgd + r.directMgd, indirectMgd: t.indirectMgd + r.indirectMgd }), { mw: 0, directMgd: 0, indirectMgd: 0 });
 
 export type SortKey = 'site' | 'operator' | 'mw' | 'cooling' | 'level' | 'basis' | 'rate' | 'directMgd' | 'watershed' | 'peakPct' | 'grid' | 'gridFactor' | 'indirectMgd';
+/** The numbered steps of "The calculation", as plain text for the column tooltips and the CSV. */
+export const STEPS: Record<1 | 2 | 3 | 4, string> = {
+  1: 'IT kWh = IT power (MW) × 1,000 × 8,760 hours × 0.5 utilization',
+  2: 'Direct gallons = IT kWh (step 1) × water rate ÷ 3.785. For verified sites, the operator’s own figure instead',
+  3: '% of typical flow = direct gallons (step 2) ÷ median monthly flow at the watershed’s outlet, in the month when that share is highest',
+  4: 'Indirect gallons = IT kWh (step 1) × 1.4 PUE × grid factor ÷ 3.785',
+};
+/** Where each column comes from: a linked source, a calculation step, or a note. Shown under the column's name and in the CSV. */
+export type ColumnOrigin = { links: { name: string; url: string }[] } | { step: 2 | 3 | 4 } | { note: string };
+export const COLUMN_ORIGIN: Record<SortKey, ColumnOrigin> = {
+  site: { links: [{ name: 'Epoch AI', url: EPOCH }] },
+  operator: { links: [{ name: 'Epoch AI', url: EPOCH }] },
+  mw: { links: [{ name: 'Epoch AI', url: EPOCH }] },
+  cooling: { note: 'evidence in each site’s panel' },
+  level: { note: 'defined above' },
+  basis: { note: 'defined above' },
+  rate: { note: 'source in each row' },
+  directMgd: { step: 2 },
+  watershed: { links: [{ name: 'USGS boundaries', url: WATERSHEDS }, { name: 'USGS streamflow', url: USGS }] },
+  peakPct: { step: 3 },
+  grid: { links: [{ name: 'HIFLD grids', url: HIFLD_GRIDS }, { name: 'HIFLD utilities', url: HIFLD_UTILITIES }] },
+  gridFactor: { links: [{ name: 'Siddik 2024', url: WATER_IMPACT }] },
+  indirectMgd: { step: 4 },
+};
+/** One column's origin in words, for the CSV's second header row. */
+const originText = (key: SortKey): string => {
+  const o = COLUMN_ORIGIN[key];
+  return 'links' in o ? o.links.map(l => `Source: ${l.name}, ${l.url}`).join('; ') : 'step' in o ? `Calculated, step ${o.step}: ${STEPS[o.step]}` : `Note: ${o.note}`;
+};
+
 /** Blanks always last, ties by site name. */
 export function sortRows(rows: MethodsRow[], key: SortKey, dir: 1 | -1): MethodsRow[] {
   const blank = (v: unknown) => v == null || v === '';
@@ -44,9 +74,13 @@ export function sortRows(rows: MethodsRow[], key: SortKey, dir: 1 | -1): Methods
 export function methodsCsv(rows: MethodsRow[]): string {
   const head = ['site', 'place', 'operator', 'it_power_mw', 'cooling', 'evidence_level', 'evidence_name', 'basis', 'water_rate_l_per_kwh', 'water_rate_source', 'water_rate_source_url',
     'direct_onsite_mgd', 'watershed', 'huc8', 'peak_pct_of_typical_flow', 'peak_month', 'grid', 'grid_code', 'grid_factor_l_per_kwh', 'indirect_offsite_mgd', 'note'];
+  // second header row: where each column comes from
+  const origin = [originText('site'), 'Source: address in Epoch AI', originText('operator'), originText('mw'), 'Note: evidence in each site’s panel on the map', 'Note: 1 is the strongest evidence; see Evidence levels on the Methods and sources page', 'Note: name of the evidence level',
+    'Note: reported or stated by the operator, or our estimate', 'Note: source in the next two columns', 'Note: where the rate comes from', 'Note: link to that source', originText('directMgd'), originText('watershed'), originText('watershed'), originText('peakPct'), originText('peakPct'),
+    originText('grid'), originText('grid'), originText('gridFactor'), originText('indirectMgd'), 'Note: anything to know about this row'];
   const t = methodsTotals(rows);
   const body: (string | number)[][] = rows.map(r => [r.site, r.place, r.operator, r.mw, r.cooling, r.level, LEVEL_NAME[r.level], r.basis, r.rate, r.rateFrom.name, r.rateFrom.url,
     +r.directMgd.toFixed(6), r.watershed, r.huc8, r.peakPct == null ? '' : +r.peakPct.toFixed(6), r.peakMonth >= 0 ? MONTHS[r.peakMonth] : '', r.grid, r.gridCode, r.gridFactor, +r.indirectMgd.toFixed(6), r.upperBound ? 'direct water is an upper bound' : '']);
   body.push(['TOTAL', '', '', +t.mw.toFixed(1), '', '', '', '', '', '', '', +t.directMgd.toFixed(6), '', '', '', '', '', '', '', +t.indirectMgd.toFixed(6), '']);
-  return '﻿' + [head, ...body].map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n'); // BOM so Excel reads the accents
+  return '﻿' + [head, origin, ...body].map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n'); // BOM so Excel reads the accents
 }

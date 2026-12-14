@@ -2,9 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { buildDataset } from '../data/load';
+import SOURCES from '../content/sources.json';
 import { DEFAULTS } from '../state/url';
 import { allResults, isShown, scenarioOf, totals } from './analysis';
-import { methodsCsv, methodsRows, methodsTotals, sortRows } from './methodsTable';
+import { COLUMN_ORIGIN, STEPS, methodsCsv, methodsRows, methodsTotals, sortRows } from './methodsTable';
 
 const P = resolve(__dirname, '../../../data/processed');
 const rd = (f: string) => JSON.parse(readFileSync(resolve(P, f), 'utf8'));
@@ -34,10 +35,25 @@ describe('Methods table', () => {
       expect(r.mw * 1000 * 8760 * c.utilization * c.pue * r.gridFactor / c.liters_per_gallon / 365e6).toBeCloseTo(r.indirectMgd, 9);
     }
   });
-  it('sorts with blanks last, and the CSV has every site plus the total', () => {
+  it('sorts with blanks last, and the CSV has two header rows, every site and the total', () => {
     for (const dir of [1, -1] as const) { const s = sortRows(rows, 'peakPct', dir); const firstBlank = s.findIndex(r => r.peakPct === null); expect(s.slice(firstBlank).every(r => r.peakPct === null)).toBe(true); }
     expect(sortRows(rows, 'peakPct', -1)[0].site).toBe('Microsoft Goodyear');
-    const lines = methodsCsv(rows).split('\r\n'); expect(lines.length).toBe(63); expect(lines[62]).toContain('"TOTAL"');
+    const lines = methodsCsv(rows).split('\r\n'); expect(lines.length).toBe(64); expect(lines[63]).toContain('"TOTAL"');
     const cols = lines[0].split(',').length; for (const l of lines) expect(l.match(/"(?:[^"]|"")*"/g)!.length).toBe(cols);
+  });
+  it('every column says where it comes from: a source in the sources list, a calculation step, or a note', () => {
+    const list = new Set(SOURCES.entries.map(e => e.url));
+    for (const [key, o] of Object.entries(COLUMN_ORIGIN)) {
+      if ('links' in o) for (const l of o.links) expect(list.has(l.url), `${key}: ${l.url}`).toBe(true);
+      else if ('step' in o) expect(STEPS[o.step]).toBeTruthy(); else expect(o.note).toBeTruthy();
+    }
+    expect([COLUMN_ORIGIN.directMgd, COLUMN_ORIGIN.peakPct, COLUMN_ORIGIN.indirectMgd]).toEqual([{ step: 2 }, { step: 3 }, { step: 4 }]);
+    const origin = methodsCsv(rows).split('\r\n')[1].match(/"(?:[^"]|"")*"/g)!;
+    for (const cell of origin) expect(cell).toMatch(/^"(Source|Calculated|Note)/);
+  });
+  it('the steps use the model’s own constants', () => {
+    const c = ds.constants;
+    expect(STEPS[1]).toContain(`${c.utilization} utilization`); expect(STEPS[2]).toContain(c.liters_per_gallon.toFixed(3));
+    expect(STEPS[4]).toContain(`${c.pue} PUE`); expect(STEPS[4]).toContain(c.liters_per_gallon.toFixed(3));
   });
 });

@@ -3,9 +3,10 @@ import type { Dataset } from '../data/types';
 import { EPOCH, LBNL, SIDDIK, USGS } from '../content/links';
 import { METHODS_SUMMARY } from '../content/text';
 import { MONTHS } from '../model/water';
-import { LEVEL_NAME, methodsCsv, methodsRows, methodsTotals, sortRows, type MethodsRow, type SortKey } from '../model/methodsTable';
+import { COLUMN_ORIGIN, LEVEL_NAME, STEPS, methodsCsv, methodsRows, methodsTotals, sortRows, type MethodsRow, type SortKey } from '../model/methodsTable';
 import { fmtNum, mgd, pct } from '../util/format';
 import { downloadText } from './Figure';
+import { Info } from './Info';
 import Claims from './Claims';
 import { Limitations, Sources } from './MethodsNotes';
 
@@ -14,20 +15,28 @@ const rate = (v: number) => (v === 0 ? '0' : v < 0.1 ? v.toFixed(3) : v.toFixed(
 const water = (v: number) => mgd(v * 365e6);
 
 const COLS: { key: SortKey; label: ReactNode; num?: boolean; w: number; cell: (r: MethodsRow, open: (id: string) => void) => ReactNode }[] = [
-  { key: 'site', label: 'Site', w: 150, cell: (r, open) => <><button type="button" className="link" onClick={() => open(r.id)}>{r.site}</button>{r.place && <div className="muted">{r.place}</div>}</> },
-  { key: 'operator', label: 'Operator', w: 104, cell: r => r.operator },
+  { key: 'site', label: 'Site', w: 144, cell: (r, open) => <><button type="button" className="link" onClick={() => open(r.id)}>{r.site}</button>{r.place && <div className="muted">{r.place}</div>}</> },
+  { key: 'operator', label: 'Operator', w: 96, cell: r => r.operator },
   { key: 'mw', label: 'IT power, MW', num: true, w: 60, cell: r => fmtNum(r.mw) },
-  { key: 'cooling', label: 'Cooling', w: 80, cell: r => r.cooling },
+  { key: 'cooling', label: 'Cooling', w: 80, cell: (r, open) => <button type="button" className="link" title={`Open ${r.site} on the map to see the evidence`} onClick={() => open(r.id)}>{r.cooling}</button> },
   { key: 'level', label: 'Evidence level', w: 96, cell: r => <>{r.level}. {LEVEL_NAME[r.level]}</> },
-  { key: 'basis', label: 'Basis', w: 72, cell: r => r.basis },
+  { key: 'basis', label: 'Basis', w: 74, cell: r => r.basis },
   { key: 'rate', label: 'Water rate, L/kWh', num: true, w: 90, cell: r => <>{rate(r.rate)}<div><A href={r.rateFrom.url}>{r.rateFrom.name}</A></div></> },
   { key: 'directMgd', label: 'Direct (on-site) water, M gal/day', num: true, w: 84, cell: r => <>{water(r.directMgd)}{r.upperBound && r.directMgd > 0 && <div className="muted">upper bound</div>}</> },
   { key: 'watershed', label: 'Watershed', w: 122, cell: r => <span title={`HUC8 ${r.huc8}`}>{r.watershed}</span> },
-  { key: 'peakPct', label: 'Peak % of typical flow', num: true, w: 66, cell: r => (r.peakPct == null ? '–' : <>{pct(r.peakPct)}<div className="muted">{MONTHS[r.peakMonth]}</div></>) },
+  { key: 'peakPct', label: 'Peak % of typical flow', num: true, w: 78, cell: r => (r.peakPct == null ? '–' : <>{pct(r.peakPct)}<div className="muted">{MONTHS[r.peakMonth]}</div></>) },
   { key: 'grid', label: 'Grid region', w: 122, cell: r => <span title={`${r.grid} (${r.gridCode})`}>{r.grid.replace(/,? (LLC|Inc\.)$/, '')}</span> },
   { key: 'gridFactor', label: 'Grid factor, L/kWh', num: true, w: 56, cell: r => r.gridFactor.toFixed(2) },
   { key: 'indirectMgd', label: 'Indirect (off-site) water, M gal/day', num: true, w: 84, cell: r => water(r.indirectMgd) },
 ];
+
+/** Under each column's name: its source, its calculation step (formula in the ⓘ), or a note. */
+function Origin({ col }: { col: SortKey }) {
+  const o = COLUMN_ORIGIN[col];
+  if ('links' in o) return <div className="origin">{o.links.map(l => <div key={l.url}><A href={l.url}>{l.name}</A></div>)}</div>;
+  if ('step' in o) return <div className="origin">calculated, <span className="nowrap">step {o.step} <Info about={`step ${o.step}`}><b>Step {o.step}.</b> {STEPS[o.step]}.</Info></span></div>;
+  return <div className="origin">{o.note}</div>;
+}
 
 export default function Methods({ ds, onOpen }: { ds: Dataset; onOpen: (id: string) => void }) {
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: 'directMgd', dir: -1 });
@@ -71,7 +80,7 @@ export default function Methods({ ds, onOpen }: { ds: Dataset; onOpen: (id: stri
         <table className="data methods-table">
           <colgroup>{COLS.map(x => <col key={x.key} style={{ width: x.w }} />)}</colgroup>
           <thead><tr>{COLS.map(x => <th key={x.key} className={x.num ? 'num' : ''} aria-sort={sort.key === x.key ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}>
-            <button type="button" onClick={() => by(x.key, x.num)}>{x.label}<span aria-hidden="true">{sort.key === x.key ? (sort.dir === 1 ? ' ▲' : ' ▼') : ''}</span></button></th>)}</tr></thead>
+            <button type="button" onClick={() => by(x.key, x.num)}>{x.label}<span aria-hidden="true">{sort.key === x.key ? (sort.dir === 1 ? ' ▲' : ' ▼') : ''}</span></button><Origin col={x.key} /></th>)}</tr></thead>
           <tbody>{shown.map(r => <tr key={r.id}>{COLS.map(x => (x.key === 'site' ? <th key={x.key} scope="row">{x.cell(r, onOpen)}</th> : <td key={x.key} className={x.num ? 'num' : ''}>{x.cell(r, onOpen)}</td>))}</tr>)}</tbody>
           <tfoot><tr>{COLS.map(x => { const v = x.key === 'site' ? `Total, ${rows.length} sites` : x.key === 'mw' ? fmtNum(t.mw) : x.key === 'directMgd' ? water(t.directMgd) : x.key === 'indirectMgd' ? water(t.indirectMgd) : '';
             return x.key === 'site' ? <th key={x.key} scope="row">{v}</th> : <td key={x.key} className={x.num ? 'num' : ''}>{v}</td>; })}</tr></tfoot>
