@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { HighlightContext } from '../state/nav';
 
 const WIDTH = 300;
 
@@ -10,6 +11,10 @@ export function Info({ about, children }: { about: string; children: ReactNode }
   const [hover, setHover] = useState(false);
   const [pinned, setPinned] = useState(false);
   const [pos, setPos] = useState<{ left: number; top?: number; bottom?: number } | null>(null);
+  const leave = useRef(0); // a moment to move from the button onto the note, so its link can be clicked
+  const stay = () => window.clearTimeout(leave.current);
+  const goSoon = () => { stay(); leave.current = window.setTimeout(() => setHover(false), 200); };
+  useEffect(() => () => window.clearTimeout(leave.current), []);
   const open = hover || pinned;
   const place = () => {
     const b = btn.current!.getBoundingClientRect();
@@ -36,21 +41,20 @@ export function Info({ about, children }: { about: string; children: ReactNode }
   return (
     <>
       <button ref={btn} type="button" className={`info${open ? ' on' : ''}`} aria-label={`About: ${about}`} aria-expanded={open}
-        onMouseEnter={() => { place(); setHover(true); }} onMouseLeave={() => setHover(false)}
+        onMouseEnter={() => { stay(); place(); setHover(true); }} onMouseLeave={goSoon}
         onClick={() => { place(); setHover(false); setPinned(!pinned); }}>i</button>
-      {open && pos && createPortal(<div ref={pop} className="info-pop" role="note" style={{ ...pos, width: WIDTH }}>{children}</div>, document.body)}
+      {open && pos && createPortal(<div ref={pop} className="info-pop" role="note" onMouseEnter={stay} onMouseLeave={goSoon} style={{ ...pos, width: WIDTH }}>{children}</div>, document.body)}
     </>
   );
 }
 
-/** The method line at the bottom of a note: real terms, formula and source. */
-export const How = ({ label = 'How it’s calculated', children }: { label?: string; children: ReactNode }) => <div className="how"><b>{label}</b>{children}</div>;
-
-/** Collapsed section. Contents render only while open, so charts always measure a visible box. */
-export function Fold({ title, value, children }: { title: string; value?: ReactNode; children: ReactNode }) {
-  const [open, setOpen] = useState(false);
+/** Collapsed section; opens by itself when "Show on map" points at it (`hl`). Contents render only while open, so charts always measure a visible box. */
+export function Fold({ title, value, hl, children }: { title: string; value?: ReactNode; hl?: string; children: ReactNode }) {
+  const target = useContext(HighlightContext); const isTarget = !!hl && target === hl;
+  const [open, setOpen] = useState(isTarget); const [was, setWas] = useState(isTarget);
+  if (isTarget !== was) { setWas(isTarget); if (isTarget) setOpen(true); }
   return (
-    <section className={`fold${open ? ' open' : ''}`}>
+    <section className={`fold${open ? ' open' : ''}`} data-hl={hl}>
       <button type="button" className="fold-head" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span className="fold-arrow" aria-hidden="true">›</span><span className="grow">{title}</span>{value != null && <span className="fold-value">{value}</span>}
       </button>

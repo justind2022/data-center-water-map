@@ -1,0 +1,65 @@
+huc8,huc8_name,states,source_url
+02040206,Cohansey-Maurice,"DE,NJ",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+02050107,Upper Susquehanna-Lackawanna,PA,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+02050306,Lower Susquehanna,"MD,PA",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+02070008,Middle Potomac-Catoctin,"DC,MD,VA,WV",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+02070010,Middle Potomac-Anacostia-Occoquan,"DC,MD,VA",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+02080206,Lower James,VA,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+02080207,Appomattox,VA,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+03050204,South Fork Edisto,SC,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+03130002,Middle Chattahoochee-Lake Harding,"AL,GA",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+03130005,Upper Flint,GA,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+03150101,Conasauga,"GA,TN",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+03150201,Upper Alabama,AL,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+03180002,Middle Pearl-Strong,MS,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+04030101,Manitowoc-Sheboygan,WI,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+04040002,Pike-Root,"IL,WI",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+04100002,Raisin,"MI,OH",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+04100005,Upper Maumee,"IN,OH",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+04100009,Lower Maumee,OH,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+04130001,Oak Orchard-Twelvemile,"CN,NY",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+05030103,Mahoning,"OH,PA",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+05030204,Hocking,OH,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+05060001,Upper Scioto,OH,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+05130201,Lower Cumberland-Old Hickory Lake,TN,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+05140101,Silver-Little Kentucky,"IN,KY",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+06020002,Hiwassee,"GA,NC,TN",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+06030002,Wheeler Lake,"AL,TN",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+07040001,Rush-Vermillion,"MN,WI",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+07080205,Middle Cedar,IA,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+07100008,Lake Red Rock,IA,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+07120001,Kankakee,"IL,IN,MI",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+08010211,Horn Lake-Nonconnah,"MS,TN",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+08050001,Boeuf,"AR,LA",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+08060202,Lower Big Black,MS,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+08070201,Bayou Sara-Thompson,"LA,MS",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+10160004,Elm,"ND,SD",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+10190009,Crow,"CO,WY",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+10200202,Lower Platte,NE,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+10200203,Salt,NE,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+10230006,Big Papillion-Mosquito,"IA,NE",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+10270104,Lower Kansas,"KS,MO",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+11070209,Lower Neosho,"AR,OK",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+11110102,Dirty-Greenleaf,OK,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+11120103,Upper Prairie Dog Town Fork Red,TX,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+11130104,Middle Pease,TX,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+12030102,Lower West Fork Trinity,TX,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+12030103,Elm Fork Trinity,TX,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+12030105,Upper Trinity,TX,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+12050003,North Fork Double Mountain Fork Brazos,TX,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+12060102,Upper Clear Fork Brazos,TX,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+12060105,Hubbard,TX,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+12070201,Leon,TX,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+12070204,Little,TX,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+12080002,Colorado Headwaters,TX,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+12100301,Upper San Antonio,TX,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+12100302,Medina,TX,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+13020203,Rio Grande-Albuquerque,NM,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+13030102,El Paso-Las Cruces,"MX,NM,TX",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+15060106,Lower Salt,AZ,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+15070102,Agua Fria,AZ,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+16020201,Utah Lake,UT,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+16050102,Truckee,"CA,NV",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+17050114,Lower Boise,ID,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+17070105,Middle Columbia-Hood,"OR,WA",https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+17090010,Tualatin,OR,https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4

@@ -5,8 +5,9 @@ import { MONTHS, type Cooling } from '../model/water';
 import { DROP_RATE } from '../model/analysis';
 import { fmtNum } from '../util/format';
 import CoolingTypes from './CoolingTypes';
-import { How, Info } from './Info';
-
+import { Info } from './Info';
+import { HL } from '../content/highlights';
+import { FormulaLink } from '../state/nav';
 import { SHARE_LABEL, SHARE_LABEL_SHORT } from '../content/labels';
 const LAYERS: [AppState['layer'], string][] = [['sui', 'Water stress'], ['impact', SHARE_LABEL_SHORT], ['grid', 'Indirect water']];
 /** One best estimate, then the three what-ifs. ("Best estimate, modeled for every site" is on Findings only.) */
@@ -27,12 +28,12 @@ export default function Controls({ ds, state, shown, update }: { ds: Dataset; st
   const filtered = state.label !== 'all' || state.verified;
   return (
     <div className="controls">
-      <div className="card">
+      <div className="card" data-hl={HL.controlsLayer}>
         <h3>Color the map by <Info about="map colors">
           <b>Water stress:</b> how short on water each watershed normally is that month, before adding any data centers on this map.<br />
           <b>{SHARE_LABEL}:</b> how much water its data centers use on site, next to the water that normally flows out of it.<br />
           <b>Indirect water:</b> how much water each region’s power plants use per kWh of electricity.
-          <How>Stress is the USGS supply and use index (SUI) and flow is median monthly streamflow, both 2010–2020 at each HUC8 watershed’s outlet. Indirect water is from Siddik et al. (2024), 2022 data.</How>
+          <FormulaLink />
         </Info></h3>
         <Choice label="Color the map by" options={LAYERS} value={state.layer} onChange={layer => update({ layer })} columns={3} />
         <div className="month">
@@ -42,14 +43,14 @@ export default function Controls({ ds, state, shown, update }: { ds: Dataset; st
         </div>
         {state.layer === 'grid' && !state.dropMode && <div className="note">Indirect water is a yearly average, so the colors don’t change by month.</div>}
       </div>
-      <div className="card">
+      <div className="card" data-hl={HL.controlsSimulate}>
         <h3>Simulate different cooling <Info about="simulating cooling">
           <b>Actual cooling</b> uses what each site really has: its operator’s own figure (reported or stated), or our estimate for its cooling type. The others are simulations that recalculate every site as if it were cooled the same way.
-          <CoolingTypes types={['Evaporative', 'Dry', 'US average']} constants={ds.constants} />
+          <CoolingTypes types={['Evaporative', 'Dry', 'US average']} />
         </Info></h3>
         <Choice label="Simulate different cooling" options={SCENARIOS} value={state.cooling} onChange={cooling => update({ cooling })} columns={2} />
       </div>
-      <div className="card">
+      <div className="card" data-hl={HL.controlsDrop}>
         <h3>Drop a data center</h3>
         {state.dropMode ? <>
           <p>Pick a size and cooling, then <b>click anywhere on the map</b>.</p>

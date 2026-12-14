@@ -4,7 +4,7 @@ export interface SiteProps {
   id: string; name: string; owner: string | null; users: string | null; address: string | null;
   status: 'operating' | 'planned';
   mw_current: number; mw_planned: number; planned_by: string | null;
-  huc8: string; geocode_method: string;
+  huc8: string; huc8_name: string; geocode_method: string;
   epoch_cooling: string; cooling_class: string; wue_l_per_kwh: number;
   rate_basis: string | null; rate_source: string | null;
   direct_gal_yr_current: number; direct_gal_yr_planned: number;

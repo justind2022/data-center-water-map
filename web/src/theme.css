@@ -157,25 +157,41 @@ button.info { display: inline-flex; align-items: center; justify-content: center
 button.info::after { content: ''; position: absolute; inset: -6px; }
 button.info:hover, button.info.on { background: var(--text-1); border-color: var(--text-1); color: #fff; }
 .info-pop { position: fixed; z-index: 2000; padding: 10px 12px; background: var(--text-1); color: #fff; border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); font-size: 13px; line-height: 1.45; }
-.info-pop .how { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .25); color: #d6d6d6; } .info-pop .how b { display: block; color: #fff; }
+.info-pop .formula { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .25); color: #d6d6d6; } .info-pop .formula a { color: inherit; }
+.panel-methods { margin: 14px 0 0; font-size: 12px; } .panel-methods a { color: var(--text-2); }
+/* "Show on map": a ring that fades. */
+[data-flash] { border-radius: 6px; animation: flash 2.6s ease-out; } @keyframes flash { 0%, 55% { box-shadow: 0 0 0 4px #fbb315; background-color: #fff4d6; } 100% { box-shadow: 0 0 0 4px transparent; } }
 /* Map credits: one line under the legend, in full on hover. */
 .map-wrap { container-type: inline-size; }
 .leaflet-control-attribution { max-width: calc(100cqw - 10px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .leaflet-control-attribution:hover { white-space: normal; }
 /* Small laptops and tablets: same layout as desktop (docked, collapsible panel), just narrower. */
 .nav .brand, .nav .credit, .nav button { white-space: nowrap; }
-/* Methods page: formulas and evidence levels side by side, then a table that scrolls inside its own box. */
-.methods { display: flex; } .methods .inner { max-width: 1440px; width: 100%; display: flex; flex-direction: column; min-height: 100%; }
-.methods h1 { margin-bottom: 10px; } .methods h2 { font-size: 1rem; margin-bottom: 4px; }
-.methods-intro { margin-bottom: 12px; } .methods-intro p { margin: 0; }
-.claim-group { margin: 6px 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-1); } .claim-group > summary { display: flex; align-items: baseline; gap: 8px; padding: 8px 12px; cursor: pointer; } .claim-group > summary::before { content: '›'; color: var(--text-2); } .claim-group[open] > summary::before { content: '⌄'; } .claim-group h3 { margin: 0; }
-.claim-scroll { overflow-x: auto; border-top: 1px solid var(--border); } .claim-table { min-width: 860px; table-layout: fixed; } .claim-table th:nth-child(1) { width: 17%; } .claim-table th:nth-child(2) { width: 30%; } .claim-table th:nth-child(3) { width: 29%; }
+/* Methods and sources: sticky section nav, then sections. Long lists scroll inside their own box, so every section stays a short scroll away. */
+.methods .inner { max-width: 1440px; } .methods { padding-top: 14px; scroll-padding-top: 52px; }
+.methods h1 { margin-bottom: 4px; } .methods h2 { margin-bottom: 6px; } .methods section > p { margin: 0 0 8px; } .methods .methods-scroll + p { margin-top: 8px; } .methods section > h3 { margin: 14px 0 2px; }
+.methods section { padding: 22px 0 0; } .methods .todo { max-width: 980px; }
+.methods-nav { position: sticky; top: -14px; z-index: 5; display: flex; flex-wrap: wrap; gap: 2px; margin: 0 -8px; padding: 14px 0 6px; background: var(--page); border-bottom: 1px solid var(--border); }
+.methods-nav a { padding: 4px 8px; border-radius: 8px; color: var(--text-2); text-decoration: none; white-space: nowrap; font-size: 13px; } .methods-nav a:hover { color: var(--text-1); } .methods-nav a.on { color: var(--text-1); background: #e9e8e4; }
+.only { margin-top: 12px; padding: 8px 12px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
+.calc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; font-size: 13px; } .calc h3 { margin: 12px 0 4px; font-size: 13px; } .calc > div > h3:first-child { margin-top: 0; } .calc ol, .calc ul { margin: 0; padding-left: 18px; } .calc ul.plain { list-style: none; padding-left: 0; } .calc li { margin: 4px 0; }
+table.numbers { font-size: 13px; } table.numbers th, table.numbers td { padding: 4px 12px 4px 0; vertical-align: top; } table.numbers th { width: 118px; color: var(--text-1); font-weight: 400; }
+.cite a[target] { text-decoration: none; } .numbers .cite { white-space: nowrap; }
+[data-hl] { scroll-margin: 10px; }
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 8px 0; font-size: 13px; }
+.filter-bar input { width: 230px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-1); color: inherit; } .filter-end { margin-left: auto; }
+.chip { max-width: 190px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-1); color: var(--text-1); text-overflow: ellipsis; } .chip.on { border-color: var(--text-1); box-shadow: inset 0 0 0 1px var(--text-1); }
+.chip.pinned { display: inline-flex; gap: 6px; max-width: 260px; white-space: nowrap; } .chip.pinned span { overflow: hidden; text-overflow: ellipsis; }
+.filter-count { color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row-links { margin-top: 2px; font-size: 11.5px; color: var(--text-2); } .row-links .link, .row-links a, .methods-table .row-links .link { font-weight: 400; } .row-links .link, .row-links a { color: var(--accent); text-decoration: none; } .row-links .link:hover, .row-links a:hover { text-decoration: underline; background: none; }
+td.none, p.none { padding: 16px; color: var(--text-2); }
+.source-scroll { max-height: calc(100vh - 200px); overflow: auto; padding: 10px 16px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); } .source-scroll h3 { margin: 14px 0 4px; } .source-scroll > div:first-child h3 { margin-top: 0; }
+.source-scroll li { padding: 3px 6px; margin: 4px 0 4px -6px !important; border-radius: 6px; } .source-scroll li.target { background: #fff4d6; }
+.claim-scroll { max-height: calc(100vh - 220px); overflow: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); } .claim-table { min-width: 860px; table-layout: fixed; border-collapse: separate; border-spacing: 0; } .claim-table thead th { position: sticky; top: 0; z-index: 2; background: #f3f2ef; } .claim-table .group th { width: auto; padding-top: 12px; color: var(--text-1); font-weight: 650; } .claim-table th:nth-child(1) { width: 17%; } .claim-table th:nth-child(2) { width: 30%; } .claim-table th:nth-child(3) { width: 29%; }
 table.claim-table td { vertical-align: top; padding: 8px 12px; overflow-wrap: anywhere; } table.claim-table th { padding: 6px 12px; } .claim-table tr:last-child td { border-bottom: 0; } .claim-src + .claim-src, .claim-src + .more, .more .claim-src { margin-top: 3px; } .more > summary { color: var(--text-2); cursor: pointer; }
 .tag { display: inline-block; margin-top: 4px; padding: 0 7px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; white-space: nowrap; } .tag.src { background: #e6f6e8; border-color: #bfe5c5; color: #0b5e17; } .tag.calc { background: #eef4fb; border-color: #cfe0f5; color: #163f7a; }
-.methods-top { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; font-size: 13px; } .methods-top ol, .methods-top ul { margin: 0; padding-left: 18px; } .methods-top ul { list-style: none; padding-left: 0; } .methods-top li { margin: 2px 0; }
-.methods details.section:not(.claims) { max-width: 980px; } .methods details.section h2 { font-size: 1.15rem; }
-.methods-bar { margin: 12px 0 8px; }
-.methods-scroll { flex: 1 0 auto; height: max(300px, calc(100vh - 358px)); overflow: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); }
+.methods details.section { max-width: 980px; margin-top: 0; } .methods details.section li { margin: 5px 0; font-size: 13px; }
+.methods-scroll { max-height: calc(100vh - 190px); overflow: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); }
 .methods-table { table-layout: fixed; min-width: 1186px; border-collapse: separate; border-spacing: 0; font-size: 12px; line-height: 1.3; }
 table.methods-table th, table.methods-table td { padding: 6px; vertical-align: top; overflow-wrap: break-word; } .methods-table .link { text-decoration: none; font-weight: 600; } .methods-table .link:hover { text-decoration: underline; background: none; }
 .methods-table thead th { position: sticky; top: 0; z-index: 2; background: #f3f2ef; vertical-align: bottom; } .methods-table tbody .num, .methods-table tfoot .num { white-space: nowrap; } .methods-table .num .muted { white-space: normal; } .methods-table thead button { padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: inherit; line-height: 1.25; } .methods-table thead button:hover { color: var(--text-1); }
@@ -201,7 +217,7 @@ table.methods-table th, table.methods-table td { padding: 6px; vertical-align: t
   .panel-handle { display: none; }
   .leaflet-control-attribution { max-width: 100%; white-space: normal; }
   .map-wrap { position: relative; inset: auto; height: 300px; }
-  .methods .methods-top { grid-template-columns: 1fr; } .methods .methods-top ul { padding-left: 0; } .methods-scroll { height: 70vh; } .methods-table col:first-child { width: 120px !important; }
+  .calc { grid-template-columns: 1fr; } .methods { padding-top: 14px; } .methods-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .filter-bar input { width: 100%; } .methods-table col:first-child { width: 120px !important; }
   .cases table.data { font-size: 12px; } .cases table.data th, .cases table.data td { padding: 5px 3px; } .cases .badge { padding: 1px 5px; margin-left: 0 !important; }
   .page ul { padding-left: 20px; }
   .legend { margin: 8px; }
@@ -211,7 +227,7 @@ table.methods-table th, table.methods-table td { padding: 6px; vertical-align: t
 }
 /* Panel sections, one rhythm: 16px around a section, 2px label to number, 10px number to what follows, 6px between rows. */
 .block { padding: 16px 0; border-top: 1px solid var(--border); }
-.detail > .muted + .block { margin-top: 14px; }
+.detail > [data-hl="overview-title"] + .block { margin-top: 14px; }
 .block .fig-label { margin-bottom: 2px; }
 .block .chart-head { margin: 10px 0 6px; } .block .chart-head + .recharts-responsive-container { margin-bottom: 0; }
 .split, .share-counts { display: grid; gap: 6px; margin: 10px 0 0; } .split dt, .split dd, .share-counts dt, .share-counts dd { margin: 0; }

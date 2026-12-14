@@ -623,6 +623,10 @@ def stage_final():
     links = ov.source_url.fillna("") + " " + ov.additional_sources.fillna("")
     sites["cooling_evidence"] = sites.name.map(ov.cooling_evidence.str.replace(r"; rate from .*$", "", regex=True))
     sites["cooling_sources"] = sites.name.map(links.str.findall(r"https?://[^\s;]+").map(lambda u: list(dict.fromkeys(u))))
+    # HUC8 watershed names (USGS WBD map service), for the sites' watersheds only
+    sites["huc8_name"] = sites.huc8.map(pd.read_csv(ROOT / "data" / "reference" / "huc8_names.csv", dtype=str).set_index("huc8").huc8_name)
+    if sites.huc8_name.isna().any():
+        raise SystemExit(f"huc8_names.csv is missing {sorted(sites.huc8[sites.huc8_name.isna()].unique())}")
     # One row per site, for readers of the repo
     ev = sites.assign(shown_mgd=(sites.shown_gal_yr / 365e6).round(3)).sort_values(["evidence_tier", "shown_mgd"], ascending=[True, False], kind="stable")
     ev[["name", "evidence_tier", "owner", "status", "mw_current", "mw_planned", "epoch_cooling", "cooling_label", "cooling_class", "wue_l_per_kwh", "rate_basis",
@@ -638,7 +642,7 @@ def stage_final():
             "pct_flow_shown", "reported_gal_yr", "reported_year", "reported_location", "reported_scope",
             "reported_source", "pct_flow_reported", "cooling_evidence", "cooling_sources", "verified_kind",
             "statement_kind", "statement_year", "statement_by", "statement_quote", "statement_url", "statement_scope", "statement_note", "statement_note_url", "statement_gal_yr",
-            "pre_ai_year", "pre_ai_mgal", "pre_ai_share", "pre_ai_source", "pre_ai_source_url"]
+            "pre_ai_year", "pre_ai_mgal", "pre_ai_share", "pre_ai_source", "pre_ai_source_url", "huc8_name"]
     feats = []
     for _, s in sites.iterrows():
         props = {k: (None if isinstance(s[k], float) and np.isnan(s[k]) else s[k]) for k in keep}

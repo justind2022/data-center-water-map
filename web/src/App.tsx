@@ -1,10 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import bbox from '@turf/bbox';
 import booleanPointInPolygon from '@turf/boolean-point-in-polygon';
 import { point } from '@turf/helpers';
 import type { Dataset } from './data/types';
 import { loadDataset } from './data/load';
 import { useAppState, type AppState, type Drop } from './state/url';
+import { NO_FILTERS, type MethodsState } from './state/methods';
+import { HighlightContext, NavContext } from './state/nav';
+import type { Show } from './model/methodsFilter';
 import { allResults, dcShareByHuc8, dropResult, isShown, scenarioOf, sitingShares } from './model/analysis';
 import MapView from './components/MapView';
 import Controls from './components/Controls';
@@ -64,16 +67,33 @@ function Loaded({ ds, state, update }: { ds: Dataset; state: AppState; update: (
   const [focus, setFocus] = useState<{ lat: number; lon: number; k: number } | null>(null);
   const openSite = (id: string) => { const s = ds.siteById.get(id); if (s) { update({ view: 'map', site: id, sel: null, panel: true }); setFocus({ lat: s.lat, lon: s.lon, k: Date.now() }); } };
 
+  const openMethods = useCallback((m: Partial<MethodsState>) => update(s => ({ view: 'methods', m: { ...NO_FILTERS, ...m }, jump: s.jump + 1, hl: null })), [update]);
+  /** "Show on map": the whole map with nothing filtered, in the view the claim is about, then a brief highlight. */
+  const showOnMap = (t: Show) => {
+    const s = t.site ? ds.siteById.get(t.site) : undefined;
+    update({ view: 'map', hl: t.target, site: s?.p.id ?? null, sel: null, panel: true, dropMode: false, play: false, label: 'all', verified: false, layer: (t.layer ?? 'sui') as AppState['layer'], cooling: (t.cooling ?? 'default') as AppState['cooling'] });
+    if (s) setFocus({ lat: s.lat, lon: s.lon, k: Date.now() });
+  };
+  useEffect(() => {
+    if (!state.hl || state.view !== 'map') return;
+    let el: Element | null = null;
+    // after the map and panel have laid out
+    const start = setTimeout(() => { el = document.querySelector(`[data-hl="${CSS.escape(state.hl!)}"]`); el?.scrollIntoView({ block: 'nearest' }); el?.setAttribute('data-flash', ''); }, 150);
+    const end = setTimeout(() => update({ hl: null }), 3000);
+    return () => { clearTimeout(start); clearTimeout(end); el?.removeAttribute('data-flash'); };
+  }, [state.hl, state.view, update]);
+
   const selDrop = state.sel ? state.drops.find(d => d.id === state.sel) : null;
   const selSite = !selDrop && state.site ? ds.siteById.get(state.site) : null;
   const SHORT: Record<string, string> = { default: '', evidenced: '', dry: 'if all were dry-cooled', avg: 'if all used the US average rate', evap: 'if all were evaporative' };
   const scenarioLabel = SHORT[state.cooling];
 
   return (
+    <NavContext.Provider value={openMethods}><HighlightContext.Provider value={state.hl}>
     <div className="app">
       <nav className="nav">
         <span className="brand">Data Center Water Map</span>
-        {(['overview', 'map', 'findings', 'cases', 'methods', 'about'] as const).filter(v => v !== 'findings' || SHOW_FINDINGS).map(v => <a key={v} className={`tab${state.view === v ? ' on' : ''}`} onClick={() => update({ view: v })}>{v === 'overview' ? 'Overview' : v === 'map' ? 'Map' : v === 'findings' ? 'Findings' : v === 'cases' ? 'Case studies' : v === 'methods' ? 'Methods and sources' : 'About'}</a>)}
+        {(['overview', 'map', 'findings', 'cases', 'methods', 'about'] as const).filter(v => v !== 'findings' || SHOW_FINDINGS).map(v => <a key={v} className={`tab${state.view === v ? ' on' : ''}`} onClick={() => update(s => ({ view: v, hl: null, m: { ...s.m, hash: '' }, jump: s.jump + 1 }))}>{v === 'overview' ? 'Overview' : v === 'map' ? 'Map' : v === 'findings' ? 'Findings' : v === 'cases' ? 'Case studies' : v === 'methods' ? 'Methods and sources' : 'About'}</a>)}
         <span className="spacer" />
         <span className="small muted credit">EEPS 0830 · Brown University · Justin Dang and Joohyun Cha</span>
       </nav>
@@ -103,9 +123,10 @@ function Loaded({ ds, state, update }: { ds: Dataset; state: AppState; update: (
         {SHOW_FINDINGS && state.view === 'findings' && <Findings ds={ds} fig={state.fig} />}
         {state.view === 'cases' && <Cases ds={ds} onOpen={openSite} />}
         {state.view === 'overview' && <Overview />}
-        {state.view === 'methods' && <Methods ds={ds} onOpen={openSite} />}
+        {state.view === 'methods' && <Methods ds={ds} m={state.m} jump={state.jump} update={update} onShow={showOnMap} />}
         {state.view === 'about' && <About />}
       </div>
     </div>
+    </HighlightContext.Provider></NavContext.Provider>
   );
 }
