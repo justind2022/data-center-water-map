@@ -27,15 +27,18 @@ export default function Methods({ ds, m, jump, update, onShow }: { ds: Dataset; 
 
   // the section in view, for the nav
   const [here, setHere] = useState<Section>('summary');
+  const asked = m.hash.startsWith('source-') ? 'sources' : m.hash;
   useEffect(() => {
     const el = page.current!;
     const onScroll = () => {
       const line = nav.current!.getBoundingClientRect().bottom + 40;
       const atEnd = el.scrollTop > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
-      setHere(atEnd ? 'verification' : SECTIONS.map(s => s[0]).filter(id => document.getElementById(id)!.getBoundingClientRect().top <= line).pop() ?? 'summary');
+      // a short page can't scroll its last sections to the top, so at the end show the one asked for
+      const want = SECTIONS.find(s => s[0] === asked)?.[0]; const top = want ? document.getElementById(want)!.getBoundingClientRect().top : -1;
+      setHere(atEnd ? (want && top >= 0 && top < window.innerHeight ? want : 'verification') : SECTIONS.map(s => s[0]).filter(id => document.getElementById(id)!.getBoundingClientRect().top <= line).pop() ?? 'summary');
     };
     onScroll(); el.addEventListener('scroll', onScroll, { passive: true }); return () => el.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [jump, asked]);
 
   const only = m.sSite && m.sSite === m.cSite && m.sSite === m.rSite ? m.sSite : '';
   return (
@@ -52,7 +55,7 @@ export default function Methods({ ds, m, jump, update, onShow }: { ds: Dataset; 
         </section>
         <section id="calculation"><h2>The calculation</h2><Calculation ds={ds} /></section>
         <section id="sites"><h2>Every data center</h2>
-          <p className="small muted">The {rows.length} operating sites on the map, at today’s power. Click a column name to sort.</p>
+          <p className="small muted">The {rows.length} operating sites on the map, at today’s power. Click a column name to sort, or a site’s name to see it on the map.</p>
           <SiteTable rows={rows} onShow={onShow} />
           <p className="small muted">At level 1 the water comes first: it is the operator’s own figure, and the rate is worked back from it using the power running at the time. So multiplying a level 1 row across at today’s power can give a different number.</p>
         </section>

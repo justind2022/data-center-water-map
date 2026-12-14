@@ -98,6 +98,7 @@ export function Sources({ siteName }: { siteName: (id: string) => string }) {
       <p className="small muted">Every source behind the map, checked by a script (web/scripts/build-sources.mjs). Code and data: <a href="https://github.com/justind2022/data-center-water-map">github.com/justind2022/data-center-water-map</a>.</p>
       <FilterBar label="Search sources" query={m.rQ} onQuery={rQ => set({ rQ })} count={`${shown.length} of ${ALL_SOURCES.length} sources`} active={filtered} onClear={() => set(CLEAR_SOURCES)}>
         <Chip name="Group" value={m.rGroup} options={SOURCES.groups} onChange={rGroup => set({ rGroup })} />
+        {m.rCooling && <Pinned onRemove={() => set({ rCooling: '' })}>{`Cooling type: ${siteName(m.rCooling)}`}</Pinned>}
         {m.rSite && <Pinned onRemove={() => set({ rSite: '' })}>{siteName(m.rSite)}</Pinned>}
       </FilterBar>
       <div className="source-scroll" tabIndex={0} role="region" aria-label="Sources">

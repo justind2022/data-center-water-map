@@ -46,7 +46,7 @@ export const COLUMN_ORIGIN: Record<SortKey, ColumnOrigin> = {
   site: { links: [{ name: 'Epoch AI', url: EPOCH }] },
   operator: { links: [{ name: 'Epoch AI', url: EPOCH }] },
   mw: { links: [{ name: 'Epoch AI', url: EPOCH }] },
-  cooling: { note: 'evidence in each site’s panel' },
+  cooling: { note: 'source in each row' },
   level: { note: 'defined above' },
   basis: { note: 'defined above' },
   rate: { note: 'source in each row' },

@@ -15,7 +15,7 @@ export function Go({ to, className, title, children }: { to: Partial<MethodsStat
 /** A citation: the words go to the source's entry further down the page, the arrow goes to the source itself. */
 export function Cite({ id, url, title, children }: { id: string; url?: string; title?: string; children: ReactNode }) {
   const s = SOURCE_BY_ID.get(id); if (!s) throw new Error(`No source with id ${id}`);
-  return <span className="cite"><Go to={{ ...CLEAR_SOURCES, hash: `source-${id}` }} title={title ?? s.citation}>{children}</Go> <a href={url ?? s.url} target="_blank" rel="noreferrer" aria-label={`Open ${s.short}`} title="Open the source">↗</a></span>;
+  return <span className="cite"><Go to={{ ...CLEAR_SOURCES, hash: `source-${id}` }} title={title ?? s.citation}>{children}</Go>{'\u00a0'}<a href={url ?? s.url} target="_blank" rel="noreferrer" aria-label={`Open ${s.short}`} title="Open the source">↗</a></span>;
 }
 
 /** One row above each list: search, filters, how many are shown. */

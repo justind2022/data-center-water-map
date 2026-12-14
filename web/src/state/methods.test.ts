@@ -7,7 +7,7 @@ const back = (u: { q: string; hash: string }) => parseMethods(new URLSearchParam
 
 describe('Methods and sources links', () => {
   it('every filter survives being written to a link and read back', () => {
-    const m: MethodsState = { hash: 'claims', sQ: 'new albany', sOperator: 'Google', sCooling: 'Dry', sLevel: '1. Verified, stated', sBasis: 'Stated', sSource: 'epri-2025', sSite: 'colossus_1', cQ: '50% & more', cSection: 'Legend', cKind: 'sourced', cSource: 'lbnl-2024', cSite: 'colossus_2', rQ: 'élan', rGroup: 'Datasets', rSite: 'meta_aiken' };
+    const m: MethodsState = { hash: 'claims', sQ: 'new albany', sOperator: 'Google', sCooling: 'Dry', sLevel: '1. Verified, stated', sBasis: 'Stated', sSource: 'epri-2025', sSite: 'colossus_1', cQ: '50% & more', cSection: 'Legend', cKind: 'sourced', cSource: 'lbnl-2024', cSite: 'colossus_2', rQ: 'élan', rGroup: 'Datasets', rSite: 'meta_aiken', rCooling: 'meta_sarpy' };
     expect(Object.values(m).every(Boolean)).toBe(true);
     expect(back(url(m))).toEqual(m);
   });

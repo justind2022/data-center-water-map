@@ -77,6 +77,49 @@
     "vantage_tx1",
     "xai_qts_atlanta"
    ],
+   "cooling": [
+    "anthropic_lake_mariner",
+    "core42_lake_mariner",
+    "coreweave_dalton_1_2",
+    "coreweave_denton_tx",
+    "coreweave_ellendale_nd",
+    "coreweave_helios",
+    "coreweave_marble_nc",
+    "google_arcola",
+    "google_bristow",
+    "google_columbus",
+    "google_council_bluffs_east",
+    "google_fort_wayne",
+    "google_kansas_city_east",
+    "google_lancaster",
+    "google_lincoln",
+    "google_mesa",
+    "google_midlothian",
+    "google_new_albany",
+    "google_omaha",
+    "google_papillion",
+    "google_pryor_north",
+    "google_red_oak",
+    "google_storey_county",
+    "google_the_dalles",
+    "meta_eagle_mountain",
+    "meta_gallatin",
+    "meta_huntsville",
+    "meta_jeffersonville",
+    "meta_kuna",
+    "meta_montgomery",
+    "meta_rosemount",
+    "meta_temple",
+    "microsoft_fairwater_atlanta",
+    "microsoft_fairwater_wisconsin",
+    "microsoft_nebius_new_jersey",
+    "microsoft_project_osmium",
+    "microsoft_sat14",
+    "microsoft_sat40",
+    "stack_infrastructure_nva02",
+    "stream_phoenix",
+    "vantage_tx1"
+   ],
    "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -87,6 +130,7 @@
    "url": "https://epoch.ai/data/data-centers-documentation/methodology",
    "used_for": "How sites are chosen and how power is estimated",
    "sites": [],
+   "cooling": [],
    "from": "docs/methods.md; web/src/components/Panels.tsx"
   },
   {
@@ -97,6 +141,7 @@
    "url": "https://www.arcgis.com/home/item.html?id=ed712cb1db3e4bae9e85329040fb9a49",
    "used_for": "Background map",
    "sites": [],
+   "cooling": [],
    "from": "background map (tiles)"
   },
   {
@@ -169,6 +214,7 @@
     "vantage_tx1",
     "xai_qts_atlanta"
    ],
+   "cooling": [],
    "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -214,6 +260,7 @@
     "qts_richmond_2",
     "qts_richmond_3"
    ],
+   "cooling": [],
    "from": "docs/methods.md"
   },
   {
@@ -224,6 +271,7 @@
    "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_20m.zip",
    "used_for": "State borders and US outline (drawing only)",
    "sites": [],
+   "cooling": [],
    "from": "state borders (scripts/state_borders.py)"
   },
   {
@@ -265,6 +313,7 @@
     "vantage_tx1",
     "xai_qts_atlanta"
    ],
+   "cooling": [],
    "from": "docs/methods.md"
   },
   {
@@ -337,6 +386,7 @@
     "vantage_tx1",
     "xai_qts_atlanta"
    ],
+   "cooling": [],
    "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -347,6 +397,7 @@
    "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/strflow/strflow_iwa-assessment-outputs-conus-2025_README.html",
    "used_for": "Definition of streamflow",
    "sites": [],
+   "cooling": [],
    "from": "docs/methods.md"
   },
   {
@@ -419,6 +470,7 @@
     "vantage_tx1",
     "xai_qts_atlanta"
    ],
+   "cooling": [],
    "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -491,6 +543,7 @@
     "vantage_tx1",
     "xai_qts_atlanta"
    ],
+   "cooling": [],
    "from": "data/reference/huc8_names.csv; web/src/content/links.ts"
   },
   {
@@ -501,6 +554,12 @@
    "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf",
    "used_for": "AWS North America rate, 0.08 L/kWh; New Carlisle cooling",
    "sites": [
+    "amazon_madison_mega_site",
+    "amazon_ridgeland",
+    "anthropic_amazon_new_carlisle",
+    "aws_berwick"
+   ],
+   "cooling": [
     "amazon_madison_mega_site",
     "amazon_ridgeland",
     "anthropic_amazon_new_carlisle",
@@ -518,6 +577,9 @@
    "sites": [
     "aws_new_albany"
    ],
+   "cooling": [
+    "aws_new_albany"
+   ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -528,6 +590,10 @@
    "url": "https://www.aboutamazon.com/news/aws/reducing-water-usage-in-aws-data-centers",
    "used_for": "How AWS sites are cooled",
    "sites": [
+    "aws_berwick",
+    "aws_new_albany"
+   ],
+   "cooling": [
     "aws_berwick",
     "aws_new_albany"
    ],
@@ -544,6 +610,10 @@
     "amazon_madison_mega_site",
     "amazon_ridgeland"
    ],
+   "cooling": [
+    "amazon_madison_mega_site",
+    "amazon_ridgeland"
+   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/operator_statements.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -554,6 +624,7 @@
    "url": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
    "used_for": "AWS’s rate counts water withdrawn",
    "sites": [],
+   "cooling": [],
    "from": "AWS defines its rate as water withdrawn (limitations)"
   },
   {
@@ -564,6 +635,7 @@
    "url": "https://doi.org/10.3133/cir1441",
    "used_for": "What the EPA figure is based on",
    "sites": [],
+   "cooling": [],
    "from": "docs/methods.md"
   },
   {
@@ -593,6 +665,7 @@
     "vantage_tx1",
     "xai_qts_atlanta"
    ],
+   "cooling": [],
    "from": "docs/methods.md; web/src/components/Cases.tsx; web/src/content/links.ts"
   },
   {
@@ -605,6 +678,7 @@
    "sites": [
     "google_papillion"
    ],
+   "cooling": [],
    "from": "data/reference/measured_water_2025.csv"
   },
   {
@@ -619,6 +693,7 @@
     "google_lancaster",
     "google_new_albany"
    ],
+   "cooling": [],
    "from": "data/reference/measured_water_2025.csv"
   },
   {
@@ -647,6 +722,7 @@
     "google_storey_county",
     "google_the_dalles"
    ],
+   "cooling": [],
    "from": "data/reference/measured_water_2025.csv; data/reference/site_evidence.csv; docs/methods.md; web/src/components/Cases.tsx; web/src/content/links.ts"
   },
   {
@@ -657,6 +733,7 @@
    "url": "https://arxiv.org/abs/2603.02705",
    "used_for": "Dry cooling uses more electricity (p. 6)",
    "sites": [],
+   "cooling": [],
    "from": "PUE comparison in the limitations"
   },
   {
@@ -679,6 +756,13 @@
     "meta_sarpy",
     "meta_temple"
    ],
+   "cooling": [
+    "meta_aiken",
+    "meta_cheyenne",
+    "meta_los_lunas",
+    "meta_prometheus",
+    "meta_sarpy"
+   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/measured_water_2025.csv; data/reference/site_evidence.csv; docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -691,6 +775,7 @@
    "sites": [
     "microsoft_goodyear"
    ],
+   "cooling": [],
    "from": "data/reference/cooling_overrides.csv"
   },
   {
@@ -703,6 +788,7 @@
    "sites": [
     "microsoft_goodyear"
    ],
+   "cooling": [],
    "from": "data/reference/cooling_overrides.csv; web/src/content/links.ts"
   },
   {
@@ -775,6 +861,7 @@
     "vantage_tx1",
     "xai_qts_atlanta"
    ],
+   "cooling": [],
    "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -847,6 +934,7 @@
     "vantage_tx1",
     "xai_qts_atlanta"
    ],
+   "cooling": [],
    "from": "docs/methods.md; web/src/content/links.ts; web/src/util/format.ts"
   },
   {
@@ -859,6 +947,7 @@
    "sites": [
     "microsoft_goodyear"
    ],
+   "cooling": [],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md"
   },
   {
@@ -871,6 +960,7 @@
    "sites": [
     "google_mesa"
    ],
+   "cooling": [],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md"
   },
   {
@@ -883,6 +973,7 @@
    "sites": [
     "coreweave_helios"
    ],
+   "cooling": [],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md"
   },
   {
@@ -945,6 +1036,7 @@
     "vantage_tx1",
     "xai_qts_atlanta"
    ],
+   "cooling": [],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -964,6 +1056,7 @@
     "microsoft_goodyear",
     "stream_phoenix"
    ],
+   "cooling": [],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -976,6 +1069,7 @@
    "sites": [
     "meta_aiken"
    ],
+   "cooling": [],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md"
   },
   {
@@ -986,6 +1080,7 @@
    "url": "https://arxiv.org/pdf/2610.04735",
    "used_for": "Why reservoir evaporation is left out (p. 20)",
    "sites": [],
+   "cooling": [],
    "from": "docs/methods.md"
   },
   {
@@ -998,6 +1093,7 @@
    "sites": [
     "stream_phoenix"
    ],
+   "cooling": [],
    "from": "data/reference/site_balancing_authority.csv"
   },
   {
@@ -1010,6 +1106,7 @@
    "sites": [
     "coreweave_ellendale_nd"
    ],
+   "cooling": [],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md"
   },
   {
@@ -1022,6 +1119,7 @@
    "sites": [
     "coreweave_dalton_1_2"
    ],
+   "cooling": [],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md"
   },
   {
@@ -1097,6 +1195,7 @@
     "vantage_tx1",
     "xai_qts_atlanta"
    ],
+   "cooling": [],
    "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -1169,6 +1268,7 @@
     "vantage_tx1",
     "xai_qts_atlanta"
    ],
+   "cooling": [],
    "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -1179,6 +1279,7 @@
    "url": "https://www.eia.gov/todayinenergy/detail.php?id=67205",
    "used_for": "What new power plants are being built",
    "sites": [],
+   "cooling": [],
    "from": "docs/methods.md"
   },
   {
@@ -1189,6 +1290,7 @@
    "url": "https://www.eia.gov/electricity/data/eia860m/",
    "used_for": "How little new hydropower is planned",
    "sites": [],
+   "cooling": [],
    "from": "docs/methods.md"
   },
   {
@@ -1199,6 +1301,7 @@
    "url": "https://www.eia.gov/electricity/930-content/EIA930_Reference_Tables.xlsx",
    "used_for": "Grid names",
    "sites": [],
+   "cooling": [],
    "from": "grid names (scripts/process_data.py)"
   },
   {
@@ -1209,6 +1312,9 @@
    "url": "https://www.aztechcouncil.org/microsoft-agrees-to-make-data-centers-air-cooled-amid-water-infrastructure-challenges-in-goodyear/",
    "used_for": "City agreement, Microsoft Goodyear",
    "sites": [
+    "microsoft_goodyear"
+   ],
+   "cooling": [
     "microsoft_goodyear"
    ],
    "from": "data/reference/cooling_overrides.csv; web/src/content/links.ts"
@@ -1223,6 +1329,7 @@
    "sites": [
     "colossus_2"
    ],
+   "cooling": [],
    "from": "data/reference/operator_statements.csv"
   },
   {
@@ -1238,6 +1345,9 @@
    "sites": [
     "coreweave_chester_va"
    ],
+   "cooling": [
+    "coreweave_chester_va"
+   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -1248,6 +1358,9 @@
    "url": "https://citizenportal.ai/articles/7719757/South-Carolina/2026-Legislative-Meetings/Meta-says-Aiken-data-center-will-use-closed-loop-cooling-create-construction-jobs-and-report-operational-metrics",
    "used_for": "Cooling at Meta Aiken (state senate testimony)",
    "sites": [
+    "meta_aiken"
+   ],
+   "cooling": [
     "meta_aiken"
    ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md"
@@ -1262,6 +1375,9 @@
    "sites": [
     "xai_qts_atlanta"
    ],
+   "cooling": [
+    "xai_qts_atlanta"
+   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -1272,6 +1388,9 @@
    "url": "https://www.datacenterhawk.com/marketplace/providers/qts/1025-jefferson-street-nw/dc-2",
    "used_for": "xAI QTS Atlanta",
    "sites": [
+    "xai_qts_atlanta"
+   ],
+   "cooling": [
     "xai_qts_atlanta"
    ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md"
@@ -1286,6 +1405,7 @@
    "sites": [
     "coreweave_helios"
    ],
+   "cooling": [],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1298,6 +1418,7 @@
    "sites": [
     "microsoft_fairwater_atlanta"
    ],
+   "cooling": [],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1308,6 +1429,9 @@
    "url": "https://dailymemphian.com/article/58474/analyzing-xai-mlgw-bills",
    "used_for": "Colossus 1",
    "sites": [
+    "colossus_1"
+   ],
+   "cooling": [
     "colossus_1"
    ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md; web/src/components/Cases.tsx"
@@ -1322,6 +1446,9 @@
    "sites": [
     "meta_cheyenne"
    ],
+   "cooling": [
+    "meta_cheyenne"
+   ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md"
   },
   {
@@ -1334,6 +1461,7 @@
    "sites": [
     "microsoft_fairwater_wisconsin"
    ],
+   "cooling": [],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1347,6 +1475,7 @@
     "anthropic_lake_mariner",
     "core42_lake_mariner"
    ],
+   "cooling": [],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1359,6 +1488,7 @@
    "sites": [
     "anthropic_amazon_new_carlisle"
    ],
+   "cooling": [],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1369,6 +1499,9 @@
    "url": "https://sustainability.atmeta.com/wp-content/uploads/2022/02/Public-Water-Reporting_Expanding-the-Operating-Envelope.pdf",
    "used_for": "Cooling at Meta Los Lunas",
    "sites": [
+    "meta_los_lunas"
+   ],
+   "cooling": [
     "meta_los_lunas"
    ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md"
@@ -1383,6 +1516,9 @@
    "sites": [
     "meta_prometheus"
    ],
+   "cooling": [
+    "meta_prometheus"
+   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -1393,6 +1529,9 @@
    "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Aiken-Data-Center.pdf",
    "used_for": "Water statement, Meta Aiken",
    "sites": [
+    "meta_aiken"
+   ],
+   "cooling": [
     "meta_aiken"
    ],
    "from": "data/reference/cooling_overrides.csv; data/reference/operator_statements.csv; data/reference/site_evidence.csv; docs/methods.md"
@@ -1407,6 +1546,9 @@
    "sites": [
     "meta_cheyenne"
    ],
+   "cooling": [
+    "meta_cheyenne"
+   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/operator_statements.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -1419,6 +1561,7 @@
    "sites": [
     "meta_jeffersonville"
    ],
+   "cooling": [],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1431,6 +1574,7 @@
    "sites": [
     "meta_rosemount"
    ],
+   "cooling": [],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1443,6 +1587,7 @@
    "sites": [
     "meta_temple"
    ],
+   "cooling": [],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1453,6 +1598,9 @@
    "url": "https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Arizona.pdf",
    "used_for": "Cooling at Microsoft Goodyear (p. 4)",
    "sites": [
+    "microsoft_goodyear"
+   ],
+   "cooling": [
     "microsoft_goodyear"
    ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; web/src/content/links.ts"
@@ -1467,6 +1615,9 @@
    "sites": [
     "qts_richmond_1"
    ],
+   "cooling": [
+    "qts_richmond_1"
+   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -1477,6 +1628,9 @@
    "url": "https://openai.com/index/building-the-compute-infrastructure-for-the-intelligence-age/",
    "used_for": "Cooling at OpenAI Stargate Abilene",
    "sites": [
+    "openai_stargate_abilene"
+   ],
+   "cooling": [
     "openai_stargate_abilene"
    ],
    "from": "data/reference/cooling_overrides.csv; web/src/components/Cases.tsx"
@@ -1494,6 +1648,12 @@
     "qts_richmond_2",
     "qts_richmond_3"
    ],
+   "cooling": [
+    "meta_qts_hillsboro_2",
+    "qts_richmond_1",
+    "qts_richmond_2",
+    "qts_richmond_3"
+   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -1504,6 +1664,9 @@
    "url": "https://www.wabe.org/atlanta-claims-one-largest-data-centers-world/",
    "used_for": "xAI QTS Atlanta",
    "sites": [
+    "xai_qts_atlanta"
+   ],
+   "cooling": [
     "xai_qts_atlanta"
    ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md"
@@ -1518,6 +1681,7 @@
    "sites": [
     "openai_stargate_abilene"
    ],
+   "cooling": [],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1528,6 +1692,10 @@
    "url": "https://www.spacex.com/Mid-South",
    "used_for": "Water at Colossus 1 and 2",
    "sites": [
+    "colossus_1",
+    "colossus_2"
+   ],
+   "cooling": [
     "colossus_1",
     "colossus_2"
    ],
@@ -1543,6 +1711,9 @@
    "sites": [
     "meta_sarpy"
    ],
+   "cooling": [
+    "meta_sarpy"
+   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md; web/src/components/Cases.tsx"
   },
   {
@@ -1553,6 +1724,9 @@
    "url": "https://nebraskaexaminer.com/2026/07/09/data-centers-can-guzzle-serious-water-as-some-nebraskans-worry-tech-giants-seek-solutions/",
    "used_for": "Cooling at Meta Sarpy",
    "sites": [
+    "meta_sarpy"
+   ],
+   "cooling": [
     "meta_sarpy"
    ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md; web/src/components/Cases.tsx"

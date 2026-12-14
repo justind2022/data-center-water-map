@@ -5,7 +5,7 @@ import { buildDataset } from '../data/load';
 import { HL } from '../content/highlights';
 import { NO_FILTERS, type MethodsState } from '../state/methods';
 import { ALL_CLAIMS, ALL_SOURCES, SOURCE_BY_ID, SOURCE_BY_URL, claimsUsing, filterClaims, filterSites, filterSources } from './methodsFilter';
-import { methodsCsv, methodsRows, methodsTotals } from './methodsTable';
+import { COLUMN_ORIGIN, methodsCsv, methodsRows, methodsTotals } from './methodsTable';
 
 const P = resolve(__dirname, '../../../data/processed'); const SRC = resolve(__dirname, '..');
 const rd = (f: string) => JSON.parse(readFileSync(resolve(P, f), 'utf8'));
@@ -74,6 +74,19 @@ describe('links between the page and the map', () => {
       if (c.show.layer) expect(['sui', 'impact', 'grid']).toContain(c.show.layer); if (c.show.cooling) expect(['dry', 'avg', 'evap']).toContain(c.show.cooling);
     }
     expect(ALL_CLAIMS.filter(c => !c.show).map(c => c.id)).toEqual([]); // every claim has a place on the map
+  });
+  it('in the site table only the site name goes to the map', () => {
+    const lines = src('components/SiteTable.tsx').split('\n').filter(l => l.includes('show({')); expect(lines.length).toBe(1); expect(lines[0]).toContain("key: 'site'");
+  });
+  it('a cooling type opens exactly the sources its site panel cites for it', () => {
+    for (const r of rows) {
+      const want = ds.siteById.get(r.id)!.p.cooling_sources ?? ['https://epoch.ai/data/ai-data-centers']; const got = filterSources(f({ rCooling: r.id }));
+      expect(got.length, r.id).toBe(want.length); for (const u of want) expect(got.some(s => [s.url, ...(s.more ?? [])].includes(u)), `${r.id} ${u}`).toBe(true);
+      expect(got.every(s => s.sites.includes(r.id)), r.id).toBe(true);
+    }
+  });
+  it('every rate and column source in the site table has an entry in Sources', () => {
+    for (const u of [...rows.map(r => r.rateFrom.url), ...Object.values(COLUMN_ORIGIN).flatMap(o => ('links' in o ? o.links.map(l => l.url) : []))]) expect(SOURCE_BY_URL.has(u), u).toBe(true);
   });
   it('the map’s ⓘ notes cite no shared constant, formula or source directly: they link to Methods', () => {
     for (const file of ['Panels', 'Controls', 'Legend', 'CoolingTypes']) {

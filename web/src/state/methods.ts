@@ -10,22 +10,22 @@ export interface MethodsState {
   hash: string;
   sQ: string; sOperator: string; sCooling: string; sLevel: string; sBasis: string; sSource: string; sSite: string;
   cQ: string; cSection: string; cKind: string; cSource: string; cSite: string;
-  rQ: string; rGroup: string; rSite: string;
+  rQ: string; rGroup: string; rSite: string; rCooling: string;
 }
 export const NO_FILTERS: MethodsState = {
   hash: '', sQ: '', sOperator: '', sCooling: '', sLevel: '', sBasis: '', sSource: '', sSite: '',
-  cQ: '', cSection: '', cKind: '', cSource: '', cSite: '', rQ: '', rGroup: '', rSite: '',
+  cQ: '', cSection: '', cKind: '', cSource: '', cSite: '', rQ: '', rGroup: '', rSite: '', rCooling: '',
 };
 export const CLEAR_SITES = { sQ: '', sOperator: '', sCooling: '', sLevel: '', sBasis: '', sSource: '', sSite: '' };
 export const CLEAR_CLAIMS = { cQ: '', cSection: '', cKind: '', cSource: '', cSite: '' };
-export const CLEAR_SOURCES = { rQ: '', rGroup: '', rSite: '' };
+export const CLEAR_SOURCES = { rQ: '', rGroup: '', rSite: '', rCooling: '' };
 /** Everything about one site: its row, its claims and its sources. */
 export const forSite = (id: string): Partial<MethodsState> => ({ ...CLEAR_SITES, ...CLEAR_CLAIMS, ...CLEAR_SOURCES, sSite: id, cSite: id, rSite: id });
 
 const PARAM: Record<Exclude<keyof MethodsState, 'hash'>, string> = {
   sQ: 'sites', sOperator: 'operator', sCooling: 'site_cooling', sLevel: 'level', sBasis: 'basis', sSource: 'sites_source', sSite: 'site_row',
   cQ: 'claims', cSection: 'section', cKind: 'status', cSource: 'claims_source', cSite: 'claims_site',
-  rQ: 'sources', rGroup: 'group', rSite: 'sources_site',
+  rQ: 'sources', rGroup: 'group', rSite: 'sources_site', rCooling: 'cooling_evidence',
 };
 /** ?for=<site> is short for that site's row, claims and sources together. */
 export function parseMethods(q: URLSearchParams, hash: string): MethodsState {
