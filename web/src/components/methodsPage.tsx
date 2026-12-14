@@ -1,5 +1,5 @@
 import { createContext, useContext, type MouseEvent, type ReactNode } from 'react';
-import { CLEAR_SOURCES, NO_FILTERS, writeMethods, type MethodsState } from '../state/methods';
+import { NO_FILTERS, writeMethods, type MethodsState } from '../state/methods';
 import { SOURCE_BY_ID } from '../model/methodsFilter';
 
 /** Shared by the sections of Methods and sources: current filters, a way to change them in place, and a way to change them and scroll. */
@@ -12,20 +12,20 @@ export function Go({ to, className, title, children }: { to: Partial<MethodsStat
   const onClick = (e: MouseEvent) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(to); };
   return <a className={className} title={title} href={`?${q}${hash}`} onClick={onClick}>{children}</a>;
 }
-/** A citation: the words go to the source's entry further down the page, the arrow goes to the source itself. */
-export function Cite({ id, url, title, children }: { id: string; url?: string; title?: string; children: ReactNode }) {
+/** A citation: opens the document itself. `id` ties it to its entry in Sources. */
+export function Cite({ id, url, children }: { id: string; url?: string; children: ReactNode }) {
   const s = SOURCE_BY_ID.get(id); if (!s) throw new Error(`No source with id ${id}`);
-  return <span className="cite"><Go to={{ ...CLEAR_SOURCES, hash: `source-${id}` }} title={title ?? s.citation}>{children}</Go>{'\u00a0'}<a href={url ?? s.url} target="_blank" rel="noreferrer" aria-label={`Open ${s.short}`} title="Open the source">↗</a></span>;
+  return <a className="cite" href={url ?? s.url} title={s.citation} target="_blank" rel="noreferrer">{children}{'\u00a0'}↗</a>;
 }
 
 /** One row above each list: search, filters, how many are shown. */
-export function FilterBar({ label, query, onQuery, count, active, onClear, children }: { label: string; query: string; onQuery: (v: string) => void; count: string; active: boolean; onClear: () => void; children?: ReactNode }) {
+export function FilterBar({ label, query, onQuery, count, onClear, children }: { label: string; query: string; onQuery: (v: string) => void; count: string; onClear?: () => void; children?: ReactNode }) {
   return (
     <div className="filter-bar" role="search" aria-label={label}>
       <input type="search" value={query} placeholder={label} aria-label={label} onChange={e => onQuery(e.target.value)} />
       {children}
       <span className="filter-count" aria-live="polite">{count}</span>
-      {active && <button type="button" className="link" onClick={onClear}>Clear</button>}
+      {onClear && <button type="button" className="link" onClick={onClear}>Clear</button>}
     </div>
   );
 }

@@ -129,7 +129,7 @@ export function SitePanel({ site, r, ds, state, onClose, onZoom }: { site: Site;
       <Fold title="Evidence and sources" hl={HL.siteEvidence}>
         <Evidence site={site} r={r} ds={ds} state={state} />
       </Fold>
-      {operating && <PanelMethodsLink />}
+      {operating && <PanelMethodsLink site={p.id} />}
     </div>
   );
 }

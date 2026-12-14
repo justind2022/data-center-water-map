@@ -6,12 +6,12 @@ export const SECTIONS = [
 export type Section = (typeof SECTIONS)[number][0];
 
 /** '' = no filter. Claims: c…, sources: r…. hash: a section, or "source-<id>" for one source. */
-export interface MethodsState { hash: string; cQ: string; cSection: string; cKind: string; cSource: string; rQ: string; rGroup: string }
-export const CLEAR_CLAIMS = { cQ: '', cSection: '', cKind: '', cSource: '' };
+export interface MethodsState { hash: string; cQ: string; cSection: string; cKind: string; cSource: string; cSite: string; rQ: string; rGroup: string }
+export const CLEAR_CLAIMS = { cQ: '', cSection: '', cKind: '', cSource: '', cSite: '' };
 export const CLEAR_SOURCES = { rQ: '', rGroup: '' };
 export const NO_FILTERS: MethodsState = { hash: '', ...CLEAR_CLAIMS, ...CLEAR_SOURCES };
 
-const PARAM: Record<Exclude<keyof MethodsState, 'hash'>, string> = { cQ: 'claims', cSection: 'section', cKind: 'status', cSource: 'claims_source', rQ: 'sources', rGroup: 'group' };
+const PARAM: Record<Exclude<keyof MethodsState, 'hash'>, string> = { cQ: 'claims', cSection: 'section', cKind: 'status', cSource: 'claims_source', cSite: 'claims_site', rQ: 'sources', rGroup: 'group' };
 const PARAMS = Object.entries(PARAM) as [keyof typeof PARAM, string][];
 export function parseMethods(q: URLSearchParams, hash: string): MethodsState {
   const m = { ...NO_FILTERS, hash: decodeURIComponent(hash.replace(/^#/, '')) };

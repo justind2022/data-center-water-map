@@ -17,6 +17,7 @@
        "url": "https://epoch.ai/data/data-centers-documentation/methodology"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-title"
      }
@@ -35,6 +36,7 @@
        "url": "https://epoch.ai/data/ai-data-centers"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-title"
      }
@@ -90,7 +92,7 @@
       },
       {
        "id": "spacex-2026",
-       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
        "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
        "url": "https://www.spacex.com/Mid-South"
       },
@@ -107,6 +109,7 @@
        "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-water"
      }
@@ -162,7 +165,7 @@
       },
       {
        "id": "spacex-2026",
-       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
        "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
        "url": "https://www.spacex.com/Mid-South"
       },
@@ -173,6 +176,7 @@
        "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-water"
      }
@@ -197,6 +201,7 @@
        "url": "https://doi.org/10.3133/cir1441"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-water"
      }
@@ -233,6 +238,7 @@
        "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-water"
      }
@@ -257,6 +263,7 @@
        "url": "https://doi.org/10.3133/cir1441"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-water"
      }
@@ -276,7 +283,7 @@
       },
       {
        "id": "spacex-2026",
-       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
        "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
        "url": "https://www.spacex.com/Mid-South"
       },
@@ -353,6 +360,7 @@
        "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-water"
      }
@@ -383,6 +391,7 @@
        "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-flow"
      }
@@ -431,6 +440,9 @@
        "url": "https://doi.org/10.5066/P1CFYEHO"
       }
      ],
+     "sites": [
+      "microsoft_goodyear"
+     ],
      "show": {
       "target": "overview-flow"
      }
@@ -454,6 +466,7 @@
        "url": "https://epoch.ai/data/data-centers-documentation/methodology"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-included"
      }
@@ -477,6 +490,7 @@
        "url": "https://doi.org/10.5066/P1CFYEHO"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-included"
      }
@@ -499,6 +513,7 @@
        "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
       }
      ],
+     "sites": [],
      "show": {
       "target": "controls-layer",
       "layer": "grid"
@@ -523,6 +538,7 @@
        "url": "https://doi.org/10.71468/P1WC7Q"
       }
      ],
+     "sites": [],
      "show": {
       "target": "controls-drop"
      }
@@ -548,11 +564,12 @@
       },
       {
        "id": "spacex-2026",
-       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
        "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
        "url": "https://www.spacex.com/Mid-South"
       }
      ],
+     "sites": [],
      "show": {
       "target": "controls-simulate"
      }
@@ -589,6 +606,7 @@
        "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-water",
       "cooling": "dry"
@@ -626,6 +644,7 @@
        "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-water",
       "cooling": "avg"
@@ -663,6 +682,7 @@
        "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-water",
       "cooling": "evap"
@@ -694,6 +714,7 @@
        "url": "https://doi.org/10.5066/P1CFYEHO"
       }
      ],
+     "sites": [],
      "show": {
       "target": "overview-flow",
       "cooling": "evap"
@@ -717,6 +738,7 @@
        "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/sui/sui_iwa-assessment-outputs-conus-2025_README.html"
       }
      ],
+     "sites": [],
      "show": {
       "target": "legend-layer"
      }
@@ -740,6 +762,7 @@
        "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/strflow/strflow_iwa-assessment-outputs-conus-2025_README.html"
       }
      ],
+     "sites": [],
      "show": {
       "target": "legend-layer"
      }
@@ -770,6 +793,7 @@
        "url": "https://doi.org/10.71468/P1WC7Q"
       }
      ],
+     "sites": [],
      "show": {
       "target": "legend-layer",
       "layer": "impact"
@@ -794,6 +818,7 @@
        "url": "https://doi.org/10.1029/2024WR038350"
       }
      ],
+     "sites": [],
      "show": {
       "target": "legend-layer",
       "layer": "impact"
@@ -818,6 +843,7 @@
        "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
       }
      ],
+     "sites": [],
      "show": {
       "target": "legend-layer",
       "layer": "grid"
@@ -843,6 +869,7 @@
        "url": "https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0"
       }
      ],
+     "sites": [],
      "show": {
       "target": "legend-layer",
       "layer": "grid"
@@ -878,6 +905,7 @@
        "url": "https://www.aboutamazon.com/news/aws/reducing-water-usage-in-aws-data-centers"
       }
      ],
+     "sites": [],
      "show": {
       "target": "legend-sites"
      }
@@ -895,6 +923,7 @@
        "url": "https://doi.org/10.71468/P1WC7Q"
       }
      ],
+     "sites": [],
      "show": {
       "target": "legend-sites",
       "cooling": "avg"
@@ -918,6 +947,7 @@
        "url": "https://epoch.ai/data/ai-data-centers"
       }
      ],
+     "sites": "all",
      "show": {
       "target": "site-head",
       "site": "google_pryor_north"
@@ -936,6 +966,7 @@
        "url": "https://epoch.ai/data/ai-data-centers"
       }
      ],
+     "sites": "all",
      "show": {
       "target": "site-head",
       "site": "google_pryor_north"
@@ -955,7 +986,7 @@
       },
       {
        "id": "spacex-2026",
-       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
        "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
        "url": "https://www.spacex.com/Mid-South"
       },
@@ -1032,6 +1063,7 @@
        "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf"
       }
      ],
+     "sites": "all",
      "show": {
       "target": "site-head",
       "site": "google_pryor_north"
@@ -1088,7 +1120,7 @@
       },
       {
        "id": "spacex-2026",
-       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
        "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
        "url": "https://www.spacex.com/Mid-South"
       },
@@ -1099,6 +1131,7 @@
        "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"
       }
      ],
+     "sites": "all",
      "show": {
       "target": "site-water",
       "site": "google_pryor_north"
@@ -1135,6 +1168,22 @@
        "citation": "Google. (2026). 2026 environmental report.",
        "url": "https://sustainability.google/reports/google-2026-environmental-report/"
       }
+     ],
+     "sites": [
+      "coreweave_denton_tx",
+      "qts_richmond_2",
+      "qts_richmond_3",
+      "microsoft_project_osmium",
+      "meta_qts_hillsboro_2",
+      "coreweave_ellendale_nd",
+      "coreweave_marble_nc",
+      "microsoft_sat40",
+      "stack_infrastructure_nva02",
+      "microsoft_nebius_new_jersey",
+      "stream_phoenix",
+      "microsoft_sat14",
+      "vantage_tx1",
+      "coreweave_dalton_1_2"
      ],
      "show": {
       "target": "site-water",
@@ -1185,6 +1234,7 @@
        "url": "https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0"
       }
      ],
+     "sites": "all",
      "show": {
       "target": "site-water",
       "site": "google_pryor_north"
@@ -1257,6 +1307,7 @@
        "url": "https://www.utilitydive.com/news/meta-silicon-ranch-partner-south-carolina-solar-farm-aiken-data-center/758112/"
       }
      ],
+     "sites": "all",
      "show": {
       "target": "site-grid",
       "site": "google_pryor_north"
@@ -1282,6 +1333,7 @@
        "url": "https://doi.org/10.3133/cir1441"
       }
      ],
+     "sites": "all",
      "show": {
       "target": "site-water",
       "site": "google_pryor_north"
@@ -1313,6 +1365,7 @@
        "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca"
       }
      ],
+     "sites": "all",
      "show": {
       "target": "site-flow",
       "site": "google_pryor_north"
@@ -1332,6 +1385,7 @@
        "url": "https://doi.org/10.5066/P1CFYEHO"
       }
      ],
+     "sites": "all",
      "show": {
       "target": "site-flow",
       "site": "google_pryor_north"
@@ -1357,6 +1411,7 @@
        "url": "https://doi.org/10.5066/P1CFYEHO"
       }
      ],
+     "sites": "all",
      "show": {
       "target": "site-stress",
       "site": "google_pryor_north"
@@ -1381,6 +1436,7 @@
        "url": "https://doi.org/10.1029/2024WR038350"
       }
      ],
+     "sites": "all",
      "show": {
       "target": "site-grid",
       "site": "google_pryor_north"
@@ -1400,6 +1456,7 @@
        "url": "https://doi.org/10.1029/2024WR038350"
       }
      ],
+     "sites": "all",
      "show": {
       "target": "site-grid",
       "site": "google_pryor_north"
@@ -1423,6 +1480,17 @@
        "url": "https://sustainability.google/reports/google-2026-environmental-report/"
       }
      ],
+     "sites": [
+      "google_columbus",
+      "google_new_albany",
+      "google_mesa",
+      "google_red_oak",
+      "google_bristow",
+      "google_omaha",
+      "google_storey_county",
+      "google_lancaster",
+      "google_papillion"
+     ],
      "show": {
       "target": "site-evidence",
       "site": "google_columbus"
@@ -1436,10 +1504,13 @@
      "sources": [
       {
        "id": "spacex-2026",
-       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
        "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
        "url": "https://www.spacex.com/Mid-South"
       }
+     ],
+     "sites": [
+      "colossus_1"
      ],
      "show": {
       "target": "site-evidence",
@@ -1454,7 +1525,7 @@
      "sources": [
       {
        "id": "spacex-2026",
-       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
        "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
        "url": "https://www.spacex.com/Mid-South"
       },
@@ -1531,6 +1602,22 @@
        "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf"
       }
      ],
+     "sites": [
+      "colossus_2",
+      "openai_stargate_abilene",
+      "anthropic_amazon_new_carlisle",
+      "microsoft_fairwater_atlanta",
+      "microsoft_fairwater_wisconsin",
+      "anthropic_lake_mariner",
+      "meta_rosemount",
+      "meta_jeffersonville",
+      "meta_temple",
+      "meta_cheyenne",
+      "amazon_ridgeland",
+      "coreweave_helios",
+      "meta_aiken",
+      "core42_lake_mariner"
+     ],
      "show": {
       "target": "site-evidence",
       "site": "colossus_2"
@@ -1548,6 +1635,9 @@
        "citation": "Bontigui, N. (2026, January 15). From tokens to burgers: A water footprint face-off. SemiAnalysis.",
        "url": "https://newsletter.semianalysis.com/p/from-tokens-to-burgers-a-water-footprint"
       }
+     ],
+     "sites": [
+      "colossus_2"
      ],
      "show": {
       "target": "site-evidence",
@@ -1586,6 +1676,12 @@
        "url": "https://epoch.ai/data/ai-data-centers"
       }
      ],
+     "sites": [
+      "google_columbus",
+      "google_lancaster",
+      "google_new_albany",
+      "google_papillion"
+     ],
      "show": {
       "target": "site-evidence",
       "site": "google_columbus"
@@ -1615,6 +1711,22 @@
        "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
        "url": "https://epoch.ai/data/ai-data-centers"
       }
+     ],
+     "sites": [
+      "meta_prometheus",
+      "google_pryor_north",
+      "google_fort_wayne",
+      "google_council_bluffs_east",
+      "meta_temple",
+      "google_the_dalles",
+      "meta_kuna",
+      "meta_huntsville",
+      "meta_eagle_mountain",
+      "google_midlothian",
+      "meta_los_lunas",
+      "google_arcola",
+      "meta_gallatin",
+      "meta_sarpy"
      ],
      "show": {
       "target": "site-evidence",
@@ -1647,6 +1759,16 @@
        "url": "https://doi.org/10.71468/P1WC7Q"
       }
      ],
+     "sites": [
+      "google_pryor_north",
+      "google_fort_wayne",
+      "google_council_bluffs_east",
+      "google_kansas_city_east",
+      "google_lincoln",
+      "google_the_dalles",
+      "google_midlothian",
+      "google_arcola"
+     ],
      "show": {
       "target": "site-evidence",
       "site": "google_pryor_north"
@@ -1676,6 +1798,19 @@
        "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Indiana.",
        "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf"
       }
+     ],
+     "sites": [
+      "meta_prometheus",
+      "amazon_madison_mega_site",
+      "aws_new_albany",
+      "meta_montgomery",
+      "meta_kuna",
+      "meta_huntsville",
+      "meta_eagle_mountain",
+      "meta_los_lunas",
+      "meta_gallatin",
+      "meta_sarpy",
+      "aws_berwick"
      ],
      "show": {
       "target": "site-evidence",
@@ -1726,6 +1861,9 @@
        "url": "https://www.aztechcouncil.org/microsoft-agrees-to-make-data-centers-air-cooled-amid-water-infrastructure-challenges-in-goodyear/"
       }
      ],
+     "sites": [
+      "microsoft_goodyear"
+     ],
      "show": {
       "target": "site-evidence",
       "site": "microsoft_goodyear"
@@ -1743,6 +1881,9 @@
        "citation": "Microsoft. (2026). 2026 environmental sustainability report: Data fact sheet.",
        "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"
       }
+     ],
+     "sites": [
+      "microsoft_goodyear"
      ],
      "show": {
       "target": "site-evidence",
@@ -1774,6 +1915,9 @@
        "citation": "QTS Data Centers. (2026, August 27). How QTS data centers use closed-loop cooling to eliminate ongoing water use.",
        "url": "https://q.com/resources/how-qts-data-centers-use-closed-loop-cooling-to-eliminate-ongoing-water-use/"
       }
+     ],
+     "sites": [
+      "qts_richmond_1"
      ],
      "show": {
       "target": "site-evidence",
@@ -1817,6 +1961,7 @@
        "url": "https://doi.org/10.5066/P1CFYEHO"
       }
      ],
+     "sites": "all",
      "show": {
       "target": "site-evidence",
       "site": "google_pryor_north"
@@ -1848,6 +1993,7 @@
        "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca"
       }
      ],
+     "sites": "all",
      "show": {
       "target": "site-evidence",
       "site": "google_pryor_north"
@@ -1865,6 +2011,9 @@
        "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Indiana.",
        "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf"
       }
+     ],
+     "sites": [
+      "anthropic_amazon_new_carlisle"
      ],
      "show": {
       "target": "site-evidence",
@@ -1884,6 +2033,10 @@
        "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf"
       }
      ],
+     "sites": [
+      "amazon_madison_mega_site",
+      "amazon_ridgeland"
+     ],
      "show": {
       "target": "site-evidence",
       "site": "amazon_madison_mega_site"
@@ -1902,6 +2055,10 @@
        "url": "https://www.aboutamazon.com/news/aws/reducing-water-usage-in-aws-data-centers"
       }
      ],
+     "sites": [
+      "aws_new_albany",
+      "aws_berwick"
+     ],
      "show": {
       "target": "site-evidence",
       "site": "aws_new_albany"
@@ -1919,6 +2076,9 @@
        "citation": "Meta. (2026, October 19). Inside Prometheus: Meta’s journey to a gigawatt-scale supercluster. Engineering at Meta.",
        "url": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/"
       }
+     ],
+     "sites": [
+      "meta_prometheus"
      ],
      "show": {
       "target": "site-evidence",
@@ -1944,6 +2104,9 @@
        "url": "https://cowboystatedaily.com/2026/05/08/as-data-centers-boom-wyomingites-want-to-know-where-the-waters-coming-from/"
       }
      ],
+     "sites": [
+      "meta_cheyenne"
+     ],
      "show": {
       "target": "site-evidence",
       "site": "meta_cheyenne"
@@ -1967,6 +2130,9 @@
        "citation": "Citizen Portal. (2026, March 30). Meta says Aiken data center will use closed-loop cooling, create construction jobs and report operational metrics.",
        "url": "https://citizenportal.ai/articles/7719757/South-Carolina/2026-Legislative-Meetings/Meta-says-Aiken-data-center-will-use-closed-loop-cooling-create-construction-jobs-and-report-operational-metrics"
       }
+     ],
+     "sites": [
+      "meta_aiken"
      ],
      "show": {
       "target": "site-evidence",
@@ -1992,6 +2158,9 @@
        "url": "https://epoch.ai/data/ai-data-centers"
       }
      ],
+     "sites": [
+      "meta_los_lunas"
+     ],
      "show": {
       "target": "site-evidence",
       "site": "meta_los_lunas"
@@ -2009,6 +2178,9 @@
        "citation": "Yoganathan, A. (2026, July 15). Nebraska wants data centers to come clean about water usage. Grist.",
        "url": "https://grist.org/climate-energy/nebraska-wants-data-centers-to-come-clean-about-water-usage/"
       }
+     ],
+     "sites": [
+      "meta_sarpy"
      ],
      "show": {
       "target": "site-evidence",
@@ -2033,6 +2205,11 @@
        "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
        "url": "https://epoch.ai/data/ai-data-centers"
       }
+     ],
+     "sites": [
+      "qts_richmond_2",
+      "qts_richmond_3",
+      "meta_qts_hillsboro_2"
      ],
      "show": {
       "target": "site-evidence",
@@ -2064,6 +2241,9 @@
        "url": "https://www.datacenterfrontier.com/cloud/article/11430780/thinking-hyperscale-qts-positions-richmond-as-cloud-campus"
       }
      ],
+     "sites": [
+      "qts_richmond_1"
+     ],
      "show": {
       "target": "site-evidence",
       "site": "qts_richmond_1"
@@ -2077,7 +2257,7 @@
      "sources": [
       {
        "id": "spacex-2026",
-       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
        "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
        "url": "https://www.spacex.com/Mid-South"
       },
@@ -2094,6 +2274,9 @@
        "url": "https://dailymemphian.com/article/58474/analyzing-xai-mlgw-bills"
       }
      ],
+     "sites": [
+      "colossus_1"
+     ],
      "show": {
       "target": "site-evidence",
       "site": "colossus_1"
@@ -2107,7 +2290,7 @@
      "sources": [
       {
        "id": "spacex-2026",
-       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
        "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
        "url": "https://www.spacex.com/Mid-South"
       },
@@ -2117,6 +2300,9 @@
        "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
        "url": "https://epoch.ai/data/ai-data-centers"
       }
+     ],
+     "sites": [
+      "colossus_2"
      ],
      "show": {
       "target": "site-evidence",
@@ -2142,6 +2328,9 @@
        "url": "https://www.chesterfield.gov/datacenters"
       }
      ],
+     "sites": [
+      "coreweave_chester_va"
+     ],
      "show": {
       "target": "site-evidence",
       "site": "coreweave_chester_va"
@@ -2165,6 +2354,9 @@
        "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
        "url": "https://epoch.ai/data/ai-data-centers"
       }
+     ],
+     "sites": [
+      "openai_stargate_abilene"
      ],
      "show": {
       "target": "site-evidence",
@@ -2196,6 +2388,9 @@
        "url": "https://epoch.ai/data/ai-data-centers"
       }
      ],
+     "sites": [
+      "microsoft_goodyear"
+     ],
      "show": {
       "target": "site-evidence",
       "site": "microsoft_goodyear"
@@ -2219,6 +2414,49 @@
        "citation": "Epoch AI. (2026). AI data centers documentation: Methodology. Epoch AI (accessed December 14, 2026).",
        "url": "https://epoch.ai/data/data-centers-documentation/methodology"
       }
+     ],
+     "sites": [
+      "microsoft_fairwater_atlanta",
+      "google_pryor_north",
+      "microsoft_fairwater_wisconsin",
+      "google_fort_wayne",
+      "google_columbus",
+      "google_new_albany",
+      "anthropic_lake_mariner",
+      "google_mesa",
+      "google_red_oak",
+      "google_council_bluffs_east",
+      "coreweave_denton_tx",
+      "meta_rosemount",
+      "google_bristow",
+      "meta_jeffersonville",
+      "google_kansas_city_east",
+      "meta_temple",
+      "google_omaha",
+      "google_lincoln",
+      "google_the_dalles",
+      "meta_montgomery",
+      "meta_kuna",
+      "meta_huntsville",
+      "coreweave_helios",
+      "microsoft_project_osmium",
+      "meta_eagle_mountain",
+      "google_midlothian",
+      "google_storey_county",
+      "google_lancaster",
+      "google_arcola",
+      "google_papillion",
+      "meta_gallatin",
+      "coreweave_ellendale_nd",
+      "coreweave_marble_nc",
+      "core42_lake_mariner",
+      "microsoft_sat40",
+      "stack_infrastructure_nva02",
+      "microsoft_nebius_new_jersey",
+      "stream_phoenix",
+      "microsoft_sat14",
+      "vantage_tx1",
+      "coreweave_dalton_1_2"
      ],
      "show": {
       "target": "site-evidence",
@@ -2268,6 +2506,7 @@
        "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0"
       }
      ],
+     "sites": [],
      "show": {
       "target": "controls-drop"
      }

@@ -50,7 +50,7 @@ export default function Methods({ ds, m, jump, update, onShow }: { ds: Dataset; 
         <section id="calculation"><h2>The calculation</h2><Calculation ds={ds} /></section>
         <section id="claims"><h2>Every number on the map</h2>
           <p className="small muted"><span className="tag src">sourced</span> comes straight from the source. <span className="tag calc">calculated from sourced inputs</span> is our own calculation, using the sources listed. Display choices, like colors and button sizes, are ours and aren’t listed, and neither are plain labels or common knowledge.</p>
-          <Claims onShow={onShow} />
+          <Claims siteName={id => ds.siteById.get(id)?.p.name ?? id} onShow={onShow} />
         </section>
         <section id="sources"><h2>Sources</h2><Sources /></section>
         <section id="limitations"><Limitations ds={ds} open={m.hash === 'limitations'} key={m.hash === 'limitations' ? jump : 'closed'} /></section>

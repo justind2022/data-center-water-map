@@ -176,7 +176,8 @@ button.info:hover, button.info.on { background: var(--text-1); border-color: var
 .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; font-size: 13px; } .calc h3 { margin: 12px 0 4px; font-size: 13px; } .calc > div > h3:first-child { margin-top: 0; } .calc ol, .calc ul { margin: 0; padding-left: 18px; } .calc ul.plain { list-style: none; padding-left: 0; } .calc li { margin: 4px 0; }
 .csv { margin: 16px 0 0 !important; font-size: 13px; } .csv .link { margin-right: 8px; font-weight: 600; }
 table.numbers { font-size: 13px; } table.numbers th, table.numbers td { padding: 4px 12px 4px 0; vertical-align: top; } table.numbers th { width: 118px; color: var(--text-1); font-weight: 400; }
-.cite a[target] { text-decoration: none; } .numbers .cite { white-space: nowrap; }
+.numbers .cite { white-space: nowrap; }
+.filtered { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; padding: 6px 8px 6px 12px; background: #fff4d6; border: 1px solid #f0dca6; border-radius: 8px; font-size: 13px; } .filtered button { margin-left: auto; padding: 3px 10px; white-space: nowrap; }
 [data-hl] { scroll-margin: 10px; }
 .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 8px 0; font-size: 13px; }
 .filter-bar input { width: 230px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-1); color: inherit; }

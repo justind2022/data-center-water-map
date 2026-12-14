@@ -14,69 +14,6 @@
    "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
    "url": "https://epoch.ai/data/ai-data-centers",
    "used_for": "Sites, IT power, cooling equipment, owners",
-   "sites": [
-    "amazon_madison_mega_site",
-    "amazon_ridgeland",
-    "anthropic_amazon_new_carlisle",
-    "anthropic_lake_mariner",
-    "aws_berwick",
-    "aws_new_albany",
-    "colossus_1",
-    "colossus_2",
-    "core42_lake_mariner",
-    "coreweave_chester_va",
-    "coreweave_dalton_1_2",
-    "coreweave_denton_tx",
-    "coreweave_ellendale_nd",
-    "coreweave_helios",
-    "coreweave_marble_nc",
-    "google_arcola",
-    "google_bristow",
-    "google_columbus",
-    "google_council_bluffs_east",
-    "google_fort_wayne",
-    "google_kansas_city_east",
-    "google_lancaster",
-    "google_lincoln",
-    "google_mesa",
-    "google_midlothian",
-    "google_new_albany",
-    "google_omaha",
-    "google_papillion",
-    "google_pryor_north",
-    "google_red_oak",
-    "google_storey_county",
-    "google_the_dalles",
-    "meta_aiken",
-    "meta_cheyenne",
-    "meta_eagle_mountain",
-    "meta_gallatin",
-    "meta_huntsville",
-    "meta_jeffersonville",
-    "meta_kuna",
-    "meta_los_lunas",
-    "meta_montgomery",
-    "meta_prometheus",
-    "meta_qts_hillsboro_2",
-    "meta_rosemount",
-    "meta_sarpy",
-    "meta_temple",
-    "microsoft_fairwater_atlanta",
-    "microsoft_fairwater_wisconsin",
-    "microsoft_goodyear",
-    "microsoft_nebius_new_jersey",
-    "microsoft_project_osmium",
-    "microsoft_sat14",
-    "microsoft_sat40",
-    "openai_stargate_abilene",
-    "qts_richmond_1",
-    "qts_richmond_2",
-    "qts_richmond_3",
-    "stack_infrastructure_nva02",
-    "stream_phoenix",
-    "vantage_tx1",
-    "xai_qts_atlanta"
-   ],
    "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -86,7 +23,6 @@
    "citation": "Epoch AI. (2026). AI data centers documentation: Methodology. Epoch AI (accessed December 14, 2026).",
    "url": "https://epoch.ai/data/data-centers-documentation/methodology",
    "used_for": "How sites are chosen and how power is estimated",
-   "sites": [],
    "from": "docs/methods.md; web/src/components/Panels.tsx"
   },
   {
@@ -96,7 +32,6 @@
    "citation": "Esri. (2011; updated February 17, 2026). World Light Gray Base and World Light Gray Reference [Map services]. Sources: Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS User Community.",
    "url": "https://www.arcgis.com/home/item.html?id=ed712cb1db3e4bae9e85329040fb9a49",
    "used_for": "Background map",
-   "sites": [],
    "from": "background map (tiles)"
   },
   {
@@ -106,69 +41,6 @@
    "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
    "url": "https://doi.org/10.5066/P1CFYEHO",
    "used_for": "Streamflow and water stress",
-   "sites": [
-    "amazon_madison_mega_site",
-    "amazon_ridgeland",
-    "anthropic_amazon_new_carlisle",
-    "anthropic_lake_mariner",
-    "aws_berwick",
-    "aws_new_albany",
-    "colossus_1",
-    "colossus_2",
-    "core42_lake_mariner",
-    "coreweave_chester_va",
-    "coreweave_dalton_1_2",
-    "coreweave_denton_tx",
-    "coreweave_ellendale_nd",
-    "coreweave_helios",
-    "coreweave_marble_nc",
-    "google_arcola",
-    "google_bristow",
-    "google_columbus",
-    "google_council_bluffs_east",
-    "google_fort_wayne",
-    "google_kansas_city_east",
-    "google_lancaster",
-    "google_lincoln",
-    "google_mesa",
-    "google_midlothian",
-    "google_new_albany",
-    "google_omaha",
-    "google_papillion",
-    "google_pryor_north",
-    "google_red_oak",
-    "google_storey_county",
-    "google_the_dalles",
-    "meta_aiken",
-    "meta_cheyenne",
-    "meta_eagle_mountain",
-    "meta_gallatin",
-    "meta_huntsville",
-    "meta_jeffersonville",
-    "meta_kuna",
-    "meta_los_lunas",
-    "meta_montgomery",
-    "meta_prometheus",
-    "meta_qts_hillsboro_2",
-    "meta_rosemount",
-    "meta_sarpy",
-    "meta_temple",
-    "microsoft_fairwater_atlanta",
-    "microsoft_fairwater_wisconsin",
-    "microsoft_goodyear",
-    "microsoft_nebius_new_jersey",
-    "microsoft_project_osmium",
-    "microsoft_sat14",
-    "microsoft_sat40",
-    "openai_stargate_abilene",
-    "qts_richmond_1",
-    "qts_richmond_2",
-    "qts_richmond_3",
-    "stack_infrastructure_nva02",
-    "stream_phoenix",
-    "vantage_tx1",
-    "xai_qts_atlanta"
-   ],
    "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -180,40 +52,10 @@
    "more": [
     "https://www.openstreetmap.org/copyright"
    ],
-   "used_for": "Site coordinates",
-   "sites": [
-    "amazon_madison_mega_site",
-    "aws_berwick",
-    "aws_new_albany",
-    "colossus_1",
-    "coreweave_denton_tx",
-    "google_arcola",
-    "google_columbus",
-    "google_kansas_city_east",
-    "google_lincoln",
-    "google_mesa",
-    "google_midlothian",
-    "google_new_albany",
-    "google_papillion",
-    "google_pryor_north",
-    "google_storey_county",
-    "google_the_dalles",
-    "meta_aiken",
-    "meta_cheyenne",
-    "meta_eagle_mountain",
-    "meta_gallatin",
-    "meta_huntsville",
-    "meta_los_lunas",
-    "meta_prometheus",
-    "meta_temple",
-    "microsoft_goodyear",
-    "microsoft_project_osmium",
-    "microsoft_sat40",
-    "openai_stargate_abilene",
-    "qts_richmond_1",
-    "qts_richmond_2",
-    "qts_richmond_3"
+   "more_names": [
+    "license"
    ],
+   "used_for": "Site coordinates",
    "from": "docs/methods.md"
   },
   {
@@ -223,7 +65,6 @@
    "citation": "U.S. Census Bureau. (2025). Cartographic boundary files, 2024: States, 1:20,000,000 [Data set].",
    "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_20m.zip",
    "used_for": "State borders and US outline (drawing only)",
-   "sites": [],
    "from": "state borders (scripts/state_borders.py)"
   },
   {
@@ -233,38 +74,6 @@
    "citation": "U.S. Census Bureau. (n.d.). Census Geocoder, Public_AR_Current benchmark [Web service] (accessed December 14, 2026).",
    "url": "https://geocoding.geo.census.gov/geocoder/",
    "used_for": "Site coordinates",
-   "sites": [
-    "amazon_ridgeland",
-    "anthropic_amazon_new_carlisle",
-    "anthropic_lake_mariner",
-    "colossus_2",
-    "core42_lake_mariner",
-    "coreweave_chester_va",
-    "coreweave_dalton_1_2",
-    "coreweave_ellendale_nd",
-    "coreweave_helios",
-    "coreweave_marble_nc",
-    "google_bristow",
-    "google_council_bluffs_east",
-    "google_fort_wayne",
-    "google_lancaster",
-    "google_omaha",
-    "google_red_oak",
-    "meta_jeffersonville",
-    "meta_kuna",
-    "meta_montgomery",
-    "meta_qts_hillsboro_2",
-    "meta_rosemount",
-    "meta_sarpy",
-    "microsoft_fairwater_atlanta",
-    "microsoft_fairwater_wisconsin",
-    "microsoft_nebius_new_jersey",
-    "microsoft_sat14",
-    "stack_infrastructure_nva02",
-    "stream_phoenix",
-    "vantage_tx1",
-    "xai_qts_atlanta"
-   ],
    "from": "docs/methods.md"
   },
   {
@@ -274,69 +83,6 @@
    "citation": "U.S. Geological Survey. (2020). Watershed Boundary Dataset, October 2020 version [Data set]. ScienceBase.",
    "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca",
    "used_for": "Watershed shapes",
-   "sites": [
-    "amazon_madison_mega_site",
-    "amazon_ridgeland",
-    "anthropic_amazon_new_carlisle",
-    "anthropic_lake_mariner",
-    "aws_berwick",
-    "aws_new_albany",
-    "colossus_1",
-    "colossus_2",
-    "core42_lake_mariner",
-    "coreweave_chester_va",
-    "coreweave_dalton_1_2",
-    "coreweave_denton_tx",
-    "coreweave_ellendale_nd",
-    "coreweave_helios",
-    "coreweave_marble_nc",
-    "google_arcola",
-    "google_bristow",
-    "google_columbus",
-    "google_council_bluffs_east",
-    "google_fort_wayne",
-    "google_kansas_city_east",
-    "google_lancaster",
-    "google_lincoln",
-    "google_mesa",
-    "google_midlothian",
-    "google_new_albany",
-    "google_omaha",
-    "google_papillion",
-    "google_pryor_north",
-    "google_red_oak",
-    "google_storey_county",
-    "google_the_dalles",
-    "meta_aiken",
-    "meta_cheyenne",
-    "meta_eagle_mountain",
-    "meta_gallatin",
-    "meta_huntsville",
-    "meta_jeffersonville",
-    "meta_kuna",
-    "meta_los_lunas",
-    "meta_montgomery",
-    "meta_prometheus",
-    "meta_qts_hillsboro_2",
-    "meta_rosemount",
-    "meta_sarpy",
-    "meta_temple",
-    "microsoft_fairwater_atlanta",
-    "microsoft_fairwater_wisconsin",
-    "microsoft_goodyear",
-    "microsoft_nebius_new_jersey",
-    "microsoft_project_osmium",
-    "microsoft_sat14",
-    "microsoft_sat40",
-    "openai_stargate_abilene",
-    "qts_richmond_1",
-    "qts_richmond_2",
-    "qts_richmond_3",
-    "stack_infrastructure_nva02",
-    "stream_phoenix",
-    "vantage_tx1",
-    "xai_qts_atlanta"
-   ],
    "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -346,7 +92,6 @@
    "citation": "U.S. Geological Survey. (2025). National Water Availability Assessment Data Companion: Streamflow [Data set README].",
    "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/strflow/strflow_iwa-assessment-outputs-conus-2025_README.html",
    "used_for": "Definition of streamflow",
-   "sites": [],
    "from": "docs/methods.md"
   },
   {
@@ -356,69 +101,6 @@
    "citation": "U.S. Geological Survey. (2025). National Water Availability Assessment Data Companion: Surface water supply and use index [Data set README].",
    "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/sui/sui_iwa-assessment-outputs-conus-2025_README.html",
    "used_for": "Definition of the stress index",
-   "sites": [
-    "amazon_madison_mega_site",
-    "amazon_ridgeland",
-    "anthropic_amazon_new_carlisle",
-    "anthropic_lake_mariner",
-    "aws_berwick",
-    "aws_new_albany",
-    "colossus_1",
-    "colossus_2",
-    "core42_lake_mariner",
-    "coreweave_chester_va",
-    "coreweave_dalton_1_2",
-    "coreweave_denton_tx",
-    "coreweave_ellendale_nd",
-    "coreweave_helios",
-    "coreweave_marble_nc",
-    "google_arcola",
-    "google_bristow",
-    "google_columbus",
-    "google_council_bluffs_east",
-    "google_fort_wayne",
-    "google_kansas_city_east",
-    "google_lancaster",
-    "google_lincoln",
-    "google_mesa",
-    "google_midlothian",
-    "google_new_albany",
-    "google_omaha",
-    "google_papillion",
-    "google_pryor_north",
-    "google_red_oak",
-    "google_storey_county",
-    "google_the_dalles",
-    "meta_aiken",
-    "meta_cheyenne",
-    "meta_eagle_mountain",
-    "meta_gallatin",
-    "meta_huntsville",
-    "meta_jeffersonville",
-    "meta_kuna",
-    "meta_los_lunas",
-    "meta_montgomery",
-    "meta_prometheus",
-    "meta_qts_hillsboro_2",
-    "meta_rosemount",
-    "meta_sarpy",
-    "meta_temple",
-    "microsoft_fairwater_atlanta",
-    "microsoft_fairwater_wisconsin",
-    "microsoft_goodyear",
-    "microsoft_nebius_new_jersey",
-    "microsoft_project_osmium",
-    "microsoft_sat14",
-    "microsoft_sat40",
-    "openai_stargate_abilene",
-    "qts_richmond_1",
-    "qts_richmond_2",
-    "qts_richmond_3",
-    "stack_infrastructure_nva02",
-    "stream_phoenix",
-    "vantage_tx1",
-    "xai_qts_atlanta"
-   ],
    "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -428,69 +110,6 @@
    "citation": "U.S. Geological Survey. (n.d.). Watershed Boundary Dataset, 8-digit hydrologic units [Map service]. The National Map (accessed December 14, 2026).",
    "url": "https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4",
    "used_for": "Watershed names",
-   "sites": [
-    "amazon_madison_mega_site",
-    "amazon_ridgeland",
-    "anthropic_amazon_new_carlisle",
-    "anthropic_lake_mariner",
-    "aws_berwick",
-    "aws_new_albany",
-    "colossus_1",
-    "colossus_2",
-    "core42_lake_mariner",
-    "coreweave_chester_va",
-    "coreweave_dalton_1_2",
-    "coreweave_denton_tx",
-    "coreweave_ellendale_nd",
-    "coreweave_helios",
-    "coreweave_marble_nc",
-    "google_arcola",
-    "google_bristow",
-    "google_columbus",
-    "google_council_bluffs_east",
-    "google_fort_wayne",
-    "google_kansas_city_east",
-    "google_lancaster",
-    "google_lincoln",
-    "google_mesa",
-    "google_midlothian",
-    "google_new_albany",
-    "google_omaha",
-    "google_papillion",
-    "google_pryor_north",
-    "google_red_oak",
-    "google_storey_county",
-    "google_the_dalles",
-    "meta_aiken",
-    "meta_cheyenne",
-    "meta_eagle_mountain",
-    "meta_gallatin",
-    "meta_huntsville",
-    "meta_jeffersonville",
-    "meta_kuna",
-    "meta_los_lunas",
-    "meta_montgomery",
-    "meta_prometheus",
-    "meta_qts_hillsboro_2",
-    "meta_rosemount",
-    "meta_sarpy",
-    "meta_temple",
-    "microsoft_fairwater_atlanta",
-    "microsoft_fairwater_wisconsin",
-    "microsoft_goodyear",
-    "microsoft_nebius_new_jersey",
-    "microsoft_project_osmium",
-    "microsoft_sat14",
-    "microsoft_sat40",
-    "openai_stargate_abilene",
-    "qts_richmond_1",
-    "qts_richmond_2",
-    "qts_richmond_3",
-    "stack_infrastructure_nva02",
-    "stream_phoenix",
-    "vantage_tx1",
-    "xai_qts_atlanta"
-   ],
    "from": "data/reference/huc8_names.csv; web/src/content/links.ts"
   },
   {
@@ -500,12 +119,6 @@
    "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Indiana.",
    "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf",
    "used_for": "AWS North America rate, 0.08 L/kWh; New Carlisle cooling",
-   "sites": [
-    "amazon_madison_mega_site",
-    "amazon_ridgeland",
-    "anthropic_amazon_new_carlisle",
-    "aws_berwick"
-   ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -515,9 +128,6 @@
    "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Ohio.",
    "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-ohio.pdf",
    "used_for": "AWS Ohio rate, 0.06 L/kWh",
-   "sites": [
-    "aws_new_albany"
-   ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -527,10 +137,6 @@
    "citation": "Amazon. (2020, August 11). Reducing water usage in AWS data centers. Amazon News.",
    "url": "https://www.aboutamazon.com/news/aws/reducing-water-usage-in-aws-data-centers",
    "used_for": "How AWS sites are cooled",
-   "sites": [
-    "aws_berwick",
-    "aws_new_albany"
-   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -540,10 +146,6 @@
    "citation": "Amazon. (2026). Amazon data center overview: Madison County, Mississippi [Brochure]. Hosted by the City of Ridgeland.",
    "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf",
    "used_for": "Ridgeland water statement; Madison County cooling",
-   "sites": [
-    "amazon_madison_mega_site",
-    "amazon_ridgeland"
-   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/operator_statements.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -553,7 +155,6 @@
    "citation": "Amazon. (2026). AWS Cloud: Sustainability (accessed December 14, 2026).",
    "url": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
    "used_for": "AWS’s rate counts water withdrawn",
-   "sites": [],
    "from": "AWS defines its rate as water withdrawn (limitations)"
   },
   {
@@ -563,7 +164,6 @@
    "citation": "Dieter, C. A., Maupin, M. A., Caldwell, R. R., Harris, M. A., Ivahnenko, T. I., Lovelace, J. K., Barber, N. L., & Linsey, K. S. (2018). Estimated use of water in the United States in 2015 (Circular 1441). U.S. Geological Survey.",
    "url": "https://doi.org/10.3133/cir1441",
    "used_for": "What the EPA figure is based on",
-   "sites": [],
    "from": "docs/methods.md"
   },
   {
@@ -573,26 +173,6 @@
    "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
    "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product",
    "used_for": "Dry and evaporative rates (p. 3)",
-   "sites": [
-    "coreweave_chester_va",
-    "coreweave_dalton_1_2",
-    "coreweave_denton_tx",
-    "coreweave_ellendale_nd",
-    "coreweave_marble_nc",
-    "meta_qts_hillsboro_2",
-    "microsoft_goodyear",
-    "microsoft_nebius_new_jersey",
-    "microsoft_project_osmium",
-    "microsoft_sat14",
-    "microsoft_sat40",
-    "qts_richmond_1",
-    "qts_richmond_2",
-    "qts_richmond_3",
-    "stack_infrastructure_nva02",
-    "stream_phoenix",
-    "vantage_tx1",
-    "xai_qts_atlanta"
-   ],
    "from": "docs/methods.md; web/src/components/Cases.tsx; web/src/content/links.ts"
   },
   {
@@ -602,9 +182,6 @@
    "citation": "Google. (2023). 2023 environmental report.",
    "url": "https://www.gstatic.com/gumdrop/sustainability/google-2023-environmental-report.pdf",
    "used_for": "Water before the first AI building: Papillion (p. 95)",
-   "sites": [
-    "google_papillion"
-   ],
    "from": "data/reference/measured_water_2025.csv"
   },
   {
@@ -614,11 +191,6 @@
    "citation": "Google. (2024). 2024 environmental report.",
    "url": "https://www.gstatic.com/gumdrop/sustainability/google-2024-environmental-report.pdf",
    "used_for": "Water before the first AI building: Columbus, Lancaster, New Albany (p. 79)",
-   "sites": [
-    "google_columbus",
-    "google_lancaster",
-    "google_new_albany"
-   ],
    "from": "data/reference/measured_water_2025.csv"
   },
   {
@@ -628,25 +200,6 @@
    "citation": "Google. (2026). 2026 environmental report.",
    "url": "https://sustainability.google/reports/google-2026-environmental-report/",
    "used_for": "Reported water at Google sites, and the pooled evaporative rate (p. 97)",
-   "sites": [
-    "google_arcola",
-    "google_bristow",
-    "google_columbus",
-    "google_council_bluffs_east",
-    "google_fort_wayne",
-    "google_kansas_city_east",
-    "google_lancaster",
-    "google_lincoln",
-    "google_mesa",
-    "google_midlothian",
-    "google_new_albany",
-    "google_omaha",
-    "google_papillion",
-    "google_pryor_north",
-    "google_red_oak",
-    "google_storey_county",
-    "google_the_dalles"
-   ],
    "from": "data/reference/measured_water_2025.csv; data/reference/site_evidence.csv; docs/methods.md; web/src/components/Cases.tsx; web/src/content/links.ts"
   },
   {
@@ -656,7 +209,6 @@
    "citation": "Han, Y., Li, P., Wierman, A., & Ren, S. (2026). Small bottle, big pipe: Quantifying and addressing the impact of data centers on public water systems. arXiv:2603.02705.",
    "url": "https://arxiv.org/abs/2603.02705",
    "used_for": "Dry cooling uses more electricity (p. 6)",
-   "sites": [],
    "from": "PUE comparison in the limitations"
   },
   {
@@ -666,19 +218,6 @@
    "citation": "Meta. (2026). 2026 sustainability report: Reporting on fiscal year 2025.",
    "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/",
    "used_for": "Meta’s average rate, 0.14 L/kWh, and its definition (pp. 40, 76, 83)",
-   "sites": [
-    "meta_aiken",
-    "meta_cheyenne",
-    "meta_eagle_mountain",
-    "meta_gallatin",
-    "meta_huntsville",
-    "meta_kuna",
-    "meta_los_lunas",
-    "meta_montgomery",
-    "meta_prometheus",
-    "meta_sarpy",
-    "meta_temple"
-   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/measured_water_2025.csv; data/reference/site_evidence.csv; docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -688,9 +227,6 @@
    "citation": "Microsoft. (2026, March 10). Measuring energy and water efficiency for Microsoft datacenters. Microsoft Datacenters.",
    "url": "https://datacenters.microsoft.com/sustainability/efficiency/",
    "used_for": "Microsoft Americas PUE, 1.16",
-   "sites": [
-    "microsoft_goodyear"
-   ],
    "from": "data/reference/cooling_overrides.csv"
   },
   {
@@ -700,9 +236,6 @@
    "citation": "Microsoft. (2026). 2026 environmental sustainability report: Data fact sheet.",
    "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
    "used_for": "Phoenix-area withdrawal and electricity, FY2025 (Table 15, p. 25)",
-   "sites": [
-    "microsoft_goodyear"
-   ],
    "from": "data/reference/cooling_overrides.csv; web/src/content/links.ts"
   },
   {
@@ -712,69 +245,6 @@
    "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
    "url": "https://doi.org/10.71468/P1WC7Q",
    "used_for": "US-average rate (p. 48), PUE (p. 47), 50% utilization (p. 6)",
-   "sites": [
-    "amazon_madison_mega_site",
-    "amazon_ridgeland",
-    "anthropic_amazon_new_carlisle",
-    "anthropic_lake_mariner",
-    "aws_berwick",
-    "aws_new_albany",
-    "colossus_1",
-    "colossus_2",
-    "core42_lake_mariner",
-    "coreweave_chester_va",
-    "coreweave_dalton_1_2",
-    "coreweave_denton_tx",
-    "coreweave_ellendale_nd",
-    "coreweave_helios",
-    "coreweave_marble_nc",
-    "google_arcola",
-    "google_bristow",
-    "google_columbus",
-    "google_council_bluffs_east",
-    "google_fort_wayne",
-    "google_kansas_city_east",
-    "google_lancaster",
-    "google_lincoln",
-    "google_mesa",
-    "google_midlothian",
-    "google_new_albany",
-    "google_omaha",
-    "google_papillion",
-    "google_pryor_north",
-    "google_red_oak",
-    "google_storey_county",
-    "google_the_dalles",
-    "meta_aiken",
-    "meta_cheyenne",
-    "meta_eagle_mountain",
-    "meta_gallatin",
-    "meta_huntsville",
-    "meta_jeffersonville",
-    "meta_kuna",
-    "meta_los_lunas",
-    "meta_montgomery",
-    "meta_prometheus",
-    "meta_qts_hillsboro_2",
-    "meta_rosemount",
-    "meta_sarpy",
-    "meta_temple",
-    "microsoft_fairwater_atlanta",
-    "microsoft_fairwater_wisconsin",
-    "microsoft_goodyear",
-    "microsoft_nebius_new_jersey",
-    "microsoft_project_osmium",
-    "microsoft_sat14",
-    "microsoft_sat40",
-    "openai_stargate_abilene",
-    "qts_richmond_1",
-    "qts_richmond_2",
-    "qts_richmond_3",
-    "stack_infrastructure_nva02",
-    "stream_phoenix",
-    "vantage_tx1",
-    "xai_qts_atlanta"
-   ],
    "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -784,69 +254,6 @@
    "citation": "U.S. Environmental Protection Agency. (2026, March 11). Statistics and facts. WaterSense.",
    "url": "https://www.epa.gov/watersense/statistics-and-facts",
    "used_for": "82 gallons per person per day at home",
-   "sites": [
-    "amazon_madison_mega_site",
-    "amazon_ridgeland",
-    "anthropic_amazon_new_carlisle",
-    "anthropic_lake_mariner",
-    "aws_berwick",
-    "aws_new_albany",
-    "colossus_1",
-    "colossus_2",
-    "core42_lake_mariner",
-    "coreweave_chester_va",
-    "coreweave_dalton_1_2",
-    "coreweave_denton_tx",
-    "coreweave_ellendale_nd",
-    "coreweave_helios",
-    "coreweave_marble_nc",
-    "google_arcola",
-    "google_bristow",
-    "google_columbus",
-    "google_council_bluffs_east",
-    "google_fort_wayne",
-    "google_kansas_city_east",
-    "google_lancaster",
-    "google_lincoln",
-    "google_mesa",
-    "google_midlothian",
-    "google_new_albany",
-    "google_omaha",
-    "google_papillion",
-    "google_pryor_north",
-    "google_red_oak",
-    "google_storey_county",
-    "google_the_dalles",
-    "meta_aiken",
-    "meta_cheyenne",
-    "meta_eagle_mountain",
-    "meta_gallatin",
-    "meta_huntsville",
-    "meta_jeffersonville",
-    "meta_kuna",
-    "meta_los_lunas",
-    "meta_montgomery",
-    "meta_prometheus",
-    "meta_qts_hillsboro_2",
-    "meta_rosemount",
-    "meta_sarpy",
-    "meta_temple",
-    "microsoft_fairwater_atlanta",
-    "microsoft_fairwater_wisconsin",
-    "microsoft_goodyear",
-    "microsoft_nebius_new_jersey",
-    "microsoft_project_osmium",
-    "microsoft_sat14",
-    "microsoft_sat40",
-    "openai_stargate_abilene",
-    "qts_richmond_1",
-    "qts_richmond_2",
-    "qts_richmond_3",
-    "stack_infrastructure_nva02",
-    "stream_phoenix",
-    "vantage_tx1",
-    "xai_qts_atlanta"
-   ],
    "from": "docs/methods.md; web/src/content/links.ts; web/src/util/format.ts"
   },
   {
@@ -856,9 +263,6 @@
    "citation": "Arizona Public Service. (2022, June 14). Runway 230kV.",
    "url": "https://aps.com/runway",
    "used_for": "Grid region of Microsoft Goodyear",
-   "sites": [
-    "microsoft_goodyear"
-   ],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md"
   },
   {
@@ -868,9 +272,6 @@
    "citation": "Corio, A. P. (2024, March 14). Our work to build a more sustainable future in Arizona. Google.",
    "url": "https://blog.google/outreach-initiatives/sustainability/google-carbon-free-data-center-arizona",
    "used_for": "Grid region of Google Mesa",
-   "sites": [
-    "google_mesa"
-   ],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md"
   },
   {
@@ -880,9 +281,6 @@
    "citation": "Galaxy. (2026, January). Galaxy secures ERCOT approval to double power capacity at Helios data center campus [Press release].",
    "url": "https://www.galaxy.com/newsroom/secures-ercot-approval-at-helios-data-center",
    "used_for": "Grid region of CoreWeave Helios",
-   "sites": [
-    "coreweave_helios"
-   ],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md"
   },
   {
@@ -892,59 +290,6 @@
    "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Control areas [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
    "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0",
    "used_for": "Grid boundaries",
-   "sites": [
-    "amazon_madison_mega_site",
-    "amazon_ridgeland",
-    "anthropic_amazon_new_carlisle",
-    "anthropic_lake_mariner",
-    "aws_berwick",
-    "aws_new_albany",
-    "colossus_1",
-    "colossus_2",
-    "core42_lake_mariner",
-    "coreweave_chester_va",
-    "coreweave_denton_tx",
-    "coreweave_marble_nc",
-    "google_arcola",
-    "google_bristow",
-    "google_columbus",
-    "google_fort_wayne",
-    "google_kansas_city_east",
-    "google_lancaster",
-    "google_lincoln",
-    "google_midlothian",
-    "google_new_albany",
-    "google_omaha",
-    "google_papillion",
-    "google_pryor_north",
-    "google_red_oak",
-    "google_storey_county",
-    "meta_cheyenne",
-    "meta_eagle_mountain",
-    "meta_gallatin",
-    "meta_huntsville",
-    "meta_jeffersonville",
-    "meta_kuna",
-    "meta_los_lunas",
-    "meta_montgomery",
-    "meta_prometheus",
-    "meta_rosemount",
-    "meta_sarpy",
-    "meta_temple",
-    "microsoft_fairwater_atlanta",
-    "microsoft_fairwater_wisconsin",
-    "microsoft_nebius_new_jersey",
-    "microsoft_project_osmium",
-    "microsoft_sat14",
-    "microsoft_sat40",
-    "openai_stargate_abilene",
-    "qts_richmond_1",
-    "qts_richmond_2",
-    "qts_richmond_3",
-    "stack_infrastructure_nva02",
-    "vantage_tx1",
-    "xai_qts_atlanta"
-   ],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -954,16 +299,6 @@
    "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Electric retail service territories [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
    "url": "https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0",
    "used_for": "Utility boundaries",
-   "sites": [
-    "coreweave_dalton_1_2",
-    "google_council_bluffs_east",
-    "google_mesa",
-    "google_the_dalles",
-    "meta_aiken",
-    "meta_qts_hillsboro_2",
-    "microsoft_goodyear",
-    "stream_phoenix"
-   ],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -973,9 +308,6 @@
    "citation": "Johnson, L. (2025, August 22). Meta, Silicon Ranch partner on solar farm for South Carolina data center. Utility Dive.",
    "url": "https://www.utilitydive.com/news/meta-silicon-ranch-partner-south-carolina-solar-farm-aiken-data-center/758112/",
    "used_for": "Grid region of Meta Aiken",
-   "sites": [
-    "meta_aiken"
-   ],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md"
   },
   {
@@ -985,7 +317,6 @@
    "citation": "Masanet, E. (2026). Estimating data center water use: Best practices and critical questions. arXiv:2610.04735.",
    "url": "https://arxiv.org/pdf/2610.04735",
    "used_for": "Why reservoir evaporation is left out (p. 20)",
-   "sites": [],
    "from": "docs/methods.md"
   },
   {
@@ -995,9 +326,6 @@
    "citation": "Miller, R. (2019, February 15). Stream Data Centers plans massive Phoenix campus. Data Center Frontier.",
    "url": "https://www.datacenterfrontier.com/cloud/article/11429759/stream-data-centers-plans-massive-phoenix-campus",
    "used_for": "Grid region of Stream Phoenix",
-   "sites": [
-    "stream_phoenix"
-   ],
    "from": "data/reference/site_balancing_authority.csv"
   },
   {
@@ -1007,9 +335,6 @@
    "citation": "Montana-Dakota Utilities Co. (2023, September 6). Electric service agreement with APLD ELN-02 LLC (Case No. PU-23-322). North Dakota Public Service Commission.",
    "url": "https://www.psc.nd.gov/webdocs/case/23-0322/001-010.pdf",
    "used_for": "Grid region of CoreWeave Ellendale",
-   "sites": [
-    "coreweave_ellendale_nd"
-   ],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md"
   },
   {
@@ -1019,9 +344,6 @@
    "citation": "Oliver, C. (2018, November 30). New data center will be large electricity customer for Dalton Utilities. Dalton Daily Citizen.",
    "url": "https://daltoncitizen.com/2018/11/30/new-data-center-will-be-large-electricity-customer-for-dalton-utilities-2",
    "used_for": "Grid region of CoreWeave Dalton",
-   "sites": [
-    "coreweave_dalton_1_2"
-   ],
    "from": "data/reference/site_balancing_authority.csv; docs/methods.md"
   },
   {
@@ -1033,70 +355,10 @@
    "more": [
     "https://par.nsf.gov/servlets/purl/10621331"
    ],
-   "used_for": "Water per kWh of each grid (method)",
-   "sites": [
-    "amazon_madison_mega_site",
-    "amazon_ridgeland",
-    "anthropic_amazon_new_carlisle",
-    "anthropic_lake_mariner",
-    "aws_berwick",
-    "aws_new_albany",
-    "colossus_1",
-    "colossus_2",
-    "core42_lake_mariner",
-    "coreweave_chester_va",
-    "coreweave_dalton_1_2",
-    "coreweave_denton_tx",
-    "coreweave_ellendale_nd",
-    "coreweave_helios",
-    "coreweave_marble_nc",
-    "google_arcola",
-    "google_bristow",
-    "google_columbus",
-    "google_council_bluffs_east",
-    "google_fort_wayne",
-    "google_kansas_city_east",
-    "google_lancaster",
-    "google_lincoln",
-    "google_mesa",
-    "google_midlothian",
-    "google_new_albany",
-    "google_omaha",
-    "google_papillion",
-    "google_pryor_north",
-    "google_red_oak",
-    "google_storey_county",
-    "google_the_dalles",
-    "meta_aiken",
-    "meta_cheyenne",
-    "meta_eagle_mountain",
-    "meta_gallatin",
-    "meta_huntsville",
-    "meta_jeffersonville",
-    "meta_kuna",
-    "meta_los_lunas",
-    "meta_montgomery",
-    "meta_prometheus",
-    "meta_qts_hillsboro_2",
-    "meta_rosemount",
-    "meta_sarpy",
-    "meta_temple",
-    "microsoft_fairwater_atlanta",
-    "microsoft_fairwater_wisconsin",
-    "microsoft_goodyear",
-    "microsoft_nebius_new_jersey",
-    "microsoft_project_osmium",
-    "microsoft_sat14",
-    "microsoft_sat40",
-    "openai_stargate_abilene",
-    "qts_richmond_1",
-    "qts_richmond_2",
-    "qts_richmond_3",
-    "stack_infrastructure_nva02",
-    "stream_phoenix",
-    "vantage_tx1",
-    "xai_qts_atlanta"
+   "more_names": [
+    "free copy"
    ],
+   "used_for": "Water per kWh of each grid (method)",
    "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -1106,69 +368,6 @@
    "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
    "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/",
    "used_for": "Water per kWh of each grid, 2022 (data)",
-   "sites": [
-    "amazon_madison_mega_site",
-    "amazon_ridgeland",
-    "anthropic_amazon_new_carlisle",
-    "anthropic_lake_mariner",
-    "aws_berwick",
-    "aws_new_albany",
-    "colossus_1",
-    "colossus_2",
-    "core42_lake_mariner",
-    "coreweave_chester_va",
-    "coreweave_dalton_1_2",
-    "coreweave_denton_tx",
-    "coreweave_ellendale_nd",
-    "coreweave_helios",
-    "coreweave_marble_nc",
-    "google_arcola",
-    "google_bristow",
-    "google_columbus",
-    "google_council_bluffs_east",
-    "google_fort_wayne",
-    "google_kansas_city_east",
-    "google_lancaster",
-    "google_lincoln",
-    "google_mesa",
-    "google_midlothian",
-    "google_new_albany",
-    "google_omaha",
-    "google_papillion",
-    "google_pryor_north",
-    "google_red_oak",
-    "google_storey_county",
-    "google_the_dalles",
-    "meta_aiken",
-    "meta_cheyenne",
-    "meta_eagle_mountain",
-    "meta_gallatin",
-    "meta_huntsville",
-    "meta_jeffersonville",
-    "meta_kuna",
-    "meta_los_lunas",
-    "meta_montgomery",
-    "meta_prometheus",
-    "meta_qts_hillsboro_2",
-    "meta_rosemount",
-    "meta_sarpy",
-    "meta_temple",
-    "microsoft_fairwater_atlanta",
-    "microsoft_fairwater_wisconsin",
-    "microsoft_goodyear",
-    "microsoft_nebius_new_jersey",
-    "microsoft_project_osmium",
-    "microsoft_sat14",
-    "microsoft_sat40",
-    "openai_stargate_abilene",
-    "qts_richmond_1",
-    "qts_richmond_2",
-    "qts_richmond_3",
-    "stack_infrastructure_nva02",
-    "stream_phoenix",
-    "vantage_tx1",
-    "xai_qts_atlanta"
-   ],
    "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
@@ -1178,7 +377,6 @@
    "citation": "U.S. Energy Information Administration. (2026, February 20). New U.S. electric generating capacity expected to reach a record high in 2026. Today in Energy.",
    "url": "https://www.eia.gov/todayinenergy/detail.php?id=67205",
    "used_for": "What new power plants are being built",
-   "sites": [],
    "from": "docs/methods.md"
   },
   {
@@ -1188,7 +386,6 @@
    "citation": "U.S. Energy Information Administration. (2026). Preliminary monthly electric generator inventory (EIA-860M), December 2025 [Data set].",
    "url": "https://www.eia.gov/electricity/data/eia860m/",
    "used_for": "How little new hydropower is planned",
-   "sites": [],
    "from": "docs/methods.md"
   },
   {
@@ -1198,7 +395,6 @@
    "citation": "U.S. Energy Information Administration. (n.d.). EIA-930 reference tables [Data set] (accessed December 14, 2026).",
    "url": "https://www.eia.gov/electricity/930-content/EIA930_Reference_Tables.xlsx",
    "used_for": "Grid names",
-   "sites": [],
    "from": "grid names (scripts/process_data.py)"
   },
   {
@@ -1208,9 +404,6 @@
    "citation": "Arizona Technology Council. (2023, March 14). Microsoft agrees to make data centers air cooled amid water infrastructure challenges in Goodyear.",
    "url": "https://www.aztechcouncil.org/microsoft-agrees-to-make-data-centers-air-cooled-amid-water-infrastructure-challenges-in-goodyear/",
    "used_for": "City agreement, Microsoft Goodyear",
-   "sites": [
-    "microsoft_goodyear"
-   ],
    "from": "data/reference/cooling_overrides.csv; web/src/content/links.ts"
   },
   {
@@ -1220,9 +413,6 @@
    "citation": "Bontigui, N. (2026, January 15). From tokens to burgers: A water footprint face-off. SemiAnalysis.",
    "url": "https://newsletter.semianalysis.com/p/from-tokens-to-burgers-a-water-footprint",
    "used_for": "Colossus 2 cooling units",
-   "sites": [
-    "colossus_2"
-   ],
    "from": "data/reference/operator_statements.csv"
   },
   {
@@ -1234,10 +424,10 @@
    "more": [
     "https://web.archive.org/web/20261120144941/https://www.chesterfield.gov/datacenters"
    ],
-   "used_for": "Water limits at CoreWeave Chester",
-   "sites": [
-    "coreweave_chester_va"
+   "more_names": [
+    "archived copy"
    ],
+   "used_for": "Water limits at CoreWeave Chester",
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -1247,9 +437,6 @@
    "citation": "Citizen Portal. (2026, March 30). Meta says Aiken data center will use closed-loop cooling, create construction jobs and report operational metrics.",
    "url": "https://citizenportal.ai/articles/7719757/South-Carolina/2026-Legislative-Meetings/Meta-says-Aiken-data-center-will-use-closed-loop-cooling-create-construction-jobs-and-report-operational-metrics",
    "used_for": "Cooling at Meta Aiken (state senate testimony)",
-   "sites": [
-    "meta_aiken"
-   ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md"
   },
   {
@@ -1259,9 +446,6 @@
    "citation": "Data Center Map. (n.d.). QTS Atlanta-Metro DC 1 (accessed December 14, 2026).",
    "url": "https://www.datacentermap.com/usa/georgia/atlanta/qts-atlanta/",
    "used_for": "Cooling at xAI QTS Atlanta",
-   "sites": [
-    "xai_qts_atlanta"
-   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -1271,9 +455,6 @@
    "citation": "datacenterHawk. (n.d.). QTS DC 2, 1025 Jefferson Street NW, Atlanta (accessed December 14, 2026).",
    "url": "https://www.datacenterhawk.com/marketplace/providers/qts/1025-jefferson-street-nw/dc-2",
    "used_for": "xAI QTS Atlanta",
-   "sites": [
-    "xai_qts_atlanta"
-   ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md"
   },
   {
@@ -1283,9 +464,6 @@
    "citation": "Gates, G. (2026, March 24). South Plains data centers could be the first test of new utility regulations. EverythingLubbock (KLBK/KAMC).",
    "url": "https://www.everythinglubbock.com/news/latest/south-plains-data-centers-could-be-the-first-test-of-new-utility-regulations/",
    "used_for": "Water projection, CoreWeave Helios",
-   "sites": [
-    "coreweave_helios"
-   ],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1295,9 +473,6 @@
    "citation": "Guthrie, S. (2025, November 12). Infinite scale: The architecture behind the Azure AI superfactory. Official Microsoft Blog.",
    "url": "https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/",
    "used_for": "Water statement, Microsoft Fairwater Atlanta",
-   "sites": [
-    "microsoft_fairwater_atlanta"
-   ],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1307,9 +482,6 @@
    "citation": "Hardiman, S. (2025, December 29). What a year’s worth of xAI power bills tell us. Daily Memphian.",
    "url": "https://dailymemphian.com/article/58474/analyzing-xai-mlgw-bills",
    "used_for": "Colossus 1",
-   "sites": [
-    "colossus_1"
-   ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md; web/src/components/Cases.tsx"
   },
   {
@@ -1319,9 +491,6 @@
    "citation": "Jean, R. (2026, May 8). As data centers boom, Wyomingites want to know where the water’s coming from. Cowboy State Daily.",
    "url": "https://cowboystatedaily.com/2026/05/08/as-data-centers-boom-wyomingites-want-to-know-where-the-waters-coming-from/",
    "used_for": "Cooling at Meta Cheyenne",
-   "sites": [
-    "meta_cheyenne"
-   ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md"
   },
   {
@@ -1331,9 +500,6 @@
    "citation": "Kaeding, D. (2025, September 17). Microsoft data centers will use up to 8.4M gallons of water each year, records show. WPR.",
    "url": "https://www.wpr.org/news/microsoft-data-centers-8-million-gallons-water-each-year",
    "used_for": "Water projection, Microsoft Fairwater Wisconsin",
-   "sites": [
-    "microsoft_fairwater_wisconsin"
-   ],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1343,10 +509,6 @@
    "citation": "Lake Mariner Data. (n.d.). FAQ (accessed December 14, 2026).",
    "url": "https://www.lakemarinerdata.com/faq",
    "used_for": "Water statement, Anthropic and Core42 Lake Mariner",
-   "sites": [
-    "anthropic_lake_mariner",
-    "core42_lake_mariner"
-   ],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1356,9 +518,6 @@
    "citation": "Leahy, K. (2026, October 28). Amazon details water and energy usage at New Carlisle data center. ABC57.",
    "url": "https://abc57.com/news/amazon-details-water-and-energy-usage-at-new-carlisle-data-center",
    "used_for": "Water projection, Anthropic-Amazon New Carlisle",
-   "sites": [
-    "anthropic_amazon_new_carlisle"
-   ],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1368,9 +527,6 @@
    "citation": "Meta. (2022). Public water reporting: Expanding the operating envelope [Case study].",
    "url": "https://sustainability.atmeta.com/wp-content/uploads/2022/02/Public-Water-Reporting_Expanding-the-Operating-Envelope.pdf",
    "used_for": "Cooling at Meta Los Lunas",
-   "sites": [
-    "meta_los_lunas"
-   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -1380,9 +536,6 @@
    "citation": "Meta. (2026, October 19). Inside Prometheus: Meta’s journey to a gigawatt-scale supercluster. Engineering at Meta.",
    "url": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/",
    "used_for": "Cooling at Meta Prometheus",
-   "sites": [
-    "meta_prometheus"
-   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -1392,9 +545,6 @@
    "citation": "Meta. (2026, September). Meta’s Aiken data center [Fact sheet].",
    "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Aiken-Data-Center.pdf",
    "used_for": "Water statement, Meta Aiken",
-   "sites": [
-    "meta_aiken"
-   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/operator_statements.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -1404,9 +554,6 @@
    "citation": "Meta. (2026, September). Meta’s Cheyenne data center [Fact sheet].",
    "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Cheyenne-Data-Center.pdf",
    "used_for": "Water statement, Meta Cheyenne",
-   "sites": [
-    "meta_cheyenne"
-   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/operator_statements.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -1416,9 +563,6 @@
    "citation": "Meta. (2026, September). Meta’s Jeffersonville data center [Fact sheet].",
    "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Jeffersonville-Data-Center.pdf",
    "used_for": "Water statement, Meta Jeffersonville",
-   "sites": [
-    "meta_jeffersonville"
-   ],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1428,9 +572,6 @@
    "citation": "Meta. (2026, September). Meta’s Rosemount data center [Fact sheet].",
    "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Rosemount-Data-Center.pdf",
    "used_for": "Water statement, Meta Rosemount",
-   "sites": [
-    "meta_rosemount"
-   ],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1440,9 +581,6 @@
    "citation": "Meta. (2026, September). Meta’s Temple data center [Fact sheet].",
    "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Metas-Temple-Data-Center.pdf",
    "used_for": "Water statement, Meta Temple",
-   "sites": [
-    "meta_temple"
-   ],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
@@ -1452,9 +590,6 @@
    "citation": "Microsoft. (2025). Microsoft datacenters in Arizona [Fact sheet].",
    "url": "https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Arizona.pdf",
    "used_for": "Cooling at Microsoft Goodyear (p. 4)",
-   "sites": [
-    "microsoft_goodyear"
-   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; web/src/content/links.ts"
   },
   {
@@ -1464,9 +599,6 @@
    "citation": "Miller, R. (2017, May 10). Thinking hyperscale: QTS positions Richmond as cloud campus. Data Center Frontier.",
    "url": "https://www.datacenterfrontier.com/cloud/article/11430780/thinking-hyperscale-qts-positions-richmond-as-cloud-campus",
    "used_for": "QTS Richmond 1",
-   "sites": [
-    "qts_richmond_1"
-   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -1476,9 +608,6 @@
    "citation": "OpenAI. (2026, April 29). Building the compute infrastructure for the Intelligence Age.",
    "url": "https://openai.com/index/building-the-compute-infrastructure-for-the-intelligence-age/",
    "used_for": "Cooling at OpenAI Stargate Abilene",
-   "sites": [
-    "openai_stargate_abilene"
-   ],
    "from": "data/reference/cooling_overrides.csv; web/src/components/Cases.tsx"
   },
   {
@@ -1488,12 +617,6 @@
    "citation": "QTS Data Centers. (2026, August 27). How QTS data centers use closed-loop cooling to eliminate ongoing water use.",
    "url": "https://q.com/resources/how-qts-data-centers-use-closed-loop-cooling-to-eliminate-ongoing-water-use/",
    "used_for": "Cooling at QTS sites",
-   "sites": [
-    "meta_qts_hillsboro_2",
-    "qts_richmond_1",
-    "qts_richmond_2",
-    "qts_richmond_3"
-   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
@@ -1503,9 +626,6 @@
    "citation": "Shamma, T. (2018, March 6). Atlanta claims one of the largest data centers in the world. WABE.",
    "url": "https://www.wabe.org/atlanta-claims-one-largest-data-centers-world/",
    "used_for": "xAI QTS Atlanta",
-   "sites": [
-    "xai_qts_atlanta"
-   ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md"
   },
   {
@@ -1515,22 +635,15 @@
    "citation": "Smith, T. (2025, September 24). An inside look: Abilene data center opens doors for facility tour. Yahoo News.",
    "url": "https://www.yahoo.com/news/articles/inside-look-abilene-data-center-031405132.html",
    "used_for": "Water statement, OpenAI Stargate Abilene",
-   "sites": [
-    "openai_stargate_abilene"
-   ],
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },
   {
    "id": "spacex-2026",
    "group": "Site-specific sources",
-   "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+   "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
    "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
    "url": "https://www.spacex.com/Mid-South",
    "used_for": "Water at Colossus 1 and 2",
-   "sites": [
-    "colossus_1",
-    "colossus_2"
-   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/measured_water_2025.csv; data/reference/operator_statements.csv; data/reference/site_evidence.csv; docs/methods.md; web/src/components/Cases.tsx"
   },
   {
@@ -1540,9 +653,6 @@
    "citation": "Yoganathan, A. (2026, July 15). Nebraska wants data centers to come clean about water usage. Grist.",
    "url": "https://grist.org/climate-energy/nebraska-wants-data-centers-to-come-clean-about-water-usage/",
    "used_for": "Cooling at Meta Sarpy",
-   "sites": [
-    "meta_sarpy"
-   ],
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md; web/src/components/Cases.tsx"
   },
   {
@@ -1552,9 +662,6 @@
    "citation": "Yoganathan, A. (2026, July 9). Data centers can guzzle serious water. As some Nebraskans worry, tech giants seek solutions. Flatwater Free Press, in Nebraska Examiner.",
    "url": "https://nebraskaexaminer.com/2026/07/09/data-centers-can-guzzle-serious-water-as-some-nebraskans-worry-tech-giants-seek-solutions/",
    "used_for": "Cooling at Meta Sarpy",
-   "sites": [
-    "meta_sarpy"
-   ],
    "from": "data/reference/cooling_overrides.csv; docs/methods.md; web/src/components/Cases.tsx"
   }
  ]

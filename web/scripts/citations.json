@@ -63,7 +63,10 @@
   "more": [
    "https://www.openstreetmap.org/copyright"
   ],
-  "used_for": "Site coordinates"
+  "used_for": "Site coordinates",
+  "more_names": [
+   "license"
+  ]
  },
  {
   "id": "esri-basemap",
@@ -216,7 +219,10 @@
   "more": [
    "https://par.nsf.gov/servlets/purl/10621331"
   ],
-  "used_for": "Water per kWh of each grid (method)"
+  "used_for": "Water per kWh of each grid (method)",
+  "more_names": [
+   "free copy"
+  ]
  },
  {
   "id": "siddik-2024-data",
@@ -613,6 +619,9 @@
   "used_for": "Water limits at CoreWeave Chester",
   "more": [
    "https://web.archive.org/web/20261120144941/https://www.chesterfield.gov/datacenters"
+  ],
+  "more_names": [
+   "archived copy"
   ]
  },
  {

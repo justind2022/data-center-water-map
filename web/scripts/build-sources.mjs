@@ -97,23 +97,8 @@ const offMap = citations.filter(c => c.off_map);
 const wronglyOff = offMap.filter(c => [c.url, ...(c.more ?? []), ...(c.aliases ?? [])].some(u => usedByMap.has(norm(u))));
 // Every citation has a short, permanent id (citations.json), used in links like ?view=methods#source-lbnl-2024.
 const badId = citations.filter((c, i) => !/^[a-z0-9-]+$/.test(c.id ?? '') || citations.findIndex(x => x.id === c.id) !== i);
-/** Sources each site on the map uses: the shared calculation inputs, plus its own evidence. */
-const SHARED = ['https://epoch.ai/data/ai-data-centers', 'https://doi.org/10.71468/P1WC7Q', 'https://doi.org/10.5066/P1CFYEHO', 'https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca', 'https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4',
-  'https://doi.org/10.1029/2024WR038350', 'https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/', 'https://www.epa.gov/watersense/statistics-and-facts',
-  'https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/sui/sui_iwa-assessment-outputs-conus-2025_README.html'];
-const EPRI = 'https://restservice.epri.com/publicdownload/000000003002033251/0/Product';
-const gridSource = new Map(parseCsv(readFileSync(join(refDir, 'site_balancing_authority.csv'), 'utf8')).map(r => [r.site, r.source_url.match(URL_RE) ?? []]));
-const csvUrls = (file, skip) => { const m = new Map(); for (const r of parseCsv(readFileSync(join(refDir, file), 'utf8'))) m.set(r.name, Object.entries(r).filter(([c]) => /source|url/.test(c) && !skip.test(c)).flatMap(([, v]) => v.match(URL_RE) ?? [])); return m; };
-const coolingUrls = csvUrls('cooling_overrides.csv', /^$/), reportedUrls = csvUrls('measured_water_2025.csv', /^corroboration/), statedUrls = csvUrls('operator_statements.csv', /^corroboration/);
-const sitesUsing = new Map(citations.map(c => [c, new Set()]));
-for (const p of processed.filter(x => x.mw_current > 0)) {
-  const urls = [...SHARED, ...(p.geocode_method.startsWith('census') ? ['https://geocoding.geo.census.gov/geocoder/'] : ['https://nominatim.openstreetmap.org/']), ...(gridSource.get(p.name) ?? []),
-    ...(coolingUrls.get(p.name) ?? []), ...(reportedUrls.get(p.name) ?? []), ...(statedUrls.get(p.name) ?? []),
-    ...(p.evidence_tier === 2 ? [p.rate_source] : p.evidence_tier === 3 ? [EPRI] : [])];
-  for (const u of urls) { const c = byUrl.get(norm(u)); if (!c) { console.error(`${p.name}: no citation for ${u}`); process.exitCode = 1; } else if (!c.off_map) sitesUsing.get(c).add(p.id); }
-}
 const entries = citations.filter(c => !c.off_map)
-  .map(c => ({ id: c.id, group: c.group, short: shortCitation(c.citation), citation: c.citation, url: c.url, ...(c.more ? { more: c.more } : {}), used_for: c.used_for, sites: [...sitesUsing.get(c)].sort(), from: [...usedBy.get(c)].sort().join('; ') }))
+  .map(c => ({ id: c.id, group: c.group, short: shortCitation(c.citation), citation: c.citation, url: c.url, ...(c.more ? { more: c.more, more_names: c.more_names } : {}), used_for: c.used_for, from: [...usedBy.get(c)].sort().join('; ') }))
   .sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.citation.localeCompare(b.citation, 'en'));
 writeFileSync(OUT, JSON.stringify({ generated_by: 'web/scripts/build-sources.mjs', groups: GROUPS.filter(g => entries.some(e => e.group === g)), entries }, null, 1) + '\n');
 
