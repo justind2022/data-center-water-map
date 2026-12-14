@@ -10,7 +10,7 @@ import GridMix from './GridMix';
 import CoolingTypes from './CoolingTypes';
 import { Fold, Info } from './Info';
 import { HL } from '../content/highlights';
-import { FormulaLink, PanelMethodsLink } from '../state/nav';
+import { FormulaLink, OverviewMethodsLink, SiteMethodsLink } from '../state/nav';
 import Evidence from './Evidence';
 import { cityState, ownerName } from '../util/place';
 import { peakText } from '../util/peak';
@@ -126,10 +126,9 @@ export function SitePanel({ site, r, ds, state, onClose, onZoom }: { site: Site;
         <p>{INDIRECT_LEAD} <span className="nowrap">regional grid. <Info about="indirect water use">{INDIRECT_HOW}</Info></span></p>
         <GridMix grid={ds.gridMix.grids[p.ba]} fuels={ds.gridMix.fuel_groups} />
       </Fold>
-      <Fold title="Evidence and sources" hl={HL.siteEvidence}>
+      <Fold title="Evidence and sources" hl={HL.siteEvidence} action={operating && <SiteMethodsLink site={p.id} />}>
         <Evidence site={site} r={r} ds={ds} state={state} />
       </Fold>
-      {operating && <PanelMethodsLink site={p.id} />}
     </div>
   );
 }
@@ -221,7 +220,7 @@ export function EmptyPanel({ ds, cooling, sites, results, label, onOpen }: { ds:
           <dt>Drop a data center</dt><dd>place your own anywhere; drop two to compare</dd>
         </dl>
       </Fold>
-      <PanelMethodsLink />
+      <OverviewMethodsLink />
     </div>
   );
 }

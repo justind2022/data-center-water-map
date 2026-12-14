@@ -158,7 +158,9 @@ button.info::after { content: ''; position: absolute; inset: -6px; }
 button.info:hover, button.info.on { background: var(--text-1); border-color: var(--text-1); color: #fff; }
 .info-pop { position: fixed; z-index: 2000; padding: 10px 12px; background: var(--text-1); color: #fff; border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); font-size: 13px; line-height: 1.45; }
 .info-pop .formula { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .25); color: #d6d6d6; } .info-pop .formula a { color: inherit; }
-.panel-methods { margin: 14px 0 0; font-size: 12px; } .panel-methods a { color: var(--text-2); }
+.fold-row { display: flex; align-items: center; } .fold-row .fold-head { flex: 1; min-width: 0; } .fold-action a { display: block; padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--text-1); font-size: 13px; text-decoration: none; white-space: nowrap; } .fold-action a:hover { background: #f0f0f0; }
+.panel-methods { margin: 0; border-bottom: 1px solid var(--border); } .panel-methods a { display: flex; justify-content: space-between; padding: 11px 2px; color: var(--text-1); font-weight: 600; text-decoration: none; } .panel-methods a:hover { background: #f0f0f0; } .panel-methods span + span { color: var(--text-2); }
+.fold:has(+ .panel-methods) { border-bottom: 1px solid var(--border); }
 /* "Show on map": a ring that fades. */
 [data-flash] { border-radius: 6px; animation: flash 2.6s ease-out; } @keyframes flash { 0%, 55% { box-shadow: 0 0 0 4px #fbb315; background-color: #fff4d6; } 100% { box-shadow: 0 0 0 4px transparent; } }
 /* Map credits: one line under the legend, in full on hover. */
@@ -190,7 +192,7 @@ td.none, p.none { padding: 16px; color: var(--text-2); }
 .claim-scroll { max-height: calc(100vh - 220px); overflow: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); } .claim-table { min-width: 860px; table-layout: fixed; border-collapse: separate; border-spacing: 0; } .claim-table thead th { position: sticky; top: 0; z-index: 2; background: #f3f2ef; } .claim-table .group th { width: auto; padding-top: 12px; color: var(--text-1); font-weight: 650; } .claim-table th:nth-child(1) { width: 17%; } .claim-table th:nth-child(2) { width: 30%; } .claim-table th:nth-child(3) { width: 29%; }
 table.claim-table td { vertical-align: top; padding: 8px 12px; overflow-wrap: anywhere; } table.claim-table th { padding: 6px 12px; } .claim-table tr:last-child td { border-bottom: 0; } .claim-src + .claim-src, .claim-src + .more, .more .claim-src { margin-top: 3px; } .more > summary { color: var(--text-2); cursor: pointer; }
 .tag { display: inline-block; margin-top: 4px; padding: 0 7px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; white-space: nowrap; } .tag.src { background: #e6f6e8; border-color: #bfe5c5; color: #0b5e17; } .tag.calc { background: #eef4fb; border-color: #cfe0f5; color: #163f7a; }
-.methods details.section { max-width: 980px; margin-top: 0; } .methods details.section li { margin: 5px 0; font-size: 13px; }
+.methods details.section { margin-top: 0; } .methods #limitations details { max-width: 980px; } .methods .todo.inline { display: inline-block; padding: 2px 8px; font-size: 12px; } #sources details > p { margin: 8px 0; } .methods #limitations li { margin: 5px 0; font-size: 13px; }
 @media (max-width: 1200px) {
   .panel { width: 320px; padding: 12px 14px; }
   .controls { width: 290px; }

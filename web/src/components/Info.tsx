@@ -48,16 +48,16 @@ export function Info({ about, children }: { about: string; children: ReactNode }
   );
 }
 
-/** Collapsed section; opens by itself when "Show on map" points at it (`hl`). Contents render only while open, so charts always measure a visible box. */
-export function Fold({ title, value, hl, children }: { title: string; value?: ReactNode; hl?: string; children: ReactNode }) {
+/** Collapsed section; opens by itself when "Show on map" points at it (`hl`). `action` is a link at the right end of its header, usable without opening it. Contents render only while open, so charts always measure a visible box. */
+export function Fold({ title, value, hl, action, children }: { title: string; value?: ReactNode; hl?: string; action?: ReactNode; children: ReactNode }) {
   const target = useContext(HighlightContext); const isTarget = !!hl && target === hl;
   const [open, setOpen] = useState(isTarget); const [was, setWas] = useState(isTarget);
   if (isTarget !== was) { setWas(isTarget); if (isTarget) setOpen(true); }
   return (
     <section className={`fold${open ? ' open' : ''}`} data-hl={hl}>
-      <button type="button" className="fold-head" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <div className="fold-row"><button type="button" className="fold-head" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span className="fold-arrow" aria-hidden="true">›</span><span className="grow">{title}</span>{value != null && <span className="fold-value">{value}</span>}
-      </button>
+      </button>{action}</div>
       {open && <div className="fold-body">{children}</div>}
     </section>
   );

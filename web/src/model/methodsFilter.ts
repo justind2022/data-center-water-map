@@ -15,9 +15,10 @@ export const SOURCE_BY_URL = new Map(ALL_SOURCES.map(s => [s.url, s]));
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘]/g, "'");
 export const matches = (query: string, ...text: (string | undefined)[]) => { const t = plain(text.filter(Boolean).join(' ')); return plain(query).split(/\s+/).filter(Boolean).every(w => t.includes(w)); };
 
+/** For one data center: only the claims about it. Claims every site panel makes are under "All data centers". */
 export const filterClaims = (m: MethodsState, claims = ALL_CLAIMS) => claims.filter(c =>
   matches(m.cQ, c.claim, c.how, c.section, c.where, ...c.sources.map(s => s.short)) && (!m.cSection || c.section === m.cSection) && (!m.cKind || c.kind === m.cKind)
-  && (!m.cSource || c.sources.some(s => s.id === m.cSource)) && (!m.cSite || c.sites === 'all' || c.sites.includes(m.cSite)));
+  && (!m.cSource || c.sources.some(s => s.id === m.cSource)) && (!m.cSite || (c.sites !== 'all' && c.sites.includes(m.cSite))));
 
 export const filterSources = (m: MethodsState, sources = ALL_SOURCES) => sources.filter(s =>
   matches(m.rQ, s.citation, s.used_for) && (!m.rGroup || s.group === m.rGroup));

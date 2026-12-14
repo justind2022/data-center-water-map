@@ -46,8 +46,63 @@
      "where": "Water use",
      "claim": "Water use, direct + indirect: 88.4 million gal/day",
      "kind": "calculated",
-     "how": "20.1 direct + 68.3 indirect, the next rows in this section, each with its own sources",
-     "sources": [],
+     "how": "20.1 direct + 68.3 indirect",
+     "sources": [
+      {
+       "id": "epoch-data",
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "id": "lbnl-2024",
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      },
+      {
+       "id": "epri-2025",
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "id": "google-2026",
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      },
+      {
+       "id": "meta-2026-report",
+       "short": "Meta (2026). 2026 sustainability report: Reporting on fiscal year 2025, pp. 40, 76, 83",
+       "citation": "Meta. (2026). 2026 sustainability report: Reporting on fiscal year 2025.",
+       "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/"
+      },
+      {
+       "id": "aws-2026-indiana",
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Indiana, pp. 1–2",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Indiana.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf"
+      },
+      {
+       "id": "aws-2026-ohio",
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Ohio, p. 1",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Ohio.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-ohio.pdf"
+      },
+      {
+       "id": "spacex-2026",
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
+       "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
+       "url": "https://www.spacex.com/Mid-South"
+      },
+      {
+       "id": "siddik-2024-data",
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      }
+     ],
      "sites": [],
      "show": {
       "target": "overview-water"
@@ -194,8 +249,93 @@
      "where": "Water use › Direct ⓘ",
      "claim": "For 24 of these sites we use the operator’s own figure (10 reported, 14 from statements or projections)",
      "kind": "calculated",
-     "how": "Count of verified sites on the map. Their sources are in the rows under “Site panel: evidence and sources”",
-     "sources": [],
+     "how": "Count of verified sites on the map",
+     "sources": [
+      {
+       "id": "google-2026",
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      },
+      {
+       "id": "spacex-2026",
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
+       "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
+       "url": "https://www.spacex.com/Mid-South"
+      },
+      {
+       "id": "guthrie-2025",
+       "short": "Guthrie (2025). Infinite scale: The architecture behind the Azure AI superfactory",
+       "citation": "Guthrie, S. (2025, November 12). Infinite scale: The architecture behind the Azure AI superfactory. Official Microsoft Blog.",
+       "url": "https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/"
+      },
+      {
+       "id": "lake-mariner",
+       "short": "Lake Mariner Data (n.d.). FAQ",
+       "citation": "Lake Mariner Data. (n.d.). FAQ (accessed December 14, 2026).",
+       "url": "https://www.lakemarinerdata.com/faq"
+      },
+      {
+       "id": "meta-cheyenne",
+       "short": "Meta (2026). Meta’s Cheyenne data center",
+       "citation": "Meta. (2026, September). Meta’s Cheyenne data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Cheyenne-Data-Center.pdf"
+      },
+      {
+       "id": "meta-aiken",
+       "short": "Meta (2026). Meta’s Aiken data center",
+       "citation": "Meta. (2026, September). Meta’s Aiken data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Aiken-Data-Center.pdf"
+      },
+      {
+       "id": "meta-rosemount",
+       "short": "Meta (2026). Meta’s Rosemount data center",
+       "citation": "Meta. (2026, September). Meta’s Rosemount data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Rosemount-Data-Center.pdf"
+      },
+      {
+       "id": "meta-jeffersonville",
+       "short": "Meta (2026). Meta’s Jeffersonville data center",
+       "citation": "Meta. (2026, September). Meta’s Jeffersonville data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Jeffersonville-Data-Center.pdf"
+      },
+      {
+       "id": "meta-temple",
+       "short": "Meta (2026). Meta’s Temple data center",
+       "citation": "Meta. (2026, September). Meta’s Temple data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Metas-Temple-Data-Center.pdf"
+      },
+      {
+       "id": "smith-2025",
+       "short": "Smith (2025). An inside look: Abilene data center opens doors for facility tour",
+       "citation": "Smith, T. (2025, September 24). An inside look: Abilene data center opens doors for facility tour. Yahoo News.",
+       "url": "https://www.yahoo.com/news/articles/inside-look-abilene-data-center-031405132.html"
+      },
+      {
+       "id": "gates-2026",
+       "short": "Gates (2026). South Plains data centers could be the first test of new utility regulations",
+       "citation": "Gates, G. (2026, March 24). South Plains data centers could be the first test of new utility regulations. EverythingLubbock (KLBK/KAMC).",
+       "url": "https://www.everythinglubbock.com/news/latest/south-plains-data-centers-could-be-the-first-test-of-new-utility-regulations/"
+      },
+      {
+       "id": "kaeding-2025",
+       "short": "Kaeding (2025). Microsoft data centers will use up to 8.4M gallons of water each year, records show",
+       "citation": "Kaeding, D. (2025, September 17). Microsoft data centers will use up to 8.4M gallons of water each year, records show. WPR.",
+       "url": "https://www.wpr.org/news/microsoft-data-centers-8-million-gallons-water-each-year"
+      },
+      {
+       "id": "leahy-2026",
+       "short": "Leahy (2026). Amazon details water and energy usage at New Carlisle data center",
+       "citation": "Leahy, K. (2026, October 28). Amazon details water and energy usage at New Carlisle data center. ABC57.",
+       "url": "https://abc57.com/news/amazon-details-water-and-energy-usage-at-new-carlisle-data-center"
+      },
+      {
+       "id": "amazon-2026-madison-county",
+       "short": "Amazon (2026). Amazon data center overview: Madison County, Mississippi, p. 2",
+       "citation": "Amazon. (2026). Amazon data center overview: Madison County, Mississippi [Brochure]. Hosted by the City of Ridgeland.",
+       "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf"
+      }
+     ],
      "sites": [],
      "show": {
       "target": "overview-water"
@@ -602,8 +742,63 @@
      "where": "% of typical flow ⓘ",
      "claim": "Across all sites, power plants use about 3.4 times as much water as the sites do",
      "kind": "calculated",
-     "how": "68.3 ÷ 20.1 million gal/day, the overview panel’s totals, each with its own sources",
-     "sources": [],
+     "how": "68.3 ÷ 20.1 million gal/day",
+     "sources": [
+      {
+       "id": "epoch-data",
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "id": "lbnl-2024",
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      },
+      {
+       "id": "epri-2025",
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "id": "google-2026",
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      },
+      {
+       "id": "meta-2026-report",
+       "short": "Meta (2026). 2026 sustainability report: Reporting on fiscal year 2025, pp. 40, 76, 83",
+       "citation": "Meta. (2026). 2026 sustainability report: Reporting on fiscal year 2025.",
+       "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/"
+      },
+      {
+       "id": "aws-2026-indiana",
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Indiana, pp. 1–2",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Indiana.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf"
+      },
+      {
+       "id": "aws-2026-ohio",
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Ohio, p. 1",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Ohio.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-ohio.pdf"
+      },
+      {
+       "id": "spacex-2026",
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
+       "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
+       "url": "https://www.spacex.com/Mid-South"
+      },
+      {
+       "id": "siddik-2024-data",
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      }
+     ],
      "sites": [],
      "show": {
       "target": "legend-layer",
@@ -781,9 +976,93 @@
      "id": "C056",
      "where": "Badge",
      "claim": "Verified: reported, or Verified: stated",
-     "kind": "calculated",
-     "how": "Whether the operator’s own figure is a report or a statement. The sources are in the rows under “Site panel: evidence and sources”",
-     "sources": [],
+     "kind": "sourced",
+     "sources": [
+      {
+       "id": "google-2026",
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      },
+      {
+       "id": "spacex-2026",
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS",
+       "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
+       "url": "https://www.spacex.com/Mid-South"
+      },
+      {
+       "id": "guthrie-2025",
+       "short": "Guthrie (2025). Infinite scale: The architecture behind the Azure AI superfactory",
+       "citation": "Guthrie, S. (2025, November 12). Infinite scale: The architecture behind the Azure AI superfactory. Official Microsoft Blog.",
+       "url": "https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/"
+      },
+      {
+       "id": "lake-mariner",
+       "short": "Lake Mariner Data (n.d.). FAQ",
+       "citation": "Lake Mariner Data. (n.d.). FAQ (accessed December 14, 2026).",
+       "url": "https://www.lakemarinerdata.com/faq"
+      },
+      {
+       "id": "meta-cheyenne",
+       "short": "Meta (2026). Meta’s Cheyenne data center",
+       "citation": "Meta. (2026, September). Meta’s Cheyenne data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Cheyenne-Data-Center.pdf"
+      },
+      {
+       "id": "meta-aiken",
+       "short": "Meta (2026). Meta’s Aiken data center",
+       "citation": "Meta. (2026, September). Meta’s Aiken data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Aiken-Data-Center.pdf"
+      },
+      {
+       "id": "meta-rosemount",
+       "short": "Meta (2026). Meta’s Rosemount data center",
+       "citation": "Meta. (2026, September). Meta’s Rosemount data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Rosemount-Data-Center.pdf"
+      },
+      {
+       "id": "meta-jeffersonville",
+       "short": "Meta (2026). Meta’s Jeffersonville data center",
+       "citation": "Meta. (2026, September). Meta’s Jeffersonville data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Jeffersonville-Data-Center.pdf"
+      },
+      {
+       "id": "meta-temple",
+       "short": "Meta (2026). Meta’s Temple data center",
+       "citation": "Meta. (2026, September). Meta’s Temple data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Metas-Temple-Data-Center.pdf"
+      },
+      {
+       "id": "smith-2025",
+       "short": "Smith (2025). An inside look: Abilene data center opens doors for facility tour",
+       "citation": "Smith, T. (2025, September 24). An inside look: Abilene data center opens doors for facility tour. Yahoo News.",
+       "url": "https://www.yahoo.com/news/articles/inside-look-abilene-data-center-031405132.html"
+      },
+      {
+       "id": "gates-2026",
+       "short": "Gates (2026). South Plains data centers could be the first test of new utility regulations",
+       "citation": "Gates, G. (2026, March 24). South Plains data centers could be the first test of new utility regulations. EverythingLubbock (KLBK/KAMC).",
+       "url": "https://www.everythinglubbock.com/news/latest/south-plains-data-centers-could-be-the-first-test-of-new-utility-regulations/"
+      },
+      {
+       "id": "kaeding-2025",
+       "short": "Kaeding (2025). Microsoft data centers will use up to 8.4M gallons of water each year, records show",
+       "citation": "Kaeding, D. (2025, September 17). Microsoft data centers will use up to 8.4M gallons of water each year, records show. WPR.",
+       "url": "https://www.wpr.org/news/microsoft-data-centers-8-million-gallons-water-each-year"
+      },
+      {
+       "id": "leahy-2026",
+       "short": "Leahy (2026). Amazon details water and energy usage at New Carlisle data center",
+       "citation": "Leahy, K. (2026, October 28). Amazon details water and energy usage at New Carlisle data center. ABC57.",
+       "url": "https://abc57.com/news/amazon-details-water-and-energy-usage-at-new-carlisle-data-center"
+      },
+      {
+       "id": "amazon-2026-madison-county",
+       "short": "Amazon (2026). Amazon data center overview: Madison County, Mississippi, p. 2",
+       "citation": "Amazon. (2026). Amazon data center overview: Madison County, Mississippi [Brochure]. Hosted by the City of Ridgeland.",
+       "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf"
+      }
+     ],
      "sites": "all",
      "show": {
       "target": "site-head",
@@ -2037,6 +2316,40 @@
      "show": {
       "target": "site-evidence",
       "site": "coreweave_chester_va"
+     }
+    },
+    {
+     "id": "C097",
+     "where": "Cooling type › xAI QTS Atlanta",
+     "claim": "xAI QTS Atlanta: we assume it has cooling towers, like the QTS building next door",
+     "kind": "calculated",
+     "how": "Our assumption from the neighboring building, because this one’s own cooling isn’t published",
+     "sources": [
+      {
+       "id": "data-center-map",
+       "short": "Data Center Map (n.d.). QTS Atlanta-Metro DC 1",
+       "citation": "Data Center Map. (n.d.). QTS Atlanta-Metro DC 1 (accessed December 14, 2026).",
+       "url": "https://www.datacentermap.com/usa/georgia/atlanta/qts-atlanta/"
+      },
+      {
+       "id": "shamma-2018",
+       "short": "Shamma (2018). Atlanta claims one of the largest data centers in the world",
+       "citation": "Shamma, T. (2018, March 6). Atlanta claims one of the largest data centers in the world. WABE.",
+       "url": "https://www.wabe.org/atlanta-claims-one-largest-data-centers-world/"
+      },
+      {
+       "id": "datacenterhawk",
+       "short": "datacenterHawk (n.d.). QTS DC 2, 1025 Jefferson Street NW, Atlanta",
+       "citation": "datacenterHawk. (n.d.). QTS DC 2, 1025 Jefferson Street NW, Atlanta (accessed December 14, 2026).",
+       "url": "https://www.datacenterhawk.com/marketplace/providers/qts/1025-jefferson-street-nw/dc-2"
+      }
+     ],
+     "sites": [
+      "xai_qts_atlanta"
+     ],
+     "show": {
+      "target": "site-evidence",
+      "site": "xai_qts_atlanta"
      }
     },
     {

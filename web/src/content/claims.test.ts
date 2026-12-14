@@ -22,10 +22,10 @@ describe('public claims table', () => {
     expect(rows.length).toBeGreaterThan(50); expect(new Set(rows.map(r => r.id)).size).toBe(rows.length);
     for (const r of rows) { expect(['sourced', 'calculated']).toContain(r.kind); if (r.kind === 'sourced') expect(r.sources.length, r.id).toBeGreaterThan(0); else expect(r.how, r.id).toBeTruthy(); }
   });
-  it('cites only what a reader would open to check the row: never a paper and its own dataset, and a row without sources says where they are', () => {
+  it('cites only what a reader would open to check the row: never a paper and its own dataset, and never nothing', () => {
     for (const r of rows as (typeof rows[number] & { sources: { id: string }[] })[]) {
       const ids = r.sources.map(s => s.id); expect(ids.includes('siddik-2024') && ids.includes('siddik-2024-data'), r.id).toBe(false);
-      if (!ids.length) expect(r.how, r.id).toMatch(/sources/);
+      expect(ids.length, r.id).toBeGreaterThan(0); expect(`${r.how}`, r.id).not.toMatch(/rows|own sources/); // links, not directions to them
     }
     expect(SOURCES.entries.some(e => e.id === 'usgs-2018-water-use')).toBe(false); // the EPA's own source, not ours
   });

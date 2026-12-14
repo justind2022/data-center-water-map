@@ -102,7 +102,7 @@ export function Sources() {
     <>
       <p className="small muted">Every source behind the map, checked by a script (web/scripts/build-sources.mjs). Code and data: <a href="https://github.com/justind2022/data-center-water-map">github.com/justind2022/data-center-water-map</a>.</p>
       <FilterBar label="Search sources" query={m.rQ} onQuery={rQ => set({ rQ })} count={`${shown.length} of ${ALL_SOURCES.length} sources`} onClear={filtered ? () => set(CLEAR_SOURCES) : undefined}>
-        <Chip name="Group" value={m.rGroup} options={SOURCES.groups} onChange={rGroup => set({ rGroup })} />
+        <Chip name="Group" all="All groups" value={m.rGroup} options={SOURCES.groups} onChange={rGroup => set({ rGroup })} />
       </FilterBar>
       <div className="source-scroll" tabIndex={0} role="region" aria-label="Sources">
         {SOURCES.groups.filter(g => shown.some(e => e.group === g)).map(g => (

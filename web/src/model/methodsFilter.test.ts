@@ -21,13 +21,12 @@ describe('claims and sources filters', () => {
   });
   it('“Used in N claims” matches what its link shows', () => { for (const s of ALL_SOURCES) expect(filterClaims(f({ cSource: s.id })).length, s.id).toBe(claimsUsing(s.id)); });
   it('source groups add up to every source', () => { expect(uniq(ALL_SOURCES.map(s => s.group)).reduce((a, g) => a + filterSources(f({ rGroup: g })).length, 0)).toBe(ALL_SOURCES.length); });
-  it('one site’s claims are those about it plus those every site panel makes, never another site’s', () => {
-    const every = ALL_CLAIMS.filter(c => c.sites === 'all').length; expect(every).toBeGreaterThan(10);
+  it('a data center shows only its own claims, at least one for every site, and never another site’s', () => {
     for (const s of ds.sites.filter(x => x.p.mw_current > 0)) {
-      const got = filterClaims(f({ cSite: s.p.id })), own = got.filter(c => c.sites !== 'all'); expect(got.length).toBe(every + own.length); expect(got.length).toBeLessThan(ALL_CLAIMS.length);
-      expect(own.map(c => c.id)).toEqual(ALL_CLAIMS.filter(c => c.sites !== 'all' && c.sites.includes(s.p.id)).map(c => c.id));
+      const got = filterClaims(f({ cSite: s.p.id })); expect(got.length, s.p.id).toBeGreaterThan(0);
+      for (const c of got) { expect(c.sites, c.id).not.toBe('all'); expect(c.sites, c.id).toContain(s.p.id); }
     }
-    const ids = (id: string) => filterClaims(f({ cSite: id })).map(c => c.id); expect(ids('microsoft_goodyear')).toContain('C078'); expect(ids('colossus_1')).not.toContain('C078');
+    const ids = (id: string) => filterClaims(f({ cSite: id })).map(c => c.id); expect(ids('microsoft_goodyear')).toContain('C078'); expect(ids('colossus_1')).not.toContain('C078'); expect(ids('xai_qts_atlanta')).toEqual(['C097']);
   });
   it('each source’s title is found in its citation, so it can be the link', () => {
     for (const s of ALL_SOURCES) { const [a, t, b] = aroundTitle(s); expect(a + t + b).toBe(s.citation); expect(t.length, s.id).toBeGreaterThan(2); expect(a, s.id).toMatch(/\)\. $/); expect(s.more_names?.length, s.id).toBe(s.more?.length); }
@@ -55,8 +54,8 @@ describe('links between the page and the map', () => {
   it('every link to a section goes to one that exists, and the side panels go to their own claims', () => {
     const ids = [...SECTIONS.map(s => s[0] as string), 'source-'];
     for (const x of ['state/nav.tsx', 'components/Methods.tsx', 'components/MethodsNotes.tsx', 'components/Claims.tsx']) for (const [, h] of src(x).matchAll(/hash: '([^']+)'/g)) expect(ids, `${x} ${h}`).toContain(h);
-    const nav = src('state/nav.tsx'), panels = src('components/Panels.tsx'); expect(nav).toMatch(/cSite: site \} : \{ cSection: 'Overview panel' \}\), hash: 'claims'/);
-    expect(panels).toContain('<PanelMethodsLink site={p.id} />'); expect(panels).toContain('<PanelMethodsLink />'); expect(filterClaims(f({ cSection: 'Overview panel' })).length).toBeGreaterThan(5);
+    const nav = src('state/nav.tsx'), panels = src('components/Panels.tsx'); expect(nav).toContain("{ cSite: site, hash: 'claims' }"); expect(nav).toContain("{ cSection: 'Overview panel', hash: 'claims' }");
+    expect(panels).toMatch(/title="Evidence and sources"[^\n]*<SiteMethodsLink site=\{p\.id\} \/>/); expect(panels).toContain('<OverviewMethodsLink />'); expect(filterClaims(f({ cSection: 'Overview panel' })).length).toBeGreaterThan(5);
   });
   it('the map’s ⓘ notes cite no shared constant, formula or source directly: they link to Methods', () => {
     for (const file of ['Panels', 'Controls', 'Legend', 'CoolingTypes']) {

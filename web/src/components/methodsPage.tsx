@@ -29,10 +29,11 @@ export function FilterBar({ label, query, onQuery, count, onClear, children }: {
     </div>
   );
 }
-export function Chip({ name, value, options, onChange }: { name: string; value: string; options: readonly (string | readonly [string, string])[]; onChange: (v: string) => void }) {
+/** A dropdown filter. `all` is what it says when nothing is picked. */
+export function Chip({ name, all, value, options, onChange }: { name: string; all: string; value: string; options: readonly (string | readonly [string, string])[]; onChange: (v: string) => void }) {
   return (
     <select className={`chip${value ? ' on' : ''}`} value={value} aria-label={name} onChange={e => onChange(e.target.value)}>
-      <option value="">{name}</option>
+      <option value="">{all}</option>
       {options.map(o => { const [v, text] = typeof o === 'string' ? [o, o] : o; return <option key={v} value={v}>{text}</option>; })}
     </select>
   );

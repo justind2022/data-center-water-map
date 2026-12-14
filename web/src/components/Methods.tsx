@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Dataset } from '../data/types';
 import type { AppState } from '../state/url';
-import { METHODS_SUMMARY, VERIFICATION_NOTE } from '../content/text';
-import type { Show } from '../model/methodsFilter';
+import { METHODS_SUMMARY, VERIFICATION_NOTE, VERIFICATION_SUMMARY } from '../content/text';
+import { ALL_SOURCES, type Show } from '../model/methodsFilter';
 import { SECTIONS, type MethodsState, type Section } from '../state/methods';
 import { Go, PageContext } from './methodsPage';
 import Claims from './Claims';
@@ -15,6 +15,12 @@ export default function Methods({ ds, m, jump, update, onShow }: { ds: Dataset; 
     m, set: (p: Partial<MethodsState>) => update(s => ({ m: { ...s.m, ...p } })),
     go: (p: Partial<MethodsState>) => update(s => ({ m: { ...s.m, ...p }, jump: s.jump + 1 })),
   }), [m, update]);
+
+  const sites = useMemo(() => ds.sites.filter(s => s.p.mw_current > 0).map(s => [s.p.id, s.p.name] as [string, string]).sort((a, b) => a[1].localeCompare(b[1])), [ds]);
+  // Sources starts collapsed; a link to it, to one source, or with a source filter opens it, before the page scrolls there
+  const toSources = /^source(s$|-)/.test(m.hash);
+  const [sourcesOpen, setSourcesOpen] = useState(toSources || !!m.rQ || !!m.rGroup); const [seen, setSeen] = useState(jump);
+  if (seen !== jump) { setSeen(jump); if (toSources) setSourcesOpen(true); }
 
   useLayoutEffect(() => {
     if (!m.hash) { page.current!.scrollTop = 0; return; }
@@ -50,9 +56,14 @@ export default function Methods({ ds, m, jump, update, onShow }: { ds: Dataset; 
         <section id="calculation"><h2>The calculation</h2><Calculation ds={ds} /></section>
         <section id="claims"><h2>Every number on the map</h2>
           <p className="small muted"><span className="tag src">sourced</span> comes straight from the source. <span className="tag calc">calculated from sourced inputs</span> is our own calculation, using the sources listed. Display choices, like colors and button sizes, are ours and aren’t listed, and neither are plain labels or common knowledge.</p>
-          <Claims siteName={id => ds.siteById.get(id)?.p.name ?? id} onShow={onShow} />
+          <Claims sites={sites} onShow={onShow} />
         </section>
-        <section id="sources"><h2>Sources</h2><Sources /></section>
+        <section id="sources">
+          <details className="section" open={sourcesOpen} onToggle={e => setSourcesOpen(e.currentTarget.open)}>
+            <summary><h2>Sources · {ALL_SOURCES.length} references</h2>{VERIFICATION_SUMMARY ? <span className="muted small">{VERIFICATION_SUMMARY}</span> : <span className="todo inline">Team verification summary, one line, to be written (VERIFICATION_SUMMARY).</span>}</summary>
+            <Sources />
+          </details>
+        </section>
         <section id="limitations"><Limitations ds={ds} open={m.hash === 'limitations'} key={m.hash === 'limitations' ? jump : 'closed'} /></section>
         <section id="verification"><h2>Verification</h2>
           {VERIFICATION_NOTE ? <p>{VERIFICATION_NOTE}</p> : <div className="todo">Team note on how the numbers were checked, to be written (src/content/text.ts → VERIFICATION_NOTE).</div>}
