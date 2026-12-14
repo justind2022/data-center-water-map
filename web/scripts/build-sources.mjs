@@ -112,13 +112,8 @@ for (const p of processed.filter(x => x.mw_current > 0)) {
     ...(p.evidence_tier === 2 ? [p.rate_source] : p.evidence_tier === 3 ? [EPRI] : [])];
   for (const u of urls) { const c = byUrl.get(norm(u)); if (!c) { console.error(`${p.name}: no citation for ${u}`); process.exitCode = 1; } else if (!c.off_map) sitesUsing.get(c).add(p.id); }
 }
-/** Sources behind each site's cooling type: our own finding if there is one, else Epoch AI's review (same rule as the site panel). */
-const coolingFor = new Map(citations.map(c => [c, new Set()]));
-for (const p of processed.filter(x => x.mw_current > 0)) for (const u of p.cooling_sources?.length ? p.cooling_sources : ['https://epoch.ai/data/ai-data-centers']) {
-  const c = byUrl.get(norm(u)); if (c && !c.off_map) coolingFor.get(c).add(p.id); else { console.error(`${p.name}: no citation for cooling source ${u}`); process.exitCode = 1; }
-}
 const entries = citations.filter(c => !c.off_map)
-  .map(c => ({ id: c.id, group: c.group, short: shortCitation(c.citation), citation: c.citation, url: c.url, ...(c.more ? { more: c.more } : {}), used_for: c.used_for, sites: [...sitesUsing.get(c)].sort(), cooling: [...coolingFor.get(c)].sort(), from: [...usedBy.get(c)].sort().join('; ') }))
+  .map(c => ({ id: c.id, group: c.group, short: shortCitation(c.citation), citation: c.citation, url: c.url, ...(c.more ? { more: c.more } : {}), used_for: c.used_for, sites: [...sitesUsing.get(c)].sort(), from: [...usedBy.get(c)].sort().join('; ') }))
   .sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.citation.localeCompare(b.citation, 'en'));
 writeFileSync(OUT, JSON.stringify({ generated_by: 'web/scripts/build-sources.mjs', groups: GROUPS.filter(g => entries.some(e => e.group === g)), entries }, null, 1) + '\n');
 

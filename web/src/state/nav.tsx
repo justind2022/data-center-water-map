@@ -16,4 +16,4 @@ export function MethodsLink({ to, className, children }: { to: Partial<MethodsSt
 /** Last line of the map's ⓘ notes: formulas, shared constants and their sources all live on Methods and sources. */
 export const FormulaLink = () => <div className="formula">Formula and sources: <MethodsLink to={{ hash: 'calculation' }}>Methods</MethodsLink></div>;
 /** Small gray link at the bottom of the side panel. */
-export const PanelMethodsLink = ({ to }: { to: Partial<MethodsState> }) => <p className="panel-methods"><MethodsLink to={to}>Sources and calculation</MethodsLink></p>;
+export const PanelMethodsLink = () => <p className="panel-methods"><MethodsLink to={{ hash: 'calculation' }}>Sources and calculation</MethodsLink></p>;

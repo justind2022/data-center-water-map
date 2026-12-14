@@ -19,14 +19,13 @@ export function Cite({ id, url, title, children }: { id: string; url?: string; t
 }
 
 /** One row above each list: search, filters, how many are shown. */
-export function FilterBar({ label, query, onQuery, count, active, onClear, children, end }: { label: string; query: string; onQuery: (v: string) => void; count: string; active: boolean; onClear: () => void; children?: ReactNode; end?: ReactNode }) {
+export function FilterBar({ label, query, onQuery, count, active, onClear, children }: { label: string; query: string; onQuery: (v: string) => void; count: string; active: boolean; onClear: () => void; children?: ReactNode }) {
   return (
     <div className="filter-bar" role="search" aria-label={label}>
       <input type="search" value={query} placeholder={label} aria-label={label} onChange={e => onQuery(e.target.value)} />
       {children}
       <span className="filter-count" aria-live="polite">{count}</span>
       {active && <button type="button" className="link" onClick={onClear}>Clear</button>}
-      {end && <span className="filter-end">{end}</span>}
     </div>
   );
 }
@@ -38,5 +37,3 @@ export function Chip({ name, value, options, onChange }: { name: string; value: 
     </select>
   );
 }
-/** A filter set by a link elsewhere on the page (one site or one source), removable here. */
-export const Pinned = ({ children, onRemove }: { children: string; onRemove: () => void }) => <button type="button" className="chip on pinned" title={`Remove filter: ${children}`} onClick={onRemove}><span>{children}</span> ×</button>;

@@ -10,7 +10,6 @@ import GridMix from './GridMix';
 import CoolingTypes from './CoolingTypes';
 import { Fold, Info } from './Info';
 import { HL } from '../content/highlights';
-import { forSite } from '../state/methods';
 import { FormulaLink, PanelMethodsLink } from '../state/nav';
 import Evidence from './Evidence';
 import { cityState, ownerName } from '../util/place';
@@ -130,7 +129,7 @@ export function SitePanel({ site, r, ds, state, onClose, onZoom }: { site: Site;
       <Fold title="Evidence and sources" hl={HL.siteEvidence}>
         <Evidence site={site} r={r} ds={ds} state={state} />
       </Fold>
-      {operating && <PanelMethodsLink to={{ ...forSite(p.id), hash: 'sites' }} />}
+      {operating && <PanelMethodsLink />}
     </div>
   );
 }
@@ -222,7 +221,7 @@ export function EmptyPanel({ ds, cooling, sites, results, label, onOpen }: { ds:
           <dt>Drop a data center</dt><dd>place your own anywhere; drop two to compare</dd>
         </dl>
       </Fold>
-      <PanelMethodsLink to={{ cSection: 'Overview panel', hash: 'claims' }} />
+      <PanelMethodsLink />
     </div>
   );
 }

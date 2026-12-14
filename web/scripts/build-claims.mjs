@@ -73,7 +73,7 @@ for (const r of parseCsv(readFileSync(AUDIT, 'utf8').replace(/^﻿/, ''))) {
   if (about !== 'all' && r.public_sites && !about.length) errors.push(`${r.id}: "${r.public_sites}" matches no site`);
   // "Show on map": where the claim is, and for a site panel an example site (its own site if it has one)
   const [target, ...opts] = r.public_show.split(';'); const show = target ? { target, ...Object.fromEntries(opts.map(o => o.split('='))), ...(target.startsWith('site-') ? { site: about === 'all' ? EXAMPLE_SITE : about[0] } : {}) } : undefined;
-  rows.push({ id: r.id, group: at[0], where: at[1], claim: r.public_claim, kind: r.status === 'SOURCED' ? 'sourced' : 'calculated', ...(r.status === 'DERIVED' ? { how: r.public_calculation } : {}), sources, sites: about, ...(show ? { show } : {}) });
+  rows.push({ id: r.id, group: at[0], where: at[1], claim: r.public_claim, kind: r.status === 'SOURCED' ? 'sourced' : 'calculated', ...(r.status === 'DERIVED' ? { how: r.public_calculation } : {}), sources, ...(show ? { show } : {}) });
 }
 if (errors.length) { for (const e of errors) console.error(e); process.exit(1); }
 const groups = ORDER.map(name => ({ name, rows: rows.filter(r => r.group === name).map(r => ({ ...r, group: undefined })) })).filter(g => g.rows.length);

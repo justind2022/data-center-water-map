@@ -35,8 +35,8 @@ share of typical monthly flow and stress before/after; cooling and power scenari
 drop-a-data-center with side-by-side comparison; a siting layer that colors every watershed by the impact of a chosen
 data center; an optional seasonal water-use model (Li et al. 2023 wet-bulb curve on ERA5 climate normals); a Findings
 page with exportable figures and a CSV; case studies; a Methods and sources page with the
-calculation for each site on the map in one sortable table (CSV download), where every number on the map comes
-from, limitations and every source; an Overview page with the project's goals; an
+calculation, a CSV of every site's inputs and results, where every number on the map comes from, every source and
+the limitations; an Overview page with the project's goals; an
 About page with team contributions and the AI disclosure.
 Every control is in the URL, so any view can be shared or re-opened.
 
