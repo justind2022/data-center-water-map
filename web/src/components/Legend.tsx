@@ -28,7 +28,7 @@ export default function Legend({ state, ds }: { state: AppState; ds: Dataset }) 
       {state.dropMode ? section(`Your site’s direct water use, % of typical flow in ${month}`,
         <>How much of the water that normally flows out of each watershed your data center would use on site, at the size and cooling you picked. Darker means a bigger share.{onSite}{FLOW_HOW}</>, <ShareScale />)
       : state.layer === 'grid' ? section('Indirect water use per kWh',
-        <>How much water each region’s power plants use to make a kilowatt-hour (kWh) of electricity. Darker means more water for the same electricity.
+        <>How much water power plants use to supply each kilowatt-hour (kWh) of electricity used in a region, including electricity brought in from other regions. Darker means more water for the same electricity.
           <How>Liters consumed per kWh, 2022 average for each regional grid (Siddik et al. 2024), excluding evaporation from hydropower reservoirs. A watershed split between two grids gets the color of the one covering most of it. Each data center’s own number uses the grid at its exact location.</How></>,
         <><Ramp colors={GRID_RAMP} /><div className="ticks between">{GRID_BREAKS.map(b => <span key={b}>{b}</span>)}</div><div className="unit">liters per kWh</div></>)
       : state.layer === 'sui' ? section(`Water stress in ${month}`,

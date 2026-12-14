@@ -34,7 +34,10 @@ What it does: monthly stress choropleth with a play button; the 79 sites with ev
 share of typical monthly flow and stress before/after; cooling and power scenarios and a 2022-2030 build-out slider;
 drop-a-data-center with side-by-side comparison; a siting layer that colors every watershed by the impact of a chosen
 data center; an optional seasonal water-use model (Li et al. 2023 wet-bulb curve on ERA5 climate normals); a Findings
-page with exportable figures and a CSV; case studies; an About page with formulas, constants, limitations and sources.
+page with exportable figures and a CSV; case studies; a Methods and sources page with the
+calculation for each site on the map in one sortable table (CSV download), where every number on the map comes
+from, limitations and every source; an Overview page with the project's goals; an
+About page with team contributions and the AI disclosure.
 Every control is in the URL, so any view can be shared or re-opened.
 
 Extra scripts: `scripts/yearly_power.py` (IT power by year-end from the Epoch timelines), `scripts/climate_normals.py`

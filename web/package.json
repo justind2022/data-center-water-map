@@ -12,7 +12,8 @@
     "prebuild": "node scripts/sync-data.mjs",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "sources": "node scripts/build-sources.mjs"
+    "sources": "node scripts/build-sources.mjs",
+    "claims": "node scripts/build-claims.mjs"
   },
   "dependencies": {
     "@turf/bbox": "^7.5.1",

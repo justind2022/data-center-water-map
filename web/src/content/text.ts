@@ -7,6 +7,14 @@ export const CASE_TEXT: Record<'memphis' | 'westTexas' | 'nebraska', string> = {
   westTexas: '',
   nebraska: '',
 };
+/** Overview tab. Fill in each goal; add or remove entries freely. */
+export const PROJECT_GOALS: { title: string; text: string }[] = [
+  { title: '', text: '' },
+  { title: '', text: '' },
+  { title: '', text: '' },
+];
+/** Methods and sources tab, above the calculation. */
+export const METHODS_SUMMARY = '';
 export const AI_DISCLOSURE = '';
 export const CONTRIBUTIONS: { intro: string; people: { name: string; items: string[] }[] } | null = {
   intro: 'The contributions between Justin Dang and Joohyun Cha were approximately 50/50. The breakdown of work was as follows:',

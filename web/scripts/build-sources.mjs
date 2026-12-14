@@ -1,77 +1,56 @@
-// Builds web/src/content/sources.json, the reference list on the Project info page.
-// Inputs (nothing is hand-typed here except ABOUT_ONLY below):
-//   1. the "## Sources" section of docs/methods.md, by its bold subheadings
-//   2. every URL in the source columns of data/reference/*.csv not already covered by (1)
-//   3. ABOUT_ONLY: sources the About page cited before this list existed that docs/methods.md doesn't list yet
-// Run from web/: node scripts/build-sources.mjs   (or npm run sources)
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+// Builds web/src/content/sources.json, the reference list on the Methods and sources page.
+//
+// Two halves that check each other:
+//   1. It collects every URL the project cites: docs/methods.md ("## Sources", minus "Considered, tested and not used"
+//      and "Context"), every source column of data/reference/*.csv, and the app code (web/src/**/*.ts, *.tsx).
+//   2. scripts/citations.json holds the full citation (author, year, title, publisher) for each one, written by hand.
+// The published list is only what the map uses. A citation marked "off_map" (planned sites, hidden or unwritten pages, cross-checks and validation) is kept
+// in citations.json with the reason, but left out of the list; the run fails if the map starts using one.
+// A collected URL with no citation, or a citation nothing uses, is reported and fails the run, so the list can't drift.
+// Run from web/: npm run sources   (docs/methods.md is optional: without it, citations marked by it are kept as they are)
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..', '..');
 const OUT = join(ROOT, 'web', 'src', 'content', 'sources.json');
-export const GROUPS = ['Datasets', 'Water use rates and constants', 'Grid and power data', 'Site-specific sources', 'Validation'];
+const GROUPS = ['Datasets', 'Water use rates and constants', 'Grid and power data', 'Site-specific sources', 'Validation'];
 
-// methods.md subheading -> group. Subheadings not listed are left out (reported when the script runs).
-const SECTION_GROUP = {
-  'Datasets used': 'Datasets',
-  'Geocoding': 'Datasets',
-  'Constants': 'Water use rates and constants',
-  'Operator-reported water (rates and checks)': 'Water use rates and constants',
-  'Site-specific cooling and water evidence': 'Site-specific sources',
-  'Grid regions (sites in overlapping control areas; full list in site_balancing_authority.csv)': 'Site-specific sources',
-  'Validation': 'Validation',
-};
-// Entries in those sections that belong to the grid group instead (matched on citation text).
-const GRID = [/^Siddik.*Water IMPACT/, /^(HIFLD|Homeland Infrastructure)/, /^Siddik.*Water Resources Research/, /^Masanet/, /^U\.S\. Energy Information Administration/];
-
-// Cited on the About page before this list existed, but not (yet) in docs/methods.md. URLs only where About gave one.
-const ABOUT_ONLY = [
-  { group: 'Water use rates and constants', citation: 'Li, P., Yang, J., Islam, M. A., & Ren, S. (2023). Making AI less “thirsty”: Uncovering and addressing the secret water footprint of AI models. arXiv:2304.03271.', url: null },
-  { group: 'Water use rates and constants', citation: 'Han, Y., Li, P., Wierman, A., & Ren, S. (2026). Small bottle, big pipe: Quantifying and addressing the impact of data centers on public water systems. arXiv:2603.02705.', url: 'https://arxiv.org/abs/2603.02705' },
-  { group: 'Datasets', citation: 'Open-Meteo historical weather API (ERA5 / ERA5-Land reanalysis; Hersbach et al. 2020). Used for the seasonal model’s wet-bulb temperatures.', url: null },
-  { group: 'Grid and power data', citation: 'U.S. Energy Information Administration. EIA-930 Reference Tables (balancing authority names).', url: null },
-  { group: 'Datasets', citation: 'U.S. Census Bureau. (2025). Cartographic boundary files, 2024: States, 1:20,000,000 [Data set]. Used only to draw state borders.', url: 'https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_20m.zip' },
-  { group: 'Datasets', citation: 'Basemap tiles © Esri, HERE, Garmin, © OpenStreetMap contributors (Esri World Light Gray Canvas).', url: null },
-];
-
-const URL_RE = /https?:\/\/[^\s)>\]]+[^\s)>\].,;]/g;
-const norm = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/[/.;,]+$/, '').toLowerCase();
-const clean = s => s
-  .replace(/\[([^\]]*)\]\((https?:[^)]+)\)/g, '$1')     // [text](url) -> text
-  .replace(/<https?:[^>]+>/g, '')                        // <url> -> (dropped; kept as the link)
-  .replace(/https?:\/\/\S+/g, '')                        // bare url
-  .replace(/\\([[\]_*])/g, '$1').replace(/\*/g, '')      // markdown escapes and emphasis
-  .replace(/\bfrom\s*(?=[.;]|$)/g, '').replace(/\s*\b[A-Z][a-z]+:\s*(?=[.;]|$)/g, '') // labels left dangling by a removed link
-  .replace(/\s+([.,;)])/g, '$1').replace(/\(\s*\)/g, '').replace(/[\s.;,]+$/, '.').replace(/\s{2,}/g, ' ').trim();
-
-const entries = [];
-const seen = new Set();
-const add = (e) => {
-  const urls = e.urls ?? (e.url ? [e.url] : []);
-  if (urls.length && urls.every(u => seen.has(norm(u)))) return false;
-  urls.forEach(u => seen.add(norm(u)));
-  entries.push({ group: e.group, citation: e.citation, url: urls[0] ?? null, ...(urls.length > 1 ? { more: urls.slice(1) } : {}), from: e.from });
-  return true;
+/** Not sources: map tile addresses (Esri is cited by hand), local addresses, our own repo and site. */
+const IGNORE = /\/tile\/\{z|^https?:\/\/localhost|github\.com\/justind2022|justind2022\.github\.io/;
+/** Cited in docs/methods.md but no longer usable or used, with the reason. */
+const DROPPED = { 'https://neocloudgroup.com/registry/ctp-chester-va-coreweave': 'page removed (HTTP 410); nothing in the app uses it' };
+/** Sources the app relies on without a link in code, CSVs or methods.md. Each needs a reason. */
+const ALSO_USED = {
+  'https://www.arcgis.com/home/item.html?id=ed712cb1db3e4bae9e85329040fb9a49': 'background map (tiles)',
+  'https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_20m.zip': 'state borders (scripts/state_borders.py)',
+  'https://open-meteo.com/en/docs/historical-weather-api': 'seasonal model (scripts/climate_normals.py)',
+  'https://doi.org/10.1002/qj.3803': 'seasonal model (ERA5)',
+  'https://arxiv.org/abs/2304.03271': 'seasonal model curve',
+  'https://arxiv.org/abs/2603.02705': 'PUE comparison in the limitations',
+  'https://www.eia.gov/electricity/930-content/EIA930_Reference_Tables.xlsx': 'grid names (scripts/process_data.py)',
+  'https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf': 'hydropower reservoir convention',
+  'https://sustainability.aboutamazon.com/products-services/aws-cloud': 'AWS defines its rate as water withdrawn (limitations)',
 };
 
-// 1. docs/methods.md
-const md = readFileSync(join(ROOT, 'docs', 'methods.md'), 'utf8');
-const sources = md.slice(md.indexOf('\n## Sources'));
-let section = null; const skipped = new Map();
-for (const line of sources.split('\n')) {
-  const h = line.match(/^\*\*(.+)\*\*\s*$/);
-  if (h) { section = h[1].replace(/\\_/g, '_'); continue; }
-  const item = line.match(/^[-*] (.+)$/);
-  if (!item || !section) continue;
-  const raw = item[1].replace(/\\_/g, '_');
-  const group = SECTION_GROUP[section];
-  if (!group) { skipped.set(section, (skipped.get(section) ?? 0) + 1); continue; }
-  const citation = (section.startsWith('Grid regions') ? 'Grid region (balancing authority) for ' : '') + clean(raw);
-  add({ group: GRID.some(r => r.test(citation)) ? 'Grid and power data' : group, citation, urls: [...raw.matchAll(URL_RE)].map(m => m[0]), from: 'docs/methods.md' });
+const URL_RE = /https?:\/\/[^\s)>\]'"`}|]+[^\s)>\].,;'"`}|]/g;
+const unescape = u => u.replace(/\\([_*[\]])/g, '$1');
+const norm = u => unescape(u).replace(/^https?:\/\/(www\.)?/, '').replace(/[/.;,]+$/, '').toLowerCase();
+
+// 1. collect
+const cited = new Map(); // normalized url -> { url, from:Set }
+const cite = (url, from) => { const u = unescape(url); if (IGNORE.test(u)) return; const k = norm(u); if (!cited.has(k)) cited.set(k, { url: u, from: new Set() }); cited.get(k).from.add(from); };
+
+const methods = join(ROOT, 'docs', 'methods.md');
+if (existsSync(methods)) {
+  const md = readFileSync(methods, 'utf8'); let on = true;
+  for (const line of md.slice(md.indexOf('\n## Sources')).split('\n')) {
+    const h = line.match(/^\*\*(.+)\*\*\s*$/); if (h) on = !/^(Considered, tested|Context)/.test(h[1]);
+    if (on) for (const u of line.match(URL_RE) ?? []) cite(u, 'docs/methods.md');
+  }
 }
-
-// 2. data/reference/*.csv (simple CSV parser: quoted fields with commas)
+/** Simple CSV parser: quoted fields with commas and line breaks. */
 const parseCsv = (text) => {
   const rows = []; let row = [], f = '', q = false;
   for (let i = 0; i < text.length; i++) {
@@ -86,31 +65,47 @@ const parseCsv = (text) => {
   return body.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
 };
 const refDir = join(ROOT, 'data', 'reference');
-const fromCsv = [];
-for (const file of readdirSync(refDir).filter(f => f.endsWith('.csv')).sort()) {
-  for (const r of parseCsv(readFileSync(join(refDir, file), 'utf8'))) {
-    for (const [col, val] of Object.entries(r)) {
-      if (!/source/.test(col)) continue;
-      for (const u of val.match(URL_RE) ?? []) {
-        if (seen.has(norm(u))) continue;
-        const who = (r.site ?? r.name ?? '').replace(/\bCoreweave\b/g, 'CoreWeave');
-        const what = file === 'site_balancing_authority.csv' ? `Grid region (balancing authority) for ${who}` : col === 'rate_source_url' ? `Water use rate for ${who}` : file === 'cooling_overrides.csv' ? `Cooling evidence for ${who}` : file === 'operator_statements.csv' ? `Water use statement for ${who}` : col === 'pre_ai_source_url' ? r.pre_ai_source.replace(/,? p\. \d+/, '') : `Source for ${who}`;
-        const host = new URL(u).hostname.replace(/^www\./, '');
-        if (add({ group: 'Site-specific sources', citation: `${what}: ${host}.`, url: u, from: `data/reference/${file}` })) fromCsv.push(u);
-      }
-    }
-  }
-}
+for (const file of readdirSync(refDir).filter(f => f.endsWith('.csv')).sort())
+  for (const r of parseCsv(readFileSync(join(refDir, file), 'utf8')))
+    for (const [col, val] of Object.entries(r)) if (/source|url/.test(col)) for (const u of val.match(URL_RE) ?? []) cite(u, `data/reference/${file}`);
+const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+for (const file of walk(join(ROOT, 'web', 'src')).filter(f => /\.tsx?$/.test(f) && !/\.test\./.test(f)))
+  for (const u of readFileSync(file, 'utf8').match(URL_RE) ?? []) cite(u, relative(ROOT, file));
+for (const [u, why] of Object.entries(ALSO_USED)) cite(u, why);
+for (const u of Object.keys(DROPPED)) cited.delete(norm(u));
 
-// 3. About-only
-for (const e of ABOUT_ONLY) add({ ...e, from: 'About page (not yet in docs/methods.md)' });
+// Where a citation may appear and still be off the map: hidden or unwritten pages, planned sites' rows, the methods document.
+const processed = JSON.parse(readFileSync(join(ROOT, 'data', 'processed', 'data_centers.geojson'), 'utf8')).features.map(f => f.properties);
+const planned = new Set(processed.filter(p => !p.mw_current).map(p => p.name));
+const usedByMap = new Set();
+for (const file of readdirSync(refDir).filter(f => f.endsWith('.csv') && f !== 'site_evidence.csv'))
+  for (const r of parseCsv(readFileSync(join(refDir, file), 'utf8')))
+    if (!planned.has(r.name ?? r.site)) for (const [col, val] of Object.entries(r)) if (/source|url/.test(col) && !col.startsWith('corroboration')) for (const u of val.match(URL_RE) ?? []) usedByMap.add(norm(u));
+for (const [k, v] of cited) if ([...v.from].some(f => f.startsWith('web/src/') && !f.endsWith('Cases.tsx'))) usedByMap.add(k);
 
-entries.sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
-writeFileSync(OUT, JSON.stringify({ generated_by: 'web/scripts/build-sources.mjs', groups: GROUPS, entries }, null, 1) + '\n');
+// 2. match with the hand-written citations
+const citations = JSON.parse(readFileSync(join(HERE, 'citations.json'), 'utf8'));
+const byUrl = new Map(citations.flatMap(c => [c.url, ...(c.more ?? []), ...(c.aliases ?? [])].map(u => [norm(u), c])));
+const uncited = [...cited].filter(([k]) => !byUrl.has(k)).map(([, v]) => v);
+const usedBy = new Map(citations.map(c => [c, new Set()]));
+for (const [k, v] of cited) if (byUrl.has(k)) for (const f of v.from) usedBy.get(byUrl.get(k)).add(f);
+const unused = existsSync(methods) ? citations.filter(c => !usedBy.get(c).size) : [];
+const badGroup = citations.filter(c => !GROUPS.includes(c.group));
 
-console.log(`wrote ${entries.length} sources to ${OUT}`);
+const offMap = citations.filter(c => c.off_map);
+const wronglyOff = offMap.filter(c => [c.url, ...(c.more ?? []), ...(c.aliases ?? [])].some(u => usedByMap.has(norm(u))));
+const entries = citations.filter(c => !c.off_map)
+  .map(c => ({ group: c.group, citation: c.citation, url: c.url, ...(c.more ? { more: c.more } : {}), used_for: c.used_for, from: [...usedBy.get(c)].sort().join('; ') }))
+  .sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.citation.localeCompare(b.citation, 'en'));
+writeFileSync(OUT, JSON.stringify({ generated_by: 'web/scripts/build-sources.mjs', groups: GROUPS.filter(g => entries.some(e => e.group === g)), entries }, null, 1) + '\n');
+
+console.log(`wrote ${entries.length} sources (${cited.size} URLs cited)`);
 for (const g of GROUPS) console.log(`  ${g}: ${entries.filter(e => e.group === g).length}`);
-console.log(`  added from CSVs only: ${fromCsv.length}`);
-for (const [s, n] of skipped) console.log(`  left out (methods.md "${s}"): ${n}`);
-const missing = entries.filter(e => !e.url);
-console.log(`missing URL (${missing.length}):`); for (const e of missing) console.log(`  [${e.group}] ${e.citation}`);
+for (const [u, why] of Object.entries(DROPPED)) console.log(`dropped: ${u} (${why})`);
+const undated = entries.filter(e => /\(n\.d\.\)/.test(e.citation)); console.log(`no publication date on the page (${undated.length}):`); for (const e of undated) console.log(`  ${e.citation}`);
+console.log(`kept out of the list (${offMap.length}):`); for (const c of offMap) console.log(`  ${c.off_map}: ${c.citation.slice(0, 80)}`);
+for (const c of wronglyOff) console.error(`MARKED OFF THE MAP, BUT THE MAP USES IT: ${c.citation}`);
+for (const v of uncited) console.error(`NO CITATION: ${v.url} (cited in ${[...v.from].join(', ')})`);
+for (const c of unused) console.error(`CITATION NOT USED ANYWHERE: ${c.citation}`);
+for (const c of badGroup) console.error(`UNKNOWN GROUP "${c.group}": ${c.citation}`);
+if (uncited.length || unused.length || badGroup.length || wronglyOff.length) process.exit(1);

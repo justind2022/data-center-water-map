@@ -1,0 +1,2084 @@
+{
+ "generated_by": "web/scripts/build-claims.mjs",
+ "groups": [
+  {
+   "name": "Overview panel",
+   "rows": [
+    {
+     "id": "C001",
+     "where": "Title",
+     "claim": "Largest US AI data centers",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers documentation: Methodology",
+       "citation": "Epoch AI. (2026). AI data centers documentation: Methodology. Epoch AI (accessed December 14, 2026).",
+       "url": "https://epoch.ai/data/data-centers-documentation/methodology"
+      }
+     ]
+    },
+    {
+     "id": "C002",
+     "where": "Subtitle",
+     "claim": "61 operating sites",
+     "kind": "calculated",
+     "how": "Sites with IT power running as of December 4, 2026",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      }
+     ]
+    },
+    {
+     "id": "C003",
+     "where": "Water use",
+     "claim": "Water use, direct + indirect: 88.4 million gal/day",
+     "kind": "calculated",
+     "how": "20.1 direct + 68.3 indirect",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      },
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      },
+      {
+       "short": "Meta (2026). 2026 sustainability report: Reporting on fiscal year 2025, pp. 40, 76, 83",
+       "citation": "Meta. (2026). 2026 sustainability report: Reporting on fiscal year 2025.",
+       "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/"
+      },
+      {
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Indiana, pp. 1–2",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Indiana.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf"
+      },
+      {
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Ohio, p. 1",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Ohio.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-ohio.pdf"
+      },
+      {
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
+       "url": "https://www.spacex.com/Mid-South"
+      },
+      {
+       "short": "Siddik et al. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use. Water Resources Research, 60(12), e2024WR038350.",
+       "url": "https://doi.org/10.1029/2024WR038350"
+      },
+      {
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      }
+     ]
+    },
+    {
+     "id": "C004",
+     "where": "Water use › Direct",
+     "claim": "Direct, at the site: 20.1 million gal/day",
+     "kind": "calculated",
+     "how": "Sum over the 61 sites. Verified sites: the operator’s own figure. Other sites: IT power × 8,760 hours × 50% utilization × water rate ÷ 3.785",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      },
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      },
+      {
+       "short": "Meta (2026). 2026 sustainability report: Reporting on fiscal year 2025, pp. 40, 76, 83",
+       "citation": "Meta. (2026). 2026 sustainability report: Reporting on fiscal year 2025.",
+       "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/"
+      },
+      {
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Indiana, pp. 1–2",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Indiana.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf"
+      },
+      {
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Ohio, p. 1",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Ohio.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-ohio.pdf"
+      },
+      {
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
+       "url": "https://www.spacex.com/Mid-South"
+      },
+      {
+       "short": "Microsoft (2026). 2026 environmental sustainability report: Data fact sheet, Table 15, p. 25",
+       "citation": "Microsoft. (2026). 2026 environmental sustainability report: Data fact sheet.",
+       "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"
+      }
+     ]
+    },
+    {
+     "id": "C005",
+     "where": "Water use › Direct",
+     "claim": "Direct: about what 250,000 people use at home",
+     "kind": "calculated",
+     "how": "20.1 million gallons a day ÷ 82 gallons per person per day, rounded to two significant digits",
+     "sources": [
+      {
+       "short": "U.S. Environmental Protection Agency (2026). Statistics and facts",
+       "citation": "U.S. Environmental Protection Agency. (2026, March 11). Statistics and facts. WaterSense.",
+       "url": "https://www.epa.gov/watersense/statistics-and-facts"
+      },
+      {
+       "short": "Dieter et al. (2018). Estimated use of water in the United States in 2015 (Circular 1441)",
+       "citation": "Dieter, C. A., Maupin, M. A., Caldwell, R. R., Harris, M. A., Ivahnenko, T. I., Lovelace, J. K., Barber, N. L., & Linsey, K. S. (2018). Estimated use of water in the United States in 2015 (Circular 1441). U.S. Geological Survey.",
+       "url": "https://doi.org/10.3133/cir1441"
+      }
+     ]
+    },
+    {
+     "id": "C006",
+     "where": "Water use › Indirect",
+     "claim": "Indirect, at power plants: 68.3 million gal/day",
+     "kind": "calculated",
+     "how": "Sum over the 61 sites. IT power × 8,760 hours × 50% utilization × PUE 1.4 × the grid’s water factor ÷ 3.785",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      },
+      {
+       "short": "Siddik et al. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use. Water Resources Research, 60(12), e2024WR038350.",
+       "url": "https://doi.org/10.1029/2024WR038350"
+      },
+      {
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      }
+     ]
+    },
+    {
+     "id": "C007",
+     "where": "Water use › Indirect",
+     "claim": "Indirect: about what 830,000 people use at home",
+     "kind": "calculated",
+     "how": "68.3 million gallons a day ÷ 82 gallons per person per day, rounded to two significant digits",
+     "sources": [
+      {
+       "short": "U.S. Environmental Protection Agency (2026). Statistics and facts",
+       "citation": "U.S. Environmental Protection Agency. (2026, March 11). Statistics and facts. WaterSense.",
+       "url": "https://www.epa.gov/watersense/statistics-and-facts"
+      },
+      {
+       "short": "Dieter et al. (2018). Estimated use of water in the United States in 2015 (Circular 1441)",
+       "citation": "Dieter, C. A., Maupin, M. A., Caldwell, R. R., Harris, M. A., Ivahnenko, T. I., Lovelace, J. K., Barber, N. L., & Linsey, K. S. (2018). Estimated use of water in the United States in 2015 (Circular 1441). U.S. Geological Survey.",
+       "url": "https://doi.org/10.3133/cir1441"
+      }
+     ]
+    },
+    {
+     "id": "C008",
+     "where": "Water use › Direct ⓘ",
+     "claim": "Water used at the data centers themselves, mostly for cooling",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Masanet (2026). Estimating data center water use: Best practices and critical questions, p. 20",
+       "citation": "Masanet, E. (2026). Estimating data center water use: Best practices and critical questions. arXiv:2610.04735.",
+       "url": "https://arxiv.org/pdf/2610.04735"
+      }
+     ]
+    },
+    {
+     "id": "C009",
+     "where": "Water use › Direct ⓘ",
+     "claim": "For 24 of these sites we use the operator’s own figure (10 reported, 14 from statements or projections)",
+     "kind": "calculated",
+     "how": "Count of verified sites on the map",
+     "sources": [
+      {
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      },
+      {
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
+       "url": "https://www.spacex.com/Mid-South"
+      },
+      {
+       "short": "Guthrie (2025). Infinite scale: The architecture behind the Azure AI superfactory",
+       "citation": "Guthrie, S. (2025, November 12). Infinite scale: The architecture behind the Azure AI superfactory. Official Microsoft Blog.",
+       "url": "https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/"
+      },
+      {
+       "short": "Lake Mariner Data (n.d.). FAQ",
+       "citation": "Lake Mariner Data. (n.d.). FAQ (accessed December 14, 2026).",
+       "url": "https://www.lakemarinerdata.com/faq"
+      },
+      {
+       "short": "Meta (2026). Meta’s Cheyenne data center",
+       "citation": "Meta. (2026, September). Meta’s Cheyenne data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Cheyenne-Data-Center.pdf"
+      },
+      {
+       "short": "Meta (2026). Meta’s Aiken data center",
+       "citation": "Meta. (2026, September). Meta’s Aiken data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Aiken-Data-Center.pdf"
+      },
+      {
+       "short": "Meta (2026). Meta’s Rosemount data center",
+       "citation": "Meta. (2026, September). Meta’s Rosemount data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Rosemount-Data-Center.pdf"
+      },
+      {
+       "short": "Meta (2026). Meta’s Jeffersonville data center",
+       "citation": "Meta. (2026, September). Meta’s Jeffersonville data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Jeffersonville-Data-Center.pdf"
+      },
+      {
+       "short": "Meta (2026). Meta’s Temple data center",
+       "citation": "Meta. (2026, September). Meta’s Temple data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Metas-Temple-Data-Center.pdf"
+      },
+      {
+       "short": "Smith (2025). An inside look: Abilene data center opens doors for facility tour",
+       "citation": "Smith, T. (2025, September 24). An inside look: Abilene data center opens doors for facility tour. Yahoo News.",
+       "url": "https://www.yahoo.com/news/articles/inside-look-abilene-data-center-031405132.html"
+      },
+      {
+       "short": "Gates (2026). South Plains data centers could be the first test of new utility regulations",
+       "citation": "Gates, G. (2026, March 24). South Plains data centers could be the first test of new utility regulations. EverythingLubbock (KLBK/KAMC).",
+       "url": "https://www.everythinglubbock.com/news/latest/south-plains-data-centers-could-be-the-first-test-of-new-utility-regulations/"
+      },
+      {
+       "short": "Kaeding (2025). Microsoft data centers will use up to 8.4M gallons of water each year, records show",
+       "citation": "Kaeding, D. (2025, September 17). Microsoft data centers will use up to 8.4M gallons of water each year, records show. WPR.",
+       "url": "https://www.wpr.org/news/microsoft-data-centers-8-million-gallons-water-each-year"
+      },
+      {
+       "short": "Leahy (2026). Amazon details water and energy usage at New Carlisle data center",
+       "citation": "Leahy, K. (2026, October 28). Amazon details water and energy usage at New Carlisle data center. ABC57.",
+       "url": "https://abc57.com/news/amazon-details-water-and-energy-usage-at-new-carlisle-data-center"
+      },
+      {
+       "short": "Amazon (2026). Amazon data center overview: Madison County, Mississippi, p. 2",
+       "citation": "Amazon. (2026). Amazon data center overview: Madison County, Mississippi [Brochure]. Hosted by the City of Ridgeland.",
+       "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf"
+      }
+     ]
+    },
+    {
+     "id": "C010",
+     "where": "% of typical flow",
+     "claim": "Sites by peak % of typical flow: 1 at 1% or more, 12 at 0.1% to 1%, 19 at 0.01% to 0.1%, 29 under 0.01%",
+     "kind": "calculated",
+     "how": "Each site’s direct water ÷ its watershed’s median monthly flow, in the month when that share is highest",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
+       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+       "url": "https://doi.org/10.5066/P1CFYEHO"
+      },
+      {
+       "short": "U.S. Geological Survey (2020). Watershed Boundary Dataset, October 2020 version",
+       "citation": "U.S. Geological Survey. (2020). Watershed Boundary Dataset, October 2020 version [Data set]. ScienceBase.",
+       "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca"
+      }
+     ]
+    },
+    {
+     "id": "C012",
+     "where": "% of typical flow",
+     "claim": "Highest: 1.6% at Microsoft Goodyear (upper bound)",
+     "kind": "calculated",
+     "how": "0.58 million gal/day ÷ the typical June flow of its watershed. An upper bound, because it rests on water withdrawn",
+     "sources": [
+      {
+       "short": "Microsoft (2026). 2026 environmental sustainability report: Data fact sheet, Table 15, p. 25",
+       "citation": "Microsoft. (2026). 2026 environmental sustainability report: Data fact sheet.",
+       "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"
+      },
+      {
+       "short": "Microsoft (2026). Measuring energy and water efficiency for Microsoft datacenters",
+       "citation": "Microsoft. (2026, March 10). Measuring energy and water efficiency for Microsoft datacenters. Microsoft Datacenters.",
+       "url": "https://datacenters.microsoft.com/sustainability/efficiency/"
+      },
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "short": "Microsoft (2025). Microsoft datacenters in Arizona, p. 4",
+       "citation": "Microsoft. (2025). Microsoft datacenters in Arizona [Fact sheet].",
+       "url": "https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Arizona.pdf"
+      },
+      {
+       "short": "Arizona Technology Council (2023). Microsoft agrees to make data centers air cooled amid water infrastructure challenges in Goodyear",
+       "citation": "Arizona Technology Council. (2023, March 14). Microsoft agrees to make data centers air cooled amid water infrastructure challenges in Goodyear.",
+       "url": "https://www.aztechcouncil.org/microsoft-agrees-to-make-data-centers-air-cooled-amid-water-infrastructure-challenges-in-goodyear/"
+      },
+      {
+       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
+       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+       "url": "https://doi.org/10.5066/P1CFYEHO"
+      }
+     ]
+    },
+    {
+     "id": "C013",
+     "where": "Which data centers are included?",
+     "claim": "The map shows the 61 sites that Epoch estimates are operating as of December 2026; another 18 are planned or being built",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Epoch AI (2026). AI data centers documentation: Methodology",
+       "citation": "Epoch AI. (2026). AI data centers documentation: Methodology. Epoch AI (accessed December 14, 2026).",
+       "url": "https://epoch.ai/data/data-centers-documentation/methodology"
+      }
+     ]
+    },
+    {
+     "id": "C014",
+     "where": "Which data centers are included?",
+     "claim": "Not included: many smaller AI sites, data centers that don’t specialize in AI, and Alaska and Hawaii",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers documentation: Methodology",
+       "citation": "Epoch AI. (2026). AI data centers documentation: Methodology. Epoch AI (accessed December 14, 2026).",
+       "url": "https://epoch.ai/data/data-centers-documentation/methodology"
+      },
+      {
+       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
+       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+       "url": "https://doi.org/10.5066/P1CFYEHO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Controls",
+   "rows": [
+    {
+     "id": "C018",
+     "where": "Color the map ⓘ",
+     "claim": "Water stress is the USGS supply and use index (SUI), and flow is median monthly streamflow, both 2010–2020",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
+       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+       "url": "https://doi.org/10.5066/P1CFYEHO"
+      },
+      {
+       "short": "U.S. Geological Survey (2025). National Water Availability Assessment Data Companion: Surface water supply and use index",
+       "citation": "U.S. Geological Survey. (2025). National Water Availability Assessment Data Companion: Surface water supply and use index [Data set README].",
+       "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/sui/sui_iwa-assessment-outputs-conus-2025_README.html"
+      },
+      {
+       "short": "U.S. Geological Survey (2025). National Water Availability Assessment Data Companion: Streamflow",
+       "citation": "U.S. Geological Survey. (2025). National Water Availability Assessment Data Companion: Streamflow [Data set README].",
+       "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/strflow/strflow_iwa-assessment-outputs-conus-2025_README.html"
+      },
+      {
+       "short": "U.S. Geological Survey (2020). Watershed Boundary Dataset, October 2020 version",
+       "citation": "U.S. Geological Survey. (2020). Watershed Boundary Dataset, October 2020 version [Data set]. ScienceBase.",
+       "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca"
+      }
+     ]
+    },
+    {
+     "id": "C020",
+     "where": "Color the map",
+     "claim": "Indirect water is a yearly average, so its colors don’t change by month",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      }
+     ]
+    },
+    {
+     "id": "C022",
+     "where": "Simulate different cooling",
+     "claim": "Simulated cooling rates: all dry 0.2, all US average 0.36, all evaporative 2.8 L/kWh",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      }
+     ]
+    },
+    {
+     "id": "C023",
+     "where": "Simulate different cooling ⓘ",
+     "claim": "Actual cooling uses each site’s own figure from its operator, or our estimate for its cooling type",
+     "kind": "calculated",
+     "how": "Verified sites: the operator’s own figure. Other sites: IT power × 8,760 hours × 50% utilization × water rate ÷ 3.785",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      },
+      {
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
+       "url": "https://www.spacex.com/Mid-South"
+      }
+     ]
+    },
+    {
+     "id": "C026",
+     "where": "Simulate › All dry, totals",
+     "claim": "All dry: 8.5 direct, 76.8 total million gal/day",
+     "kind": "calculated",
+     "how": "Every site calculated at this one water rate. Indirect water stays at 68.3 million gal/day",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      },
+      {
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      }
+     ]
+    },
+    {
+     "id": "C027",
+     "where": "Simulate › All US average, totals",
+     "claim": "All US average: 15.3 direct, 83.6 total million gal/day",
+     "kind": "calculated",
+     "how": "Every site calculated at this one water rate. Indirect water stays at 68.3 million gal/day",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      },
+      {
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      }
+     ]
+    },
+    {
+     "id": "C028",
+     "where": "Simulate › All evaporative, totals",
+     "claim": "All evaporative: 118.9 direct, 187.2 total million gal/day",
+     "kind": "calculated",
+     "how": "Every site calculated at this one water rate. Indirect water stays at 68.3 million gal/day",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      },
+      {
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      }
+     ]
+    },
+    {
+     "id": "C029",
+     "where": "Simulate › Evaporative",
+     "claim": "All evaporative: 18 of 61 sites at 1% or more; highest 26.8% at CoreWeave Helios",
+     "kind": "calculated",
+     "how": "Direct water at 2.8 L/kWh ÷ each watershed’s typical flow, in its peak month",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
+       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+       "url": "https://doi.org/10.5066/P1CFYEHO"
+      }
+     ]
+    },
+    {
+     "id": "C030",
+     "where": "Simulate › ⓘ",
+     "claim": "Evaporative cooling uses about 14 times as much water as dry",
+     "kind": "calculated",
+     "how": "2.8 ÷ 0.2 L/kWh",
+     "sources": [
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Legend",
+   "rows": [
+    {
+     "id": "C036",
+     "where": "Water stress",
+     "claim": "Water stress runs from 0 (no shortage) to 1 (none left)",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "U.S. Geological Survey (2025). National Water Availability Assessment Data Companion: Surface water supply and use index",
+       "citation": "U.S. Geological Survey. (2025). National Water Availability Assessment Data Companion: Surface water supply and use index [Data set README].",
+       "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/sui/sui_iwa-assessment-outputs-conus-2025_README.html"
+      }
+     ]
+    },
+    {
+     "id": "C037",
+     "where": "Water stress ⓘ",
+     "claim": "Stress (SUI) = 1 − (streamflow − consumptive use) ÷ median streamflow; it rises with water used by crops, power plants and public water systems",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "U.S. Geological Survey (2025). National Water Availability Assessment Data Companion: Surface water supply and use index",
+       "citation": "U.S. Geological Survey. (2025). National Water Availability Assessment Data Companion: Surface water supply and use index [Data set README].",
+       "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/sui/sui_iwa-assessment-outputs-conus-2025_README.html"
+      },
+      {
+       "short": "U.S. Geological Survey (2025). National Water Availability Assessment Data Companion: Streamflow",
+       "citation": "U.S. Geological Survey. (2025). National Water Availability Assessment Data Companion: Streamflow [Data set README].",
+       "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/strflow/strflow_iwa-assessment-outputs-conus-2025_README.html"
+      }
+     ]
+    },
+    {
+     "id": "C040",
+     "where": "% of typical flow ⓘ",
+     "claim": "Across all sites, power plants use about 3.4 times as much water as the sites do",
+     "kind": "calculated",
+     "how": "68.3 ÷ 20.1 million gal/day",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      }
+     ]
+    },
+    {
+     "id": "C041",
+     "where": "% of typical flow ⓘ",
+     "claim": "The power plants can be in other watersheds",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Control areas",
+       "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Control areas [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
+       "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0"
+      },
+      {
+       "short": "Siddik et al. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use. Water Resources Research, 60(12), e2024WR038350.",
+       "url": "https://doi.org/10.1029/2024WR038350"
+      }
+     ]
+    },
+    {
+     "id": "C043",
+     "where": "Indirect water use per kWh ⓘ",
+     "claim": "How much water power plants use to supply each kilowatt-hour used in a region, including electricity brought in from other regions",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Siddik et al. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use. Water Resources Research, 60(12), e2024WR038350.",
+       "url": "https://doi.org/10.1029/2024WR038350"
+      },
+      {
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      }
+     ]
+    },
+    {
+     "id": "C044",
+     "where": "Indirect water use per kWh ⓘ",
+     "claim": "A watershed split between two grids gets the color of the one covering most of it",
+     "kind": "calculated",
+     "how": "Largest overlap between the watershed and the grid boundaries",
+     "sources": [
+      {
+       "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Control areas",
+       "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Control areas [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
+       "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0"
+      },
+      {
+       "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Electric retail service territories",
+       "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Electric retail service territories [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
+       "url": "https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cooling types",
+   "rows": [
+    {
+     "id": "C031",
+     "where": "Evaporative",
+     "claim": "Evaporative: cooling towers carry heat away by evaporating water, which uses that water up",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Masanet (2026). Estimating data center water use: Best practices and critical questions, p. 20",
+       "citation": "Masanet, E. (2026). Estimating data center water use: Best practices and critical questions. arXiv:2610.04735.",
+       "url": "https://arxiv.org/pdf/2610.04735"
+      },
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      }
+     ]
+    },
+    {
+     "id": "C032",
+     "where": "Dry",
+     "claim": "Dry: air-cooled chillers and dry coolers release heat to the outside air, using little water",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, pp. 1, 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      }
+     ]
+    },
+    {
+     "id": "C033",
+     "where": "Dry",
+     "claim": "Amazon’s sites use outside air most of the time and water on the hottest days",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Amazon (2026). Amazon data center overview: Madison County, Mississippi, p. 2",
+       "citation": "Amazon. (2026). Amazon data center overview: Madison County, Mississippi [Brochure]. Hosted by the City of Ridgeland.",
+       "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf"
+      },
+      {
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Indiana, pp. 1–2",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Indiana.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf"
+      },
+      {
+       "short": "Amazon (2020). Reducing water usage in AWS data centers",
+       "citation": "Amazon. (2020, August 11). Reducing water usage in AWS data centers. Amazon News.",
+       "url": "https://www.aboutamazon.com/news/aws/reducing-water-usage-in-aws-data-centers"
+      }
+     ]
+    },
+    {
+     "id": "C034",
+     "where": "Hybrid / US average / Not published",
+     "claim": "US average: the average water rate LBNL estimates across all US data centers",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      }
+     ]
+    },
+    {
+     "id": "C035",
+     "where": "How much it matters",
+     "claim": "Two example data centers of similar size (150 MW): 2.8 L/kWh with water-cooled chillers, 0.2 with liquid cooling and dry coolers",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hover boxes",
+   "rows": [
+    {
+     "id": "C049",
+     "where": "Watershed",
+     "claim": "Watershed: name, water stress and typical river flow for the month",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
+       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+       "url": "https://doi.org/10.5066/P1CFYEHO"
+      },
+      {
+       "short": "U.S. Geological Survey (2025). National Water Availability Assessment Data Companion: Surface water supply and use index",
+       "citation": "U.S. Geological Survey. (2025). National Water Availability Assessment Data Companion: Surface water supply and use index [Data set README].",
+       "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/sui/sui_iwa-assessment-outputs-conus-2025_README.html"
+      },
+      {
+       "short": "U.S. Geological Survey (2025). National Water Availability Assessment Data Companion: Streamflow",
+       "citation": "U.S. Geological Survey. (2025). National Water Availability Assessment Data Companion: Streamflow [Data set README].",
+       "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/strflow/strflow_iwa-assessment-outputs-conus-2025_README.html"
+      },
+      {
+       "short": "U.S. Geological Survey (2020). Watershed Boundary Dataset, October 2020 version",
+       "citation": "U.S. Geological Survey. (2020). Watershed Boundary Dataset, October 2020 version [Data set]. ScienceBase.",
+       "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca"
+      }
+     ]
+    },
+    {
+     "id": "C050",
+     "where": "Watershed › Indirect layer",
+     "claim": "Watershed: its grid, and the water used per kWh there",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      },
+      {
+       "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Control areas",
+       "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Control areas [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
+       "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0"
+      },
+      {
+       "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Electric retail service territories",
+       "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Electric retail service territories [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
+       "url": "https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0"
+      },
+      {
+       "short": "U.S. Energy Information Administration (n.d.). EIA-930 reference tables",
+       "citation": "U.S. Energy Information Administration. (n.d.). EIA-930 reference tables [Data set] (accessed December 14, 2026).",
+       "url": "https://www.eia.gov/electricity/930-content/EIA930_Reference_Tables.xlsx"
+      }
+     ]
+    },
+    {
+     "id": "C051",
+     "where": "Data center",
+     "claim": "Data center: power, cooling, direct and indirect water, and direct % of flow",
+     "kind": "calculated",
+     "how": "The same numbers as its side panel",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      }
+     ]
+    },
+    {
+     "id": "C052",
+     "where": "Hypothetical site / placing",
+     "claim": "Your own site: direct % of flow",
+     "kind": "calculated",
+     "how": "IT power × 8,760 hours × 50% utilization × water rate ÷ 3.785, ÷ the watershed’s typical flow",
+     "sources": [
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      },
+      {
+       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
+       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+       "url": "https://doi.org/10.5066/P1CFYEHO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Background map",
+   "rows": [
+    {
+     "id": "C047",
+     "where": "Map credits",
+     "claim": "Map credits: background map by Esri, data from Epoch AI and USGS",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Esri (2011). World Light Gray Base and World Light Gray Reference",
+       "citation": "Esri. (2011; updated February 17, 2026). World Light Gray Base and World Light Gray Reference [Map services]. Sources: Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS User Community.",
+       "url": "https://www.arcgis.com/home/item.html?id=ed712cb1db3e4bae9e85329040fb9a49"
+      },
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
+       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+       "url": "https://doi.org/10.5066/P1CFYEHO"
+      }
+     ]
+    },
+    {
+     "id": "C048",
+     "where": "Map",
+     "claim": "State borders and US outline",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "U.S. Census Bureau (2025). Cartographic boundary files, 2024: States, 1:20,000,000",
+       "citation": "U.S. Census Bureau. (2025). Cartographic boundary files, 2024: States, 1:20,000,000 [Data set].",
+       "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_20m.zip"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Site panel: numbers",
+   "rows": [
+    {
+     "id": "C053",
+     "where": "Header",
+     "claim": "Name, owner, IT power and planned power",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      }
+     ]
+    },
+    {
+     "id": "C054",
+     "where": "Header",
+     "claim": "City and state",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "U.S. Census Bureau (n.d.). Census Geocoder, Public_AR_Current benchmark",
+       "citation": "U.S. Census Bureau. (n.d.). Census Geocoder, Public_AR_Current benchmark [Web service] (accessed December 14, 2026).",
+       "url": "https://geocoding.geo.census.gov/geocoder/"
+      },
+      {
+       "short": "OpenStreetMap contributors (n.d.). Nominatim",
+       "citation": "OpenStreetMap contributors. (n.d.). Nominatim [Geocoding service]. Open Database License (accessed December 14, 2026).",
+       "url": "https://nominatim.openstreetmap.org/"
+      }
+     ]
+    },
+    {
+     "id": "C055",
+     "where": "Badge",
+     "claim": "Cooling type",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      }
+     ]
+    },
+    {
+     "id": "C056",
+     "where": "Badge",
+     "claim": "Verified: reported, or Verified: stated",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      },
+      {
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
+       "url": "https://www.spacex.com/Mid-South"
+      },
+      {
+       "short": "Guthrie (2025). Infinite scale: The architecture behind the Azure AI superfactory",
+       "citation": "Guthrie, S. (2025, November 12). Infinite scale: The architecture behind the Azure AI superfactory. Official Microsoft Blog.",
+       "url": "https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/"
+      },
+      {
+       "short": "Lake Mariner Data (n.d.). FAQ",
+       "citation": "Lake Mariner Data. (n.d.). FAQ (accessed December 14, 2026).",
+       "url": "https://www.lakemarinerdata.com/faq"
+      },
+      {
+       "short": "Meta (2026). Meta’s Cheyenne data center",
+       "citation": "Meta. (2026, September). Meta’s Cheyenne data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Cheyenne-Data-Center.pdf"
+      },
+      {
+       "short": "Meta (2026). Meta’s Aiken data center",
+       "citation": "Meta. (2026, September). Meta’s Aiken data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Aiken-Data-Center.pdf"
+      },
+      {
+       "short": "Meta (2026). Meta’s Rosemount data center",
+       "citation": "Meta. (2026, September). Meta’s Rosemount data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Rosemount-Data-Center.pdf"
+      },
+      {
+       "short": "Meta (2026). Meta’s Jeffersonville data center",
+       "citation": "Meta. (2026, September). Meta’s Jeffersonville data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Jeffersonville-Data-Center.pdf"
+      },
+      {
+       "short": "Meta (2026). Meta’s Temple data center",
+       "citation": "Meta. (2026, September). Meta’s Temple data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Metas-Temple-Data-Center.pdf"
+      },
+      {
+       "short": "Smith (2025). An inside look: Abilene data center opens doors for facility tour",
+       "citation": "Smith, T. (2025, September 24). An inside look: Abilene data center opens doors for facility tour. Yahoo News.",
+       "url": "https://www.yahoo.com/news/articles/inside-look-abilene-data-center-031405132.html"
+      },
+      {
+       "short": "Gates (2026). South Plains data centers could be the first test of new utility regulations",
+       "citation": "Gates, G. (2026, March 24). South Plains data centers could be the first test of new utility regulations. EverythingLubbock (KLBK/KAMC).",
+       "url": "https://www.everythinglubbock.com/news/latest/south-plains-data-centers-could-be-the-first-test-of-new-utility-regulations/"
+      },
+      {
+       "short": "Kaeding (2025). Microsoft data centers will use up to 8.4M gallons of water each year, records show",
+       "citation": "Kaeding, D. (2025, September 17). Microsoft data centers will use up to 8.4M gallons of water each year, records show. WPR.",
+       "url": "https://www.wpr.org/news/microsoft-data-centers-8-million-gallons-water-each-year"
+      },
+      {
+       "short": "Leahy (2026). Amazon details water and energy usage at New Carlisle data center",
+       "citation": "Leahy, K. (2026, October 28). Amazon details water and energy usage at New Carlisle data center. ABC57.",
+       "url": "https://abc57.com/news/amazon-details-water-and-energy-usage-at-new-carlisle-data-center"
+      },
+      {
+       "short": "Amazon (2026). Amazon data center overview: Madison County, Mississippi, p. 2",
+       "citation": "Amazon. (2026). Amazon data center overview: Madison County, Mississippi [Brochure]. Hosted by the City of Ridgeland.",
+       "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf"
+      }
+     ]
+    },
+    {
+     "id": "C057",
+     "where": "Water use › Direct",
+     "claim": "Direct water use",
+     "kind": "calculated",
+     "how": "Verified sites: the operator’s own figure. Other sites: IT power × 8,760 hours × 50% utilization × water rate ÷ 3.785",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      },
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      },
+      {
+       "short": "Meta (2026). 2026 sustainability report: Reporting on fiscal year 2025, pp. 40, 76, 83",
+       "citation": "Meta. (2026). 2026 sustainability report: Reporting on fiscal year 2025.",
+       "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/"
+      },
+      {
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Indiana, pp. 1–2",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Indiana.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf"
+      },
+      {
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Ohio, p. 1",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Ohio.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-ohio.pdf"
+      },
+      {
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
+       "url": "https://www.spacex.com/Mid-South"
+      },
+      {
+       "short": "Microsoft (2026). 2026 environmental sustainability report: Data fact sheet, Table 15, p. 25",
+       "citation": "Microsoft. (2026). 2026 environmental sustainability report: Data fact sheet.",
+       "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"
+      }
+     ]
+    },
+    {
+     "id": "C058",
+     "where": "Water use › Direct › Likely high ⓘ",
+     "claim": "Likely high: every dry-cooling rate we have from operators’ reports is lower than the 0.2 L/kWh used here",
+     "kind": "calculated",
+     "how": "Operators’ rates for dry sites run from 0.05 to 0.19 L/kWh",
+     "sources": [
+      {
+       "short": "Meta (2026). 2026 sustainability report: Reporting on fiscal year 2025, pp. 40, 76, 83",
+       "citation": "Meta. (2026). 2026 sustainability report: Reporting on fiscal year 2025.",
+       "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/"
+      },
+      {
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Indiana, pp. 1–2",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Indiana.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf"
+      },
+      {
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Ohio, p. 1",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Ohio.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-ohio.pdf"
+      },
+      {
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      }
+     ]
+    },
+    {
+     "id": "C059",
+     "where": "Water use › Direct › Likely high ⓘ",
+     "claim": "The lowest of those is 0.05 L/kWh (Google Storey County, NV, 2025)",
+     "kind": "calculated",
+     "how": "6.7 million gallons of reported water ÷ our estimate of its 2025 electricity",
+     "sources": [
+      {
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      },
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      }
+     ]
+    },
+    {
+     "id": "C060",
+     "where": "Water use › Indirect",
+     "claim": "Indirect water use",
+     "kind": "calculated",
+     "how": "IT power × 8,760 hours × 50% utilization × PUE 1.4 × the grid’s water factor ÷ 3.785",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      },
+      {
+       "short": "Siddik et al. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use. Water Resources Research, 60(12), e2024WR038350.",
+       "url": "https://doi.org/10.1029/2024WR038350"
+      },
+      {
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      },
+      {
+       "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Control areas",
+       "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Control areas [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
+       "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0"
+      },
+      {
+       "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Electric retail service territories",
+       "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Electric retail service territories [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
+       "url": "https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0"
+      }
+     ]
+    },
+    {
+     "id": "C061",
+     "where": "Water use › Indirect › grid",
+     "claim": "Which grid supplies the site",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Control areas",
+       "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Control areas [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
+       "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0"
+      },
+      {
+       "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Electric retail service territories",
+       "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Electric retail service territories [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
+       "url": "https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0"
+      },
+      {
+       "short": "U.S. Energy Information Administration (n.d.). EIA-930 reference tables",
+       "citation": "U.S. Energy Information Administration. (n.d.). EIA-930 reference tables [Data set] (accessed December 14, 2026).",
+       "url": "https://www.eia.gov/electricity/930-content/EIA930_Reference_Tables.xlsx"
+      },
+      {
+       "short": "Arizona Public Service (2022). Runway 230kV",
+       "citation": "Arizona Public Service. (2022, June 14). Runway 230kV.",
+       "url": "https://aps.com/runway"
+      },
+      {
+       "short": "Corio (2024). Our work to build a more sustainable future in Arizona",
+       "citation": "Corio, A. P. (2024, March 14). Our work to build a more sustainable future in Arizona. Google.",
+       "url": "https://blog.google/outreach-initiatives/sustainability/google-carbon-free-data-center-arizona"
+      },
+      {
+       "short": "Galaxy (2026). Galaxy secures ERCOT approval to double power capacity at Helios data center campus",
+       "citation": "Galaxy. (2026, January). Galaxy secures ERCOT approval to double power capacity at Helios data center campus [Press release].",
+       "url": "https://www.galaxy.com/newsroom/secures-ercot-approval-at-helios-data-center"
+      },
+      {
+       "short": "Miller (2019). Stream Data Centers plans massive Phoenix campus",
+       "citation": "Miller, R. (2019, February 15). Stream Data Centers plans massive Phoenix campus. Data Center Frontier.",
+       "url": "https://www.datacenterfrontier.com/cloud/article/11429759/stream-data-centers-plans-massive-phoenix-campus"
+      },
+      {
+       "short": "Montana-Dakota Utilities Co (2023). Electric service agreement with APLD ELN-02 LLC (Case No",
+       "citation": "Montana-Dakota Utilities Co. (2023, September 6). Electric service agreement with APLD ELN-02 LLC (Case No. PU-23-322). North Dakota Public Service Commission.",
+       "url": "https://www.psc.nd.gov/webdocs/case/23-0322/001-010.pdf"
+      },
+      {
+       "short": "Oliver (2018). New data center will be large electricity customer for Dalton Utilities",
+       "citation": "Oliver, C. (2018, November 30). New data center will be large electricity customer for Dalton Utilities. Dalton Daily Citizen.",
+       "url": "https://daltoncitizen.com/2018/11/30/new-data-center-will-be-large-electricity-customer-for-dalton-utilities-2"
+      },
+      {
+       "short": "Johnson (2025). Meta, Silicon Ranch partner on solar farm for South Carolina data center",
+       "citation": "Johnson, L. (2025, August 22). Meta, Silicon Ranch partner on solar farm for South Carolina data center. Utility Dive.",
+       "url": "https://www.utilitydive.com/news/meta-silicon-ranch-partner-south-carolina-solar-farm-aiken-data-center/758112/"
+      }
+     ]
+    },
+    {
+     "id": "C062",
+     "where": "Water use › people",
+     "claim": "About how many people use that much water at home",
+     "kind": "calculated",
+     "how": "Gallons per day ÷ 82 gallons per person per day, rounded to two significant digits",
+     "sources": [
+      {
+       "short": "U.S. Environmental Protection Agency (2026). Statistics and facts",
+       "citation": "U.S. Environmental Protection Agency. (2026, March 11). Statistics and facts. WaterSense.",
+       "url": "https://www.epa.gov/watersense/statistics-and-facts"
+      },
+      {
+       "short": "Dieter et al. (2018). Estimated use of water in the United States in 2015 (Circular 1441)",
+       "citation": "Dieter, C. A., Maupin, M. A., Caldwell, R. R., Harris, M. A., Ivahnenko, T. I., Lovelace, J. K., Barber, N. L., & Linsey, K. S. (2018). Estimated use of water in the United States in 2015 (Circular 1441). U.S. Geological Survey.",
+       "url": "https://doi.org/10.3133/cir1441"
+      }
+     ]
+    },
+    {
+     "id": "C063",
+     "where": "% of typical flow",
+     "claim": "Direct water use as a % of typical flow, by month, and its peak month",
+     "kind": "calculated",
+     "how": "Direct water in the month ÷ the watershed’s median flow that month. Assumes the same water use every month",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
+       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+       "url": "https://doi.org/10.5066/P1CFYEHO"
+      },
+      {
+       "short": "U.S. Geological Survey (2020). Watershed Boundary Dataset, October 2020 version",
+       "citation": "U.S. Geological Survey. (2020). Watershed Boundary Dataset, October 2020 version [Data set]. ScienceBase.",
+       "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca"
+      }
+     ]
+    },
+    {
+     "id": "C064",
+     "where": "% of typical flow ⓘ",
+     "claim": "“1 gallon of every …” that normally flow out of the watershed",
+     "kind": "calculated",
+     "how": "100 ÷ the peak % of flow, rounded to two significant digits",
+     "sources": [
+      {
+       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
+       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+       "url": "https://doi.org/10.5066/P1CFYEHO"
+      }
+     ]
+    },
+    {
+     "id": "C065",
+     "where": "% of typical flow ⓘ",
+     "claim": "The water may come from a utility or wells",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Han et al. (2026). Small bottle, big pipe: Quantifying and addressing the impact of data centers on public water systems, p. 7",
+       "citation": "Han, Y., Li, P., Wierman, A., & Ren, S. (2026). Small bottle, big pipe: Quantifying and addressing the impact of data centers on public water systems. arXiv:2603.02705.",
+       "url": "https://arxiv.org/abs/2603.02705"
+      }
+     ]
+    },
+    {
+     "id": "C066",
+     "where": "Direct water’s effect on stress",
+     "claim": "Water stress with this site’s direct water added",
+     "kind": "calculated",
+     "how": "Typical stress + direct water ÷ median flow, up to 1",
+     "sources": [
+      {
+       "short": "U.S. Geological Survey (2025). National Water Availability Assessment Data Companion: Surface water supply and use index",
+       "citation": "U.S. Geological Survey. (2025). National Water Availability Assessment Data Companion: Surface water supply and use index [Data set README].",
+       "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/sui/sui_iwa-assessment-outputs-conus-2025_README.html"
+      },
+      {
+       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
+       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+       "url": "https://doi.org/10.5066/P1CFYEHO"
+      }
+     ]
+    },
+    {
+     "id": "C067",
+     "where": "Where its electricity comes from",
+     "claim": "Electricity and water by power source, 2022",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      },
+      {
+       "short": "Siddik et al. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use. Water Resources Research, 60(12), e2024WR038350.",
+       "url": "https://doi.org/10.1029/2024WR038350"
+      }
+     ]
+    },
+    {
+     "id": "C068",
+     "where": "Where its electricity comes from ⓘ",
+     "claim": "Indirect water doesn’t account for a site’s own generators or power contracts",
+     "kind": "calculated",
+     "how": "A limit of using each grid’s average",
+     "sources": [
+      {
+       "short": "Siddik et al. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Spatially and temporally detailed water and carbon footprints of U.S. electricity generation and use. Water Resources Research, 60(12), e2024WR038350.",
+       "url": "https://doi.org/10.1029/2024WR038350"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Site panel: evidence and sources",
+   "rows": [
+    {
+     "id": "C069",
+     "where": "Water number",
+     "claim": "Google sites: water consumed in 2025",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      }
+     ]
+    },
+    {
+     "id": "C070",
+     "where": "Water number › Colossus 1",
+     "claim": "Colossus 1: about 820,000 gallons a day",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
+       "url": "https://www.spacex.com/Mid-South"
+      }
+     ]
+    },
+    {
+     "id": "C072",
+     "where": "Statements",
+     "claim": "Quoted statements about water use (14 sites on the map)",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
+       "url": "https://www.spacex.com/Mid-South"
+      },
+      {
+       "short": "Guthrie (2025). Infinite scale: The architecture behind the Azure AI superfactory",
+       "citation": "Guthrie, S. (2025, November 12). Infinite scale: The architecture behind the Azure AI superfactory. Official Microsoft Blog.",
+       "url": "https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/"
+      },
+      {
+       "short": "Lake Mariner Data (n.d.). FAQ",
+       "citation": "Lake Mariner Data. (n.d.). FAQ (accessed December 14, 2026).",
+       "url": "https://www.lakemarinerdata.com/faq"
+      },
+      {
+       "short": "Meta (2026). Meta’s Cheyenne data center",
+       "citation": "Meta. (2026, September). Meta’s Cheyenne data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Cheyenne-Data-Center.pdf"
+      },
+      {
+       "short": "Meta (2026). Meta’s Aiken data center",
+       "citation": "Meta. (2026, September). Meta’s Aiken data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Aiken-Data-Center.pdf"
+      },
+      {
+       "short": "Meta (2026). Meta’s Rosemount data center",
+       "citation": "Meta. (2026, September). Meta’s Rosemount data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Rosemount-Data-Center.pdf"
+      },
+      {
+       "short": "Meta (2026). Meta’s Jeffersonville data center",
+       "citation": "Meta. (2026, September). Meta’s Jeffersonville data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Jeffersonville-Data-Center.pdf"
+      },
+      {
+       "short": "Meta (2026). Meta’s Temple data center",
+       "citation": "Meta. (2026, September). Meta’s Temple data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Metas-Temple-Data-Center.pdf"
+      },
+      {
+       "short": "Smith (2025). An inside look: Abilene data center opens doors for facility tour",
+       "citation": "Smith, T. (2025, September 24). An inside look: Abilene data center opens doors for facility tour. Yahoo News.",
+       "url": "https://www.yahoo.com/news/articles/inside-look-abilene-data-center-031405132.html"
+      },
+      {
+       "short": "Gates (2026). South Plains data centers could be the first test of new utility regulations",
+       "citation": "Gates, G. (2026, March 24). South Plains data centers could be the first test of new utility regulations. EverythingLubbock (KLBK/KAMC).",
+       "url": "https://www.everythinglubbock.com/news/latest/south-plains-data-centers-could-be-the-first-test-of-new-utility-regulations/"
+      },
+      {
+       "short": "Kaeding (2025). Microsoft data centers will use up to 8.4M gallons of water each year, records show",
+       "citation": "Kaeding, D. (2025, September 17). Microsoft data centers will use up to 8.4M gallons of water each year, records show. WPR.",
+       "url": "https://www.wpr.org/news/microsoft-data-centers-8-million-gallons-water-each-year"
+      },
+      {
+       "short": "Leahy (2026). Amazon details water and energy usage at New Carlisle data center",
+       "citation": "Leahy, K. (2026, October 28). Amazon details water and energy usage at New Carlisle data center. ABC57.",
+       "url": "https://abc57.com/news/amazon-details-water-and-energy-usage-at-new-carlisle-data-center"
+      },
+      {
+       "short": "Amazon (2026). Amazon data center overview: Madison County, Mississippi, p. 2",
+       "citation": "Amazon. (2026). Amazon data center overview: Madison County, Mississippi [Brochure]. Hosted by the City of Ridgeland.",
+       "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf"
+      }
+     ]
+    },
+    {
+     "id": "C073",
+     "where": "Colossus 2 note",
+     "claim": "Colossus 2: an outside analyst reports about 135 cooling units that can use water on hot days",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Bontigui (2026). From tokens to burgers: A water footprint face-off",
+       "citation": "Bontigui, N. (2026, January 15). From tokens to burgers: A water footprint face-off. SemiAnalysis.",
+       "url": "https://newsletter.semianalysis.com/p/from-tokens-to-burgers-a-water-footprint"
+      }
+     ]
+    },
+    {
+     "id": "C074",
+     "where": "Pre-AI note",
+     "claim": "Water used before the first AI building, as a share of 2025: Columbus 6%, Lancaster 6%, New Albany 15%, Papillion 9%",
+     "kind": "calculated",
+     "how": "Reported water in the year before ÷ reported water in 2025",
+     "sources": [
+      {
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      },
+      {
+       "short": "Google (2024). 2024 environmental report, p. 79",
+       "citation": "Google. (2024). 2024 environmental report.",
+       "url": "https://www.gstatic.com/gumdrop/sustainability/google-2024-environmental-report.pdf"
+      },
+      {
+       "short": "Google (2023). 2023 environmental report, p. 95",
+       "citation": "Google. (2023). 2023 environmental report.",
+       "url": "https://www.gstatic.com/gumdrop/sustainability/google-2023-environmental-report.pdf"
+      },
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      }
+     ]
+    },
+    {
+     "id": "C075",
+     "where": "Unused report",
+     "claim": "Operator reports we found but don’t use, with the reason (14 sites)",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      },
+      {
+       "short": "Meta (2026). 2026 sustainability report: Reporting on fiscal year 2025, pp. 40, 76, 83",
+       "citation": "Meta. (2026). 2026 sustainability report: Reporting on fiscal year 2025.",
+       "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/"
+      },
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      }
+     ]
+    },
+    {
+     "id": "C076",
+     "where": "Rate source",
+     "claim": "Google sites without their own figure: 2.05 L/kWh",
+     "kind": "calculated",
+     "how": "Water reported at 7 other Google sites with cooling towers ÷ our estimate of their electricity, 2025",
+     "sources": [
+      {
+       "short": "Google (2026). 2026 environmental report, p. 97",
+       "citation": "Google. (2026). 2026 environmental report.",
+       "url": "https://sustainability.google/reports/google-2026-environmental-report/"
+      },
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      }
+     ]
+    },
+    {
+     "id": "C077",
+     "where": "Rate source",
+     "claim": "Meta’s average, 0.14 L/kWh; Amazon’s averages, 0.06 (Ohio) and 0.08 (North America)",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Meta (2026). 2026 sustainability report: Reporting on fiscal year 2025, pp. 40, 76, 83",
+       "citation": "Meta. (2026). 2026 sustainability report: Reporting on fiscal year 2025.",
+       "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/"
+      },
+      {
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Ohio, p. 1",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Ohio.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-ohio.pdf"
+      },
+      {
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Indiana, pp. 1–2",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Indiana.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf"
+      }
+     ]
+    },
+    {
+     "id": "C078",
+     "where": "Rate source › Goodyear",
+     "claim": "Microsoft Goodyear: 1.19 L/kWh for Buildings 1–3, 0.2 for Building 4, together 0.90",
+     "kind": "calculated",
+     "how": "981 million liters ÷ 954 million kWh × PUE 1.16 = 1.19, then weighted by power. We split the power of Buildings 3 and 4 evenly",
+     "sources": [
+      {
+       "short": "Microsoft (2026). 2026 environmental sustainability report: Data fact sheet, Table 15, p. 25",
+       "citation": "Microsoft. (2026). 2026 environmental sustainability report: Data fact sheet.",
+       "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"
+      },
+      {
+       "short": "Microsoft (2026). Measuring energy and water efficiency for Microsoft datacenters",
+       "citation": "Microsoft. (2026, March 10). Measuring energy and water efficiency for Microsoft datacenters. Microsoft Datacenters.",
+       "url": "https://datacenters.microsoft.com/sustainability/efficiency/"
+      },
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Microsoft (2025). Microsoft datacenters in Arizona, p. 4",
+       "citation": "Microsoft. (2025). Microsoft datacenters in Arizona [Fact sheet].",
+       "url": "https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Arizona.pdf"
+      },
+      {
+       "short": "Arizona Technology Council (2023). Microsoft agrees to make data centers air cooled amid water infrastructure challenges in Goodyear",
+       "citation": "Arizona Technology Council. (2023, March 14). Microsoft agrees to make data centers air cooled amid water infrastructure challenges in Goodyear.",
+       "url": "https://www.aztechcouncil.org/microsoft-agrees-to-make-data-centers-air-cooled-amid-water-infrastructure-challenges-in-goodyear/"
+      }
+     ]
+    },
+    {
+     "id": "C079",
+     "where": "Rate source › Goodyear",
+     "claim": "Microsoft Goodyear is an upper bound: it rests on a regional withdrawal rate, and consumption is lower",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Microsoft (2026). 2026 environmental sustainability report: Data fact sheet, Table 8, p. 7; Table 15, p. 25",
+       "citation": "Microsoft. (2026). 2026 environmental sustainability report: Data fact sheet.",
+       "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf"
+      }
+     ]
+    },
+    {
+     "id": "C080",
+     "where": "Rate source › QTS Richmond 1",
+     "claim": "QTS Richmond 1: 0.71 L/kWh",
+     "kind": "calculated",
+     "how": "Building 1 (47 MW) at 2.8 and the rest (191 MW) at 0.2, weighted by power",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "short": "QTS Data Centers (2026). How QTS data centers use closed-loop cooling to eliminate ongoing water use",
+       "citation": "QTS Data Centers. (2026, August 27). How QTS data centers use closed-loop cooling to eliminate ongoing water use.",
+       "url": "https://q.com/resources/how-qts-data-centers-use-closed-loop-cooling-to-eliminate-ongoing-water-use/"
+      }
+     ]
+    },
+    {
+     "id": "C082",
+     "where": "Where is it?",
+     "claim": "Address and watershed",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "U.S. Census Bureau (n.d.). Census Geocoder, Public_AR_Current benchmark",
+       "citation": "U.S. Census Bureau. (n.d.). Census Geocoder, Public_AR_Current benchmark [Web service] (accessed December 14, 2026).",
+       "url": "https://geocoding.geo.census.gov/geocoder/"
+      },
+      {
+       "short": "OpenStreetMap contributors (n.d.). Nominatim",
+       "citation": "OpenStreetMap contributors. (n.d.). Nominatim [Geocoding service]. Open Database License (accessed December 14, 2026).",
+       "url": "https://nominatim.openstreetmap.org/"
+      },
+      {
+       "short": "U.S. Geological Survey (2020). Watershed Boundary Dataset, October 2020 version",
+       "citation": "U.S. Geological Survey. (2020). Watershed Boundary Dataset, October 2020 version [Data set]. ScienceBase.",
+       "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca"
+      },
+      {
+       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
+       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+       "url": "https://doi.org/10.5066/P1CFYEHO"
+      }
+     ]
+    },
+    {
+     "id": "C083",
+     "where": "Technical details",
+     "claim": "Water rate (WUE), 50% utilization and watershed code",
+     "kind": "calculated",
+     "how": "The inputs to the direct water calculation",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      },
+      {
+       "short": "U.S. Geological Survey (2020). Watershed Boundary Dataset, October 2020 version",
+       "citation": "U.S. Geological Survey. (2020). Watershed Boundary Dataset, October 2020 version [Data set]. ScienceBase.",
+       "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca"
+      }
+     ]
+    },
+    {
+     "id": "C084",
+     "where": "Cooling type › New Carlisle",
+     "claim": "Anthropic-Amazon New Carlisle: no cooling water from October to March, and only a few hours on an average day from April to September",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Amazon Web Services (2026). Sustainability fact sheet: Indiana, pp. 1–2",
+       "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Indiana.",
+       "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf"
+      }
+     ]
+    },
+    {
+     "id": "C085",
+     "where": "Cooling type › Madison, Ridgeland",
+     "claim": "Amazon Madison and Ridgeland: outside air about 91% of the year, water-based cooling less than 9%",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Amazon (2026). Amazon data center overview: Madison County, Mississippi, p. 2",
+       "citation": "Amazon. (2026). Amazon data center overview: Madison County, Mississippi [Brochure]. Hosted by the City of Ridgeland.",
+       "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf"
+      }
+     ]
+    },
+    {
+     "id": "C086",
+     "where": "Cooling type › AWS New Albany, Berwick",
+     "claim": "AWS New Albany and Berwick: outside air where possible, evaporative cooling in peak summer (company-wide)",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Amazon (2020). Reducing water usage in AWS data centers",
+       "citation": "Amazon. (2020, August 11). Reducing water usage in AWS data centers. Amazon News.",
+       "url": "https://www.aboutamazon.com/news/aws/reducing-water-usage-in-aws-data-centers"
+      }
+     ]
+    },
+    {
+     "id": "C087",
+     "where": "Cooling type › Meta Prometheus",
+     "claim": "Meta Prometheus: closed-loop liquid cooling and air-assisted liquid cooling",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Meta (2026). Inside Prometheus: Meta’s journey to a gigawatt-scale supercluster",
+       "citation": "Meta. (2026, October 19). Inside Prometheus: Meta’s journey to a gigawatt-scale supercluster. Engineering at Meta.",
+       "url": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/"
+      }
+     ]
+    },
+    {
+     "id": "C088",
+     "where": "Cooling type › Meta Cheyenne",
+     "claim": "Meta Cheyenne: zero operational water; the mayor says no evaporative cooling for new data centers",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Meta (2026). Meta’s Cheyenne data center",
+       "citation": "Meta. (2026, September). Meta’s Cheyenne data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Cheyenne-Data-Center.pdf"
+      },
+      {
+       "short": "Jean (2026). As data centers boom, Wyomingites want to know where the water’s coming from",
+       "citation": "Jean, R. (2026, May 8). As data centers boom, Wyomingites want to know where the water’s coming from. Cowboy State Daily.",
+       "url": "https://cowboystatedaily.com/2026/05/08/as-data-centers-boom-wyomingites-want-to-know-where-the-waters-coming-from/"
+      }
+     ]
+    },
+    {
+     "id": "C089",
+     "where": "Cooling type › Meta Aiken",
+     "claim": "Meta Aiken: zero operational water, with dry coolers",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Meta (2026). Meta’s Aiken data center",
+       "citation": "Meta. (2026, September). Meta’s Aiken data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Aiken-Data-Center.pdf"
+      },
+      {
+       "short": "Citizen Portal (2026). Meta says Aiken data center will use closed-loop cooling, create construction jobs and report operational metrics",
+       "citation": "Citizen Portal. (2026, March 30). Meta says Aiken data center will use closed-loop cooling, create construction jobs and report operational metrics.",
+       "url": "https://citizenportal.ai/articles/7719757/South-Carolina/2026-Legislative-Meetings/Meta-says-Aiken-data-center-will-use-closed-loop-cooling-create-construction-jobs-and-report-operational-metrics"
+      }
+     ]
+    },
+    {
+     "id": "C090",
+     "where": "Cooling type › Meta Los Lunas",
+     "claim": "Meta Los Lunas: evaporative cooling in summer at Meta’s data centers, and a water-saving pilot here",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Meta (2022). Public water reporting: Expanding the operating envelope",
+       "citation": "Meta. (2022). Public water reporting: Expanding the operating envelope [Case study].",
+       "url": "https://sustainability.atmeta.com/wp-content/uploads/2022/02/Public-Water-Reporting_Expanding-the-Operating-Envelope.pdf"
+      },
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      }
+     ]
+    },
+    {
+     "id": "C091",
+     "where": "Cooling type › Meta Sarpy",
+     "claim": "Meta Sarpy: a combination of evaporative and closed-loop cooling",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Yoganathan (2026). Nebraska wants data centers to come clean about water usage",
+       "citation": "Yoganathan, A. (2026, July 15). Nebraska wants data centers to come clean about water usage. Grist.",
+       "url": "https://grist.org/climate-energy/nebraska-wants-data-centers-to-come-clean-about-water-usage/"
+      }
+     ]
+    },
+    {
+     "id": "C092",
+     "where": "Cooling type › QTS Richmond 2, 3, Hillsboro 2",
+     "claim": "QTS Richmond 2, Richmond 3 and Hillsboro 2: closed-loop cooling, QTS’s standard since 2019",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "QTS Data Centers (2026). How QTS data centers use closed-loop cooling to eliminate ongoing water use",
+       "citation": "QTS Data Centers. (2026, August 27). How QTS data centers use closed-loop cooling to eliminate ongoing water use.",
+       "url": "https://q.com/resources/how-qts-data-centers-use-closed-loop-cooling-to-eliminate-ongoing-water-use/"
+      },
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      }
+     ]
+    },
+    {
+     "id": "C093",
+     "where": "Cooling type › QTS Richmond 1",
+     "claim": "QTS Richmond 1: cooling towers in use at Building 1, removed at Building 2",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "QTS Data Centers (2026). How QTS data centers use closed-loop cooling to eliminate ongoing water use",
+       "citation": "QTS Data Centers. (2026, August 27). How QTS data centers use closed-loop cooling to eliminate ongoing water use.",
+       "url": "https://q.com/resources/how-qts-data-centers-use-closed-loop-cooling-to-eliminate-ongoing-water-use/"
+      },
+      {
+       "short": "Miller (2017). Thinking hyperscale: QTS positions Richmond as cloud campus",
+       "citation": "Miller, R. (2017, May 10). Thinking hyperscale: QTS positions Richmond as cloud campus. Data Center Frontier.",
+       "url": "https://www.datacenterfrontier.com/cloud/article/11430780/thinking-hyperscale-qts-positions-richmond-as-cloud-campus"
+      }
+     ]
+    },
+    {
+     "id": "C094",
+     "where": "Cooling type › Colossus 1",
+     "claim": "Colossus 1: a hybrid system; air-cooled chillers removed and cooling towers added in 2025–26",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
+       "url": "https://www.spacex.com/Mid-South"
+      },
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Hardiman (2025). What a year’s worth of xAI power bills tell us",
+       "citation": "Hardiman, S. (2025, December 29). What a year’s worth of xAI power bills tell us. Daily Memphian.",
+       "url": "https://dailymemphian.com/article/58474/analyzing-xai-mlgw-bills"
+      }
+     ]
+    },
+    {
+     "id": "C095",
+     "where": "Cooling type › Colossus 2",
+     "claim": "Colossus 2: closed-loop cooling and only domestic water; air-cooled chillers and dry coolers",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "SpaceX (2026). Memphis, TN / Southaven, MS. Read September 2026",
+       "citation": "SpaceX. (2026). Memphis, TN / Southaven, MS. Read September 2026.",
+       "url": "https://www.spacex.com/Mid-South"
+      },
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      }
+     ]
+    },
+    {
+     "id": "C096",
+     "where": "Cooling type › CoreWeave Chester",
+     "claim": "CoreWeave Chester: cooling tower fans running at Building 2; county maximums of 0.626 and 0.840 million gal/day",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Chesterfield County, Virginia (2026). Data centers",
+       "citation": "Chesterfield County, Virginia. (2026). Data centers. Live page offline on December 14, 2026; archived copy from November 20, 2026.",
+       "url": "https://www.chesterfield.gov/datacenters"
+      }
+     ]
+    },
+    {
+     "id": "C098",
+     "where": "Cooling type › Stargate Abilene",
+     "claim": "OpenAI Stargate Abilene: closed-loop cooling rather than evaporative cooling towers",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "OpenAI (2026). Building the compute infrastructure for the Intelligence Age",
+       "citation": "OpenAI. (2026, April 29). Building the compute infrastructure for the Intelligence Age.",
+       "url": "https://openai.com/index/building-the-compute-infrastructure-for-the-intelligence-age/"
+      },
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      }
+     ]
+    },
+    {
+     "id": "C099",
+     "where": "Cooling type › Microsoft Goodyear",
+     "claim": "Microsoft Goodyear: direct evaporative cooling for less than 40% of the year at existing buildings; air cooling required from the fourth building on",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Microsoft (2025). Microsoft datacenters in Arizona, p. 4",
+       "citation": "Microsoft. (2025). Microsoft datacenters in Arizona [Fact sheet].",
+       "url": "https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Arizona.pdf"
+      },
+      {
+       "short": "Arizona Technology Council (2023). Microsoft agrees to make data centers air cooled amid water infrastructure challenges in Goodyear",
+       "citation": "Arizona Technology Council. (2023, March 14). Microsoft agrees to make data centers air cooled amid water infrastructure challenges in Goodyear.",
+       "url": "https://www.aztechcouncil.org/microsoft-agrees-to-make-data-centers-air-cooled-amid-water-infrastructure-challenges-in-goodyear/"
+      },
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      }
+     ]
+    },
+    {
+     "id": "C100",
+     "where": "Cooling type › all other sites",
+     "claim": "All other sites: cooling equipment seen by Epoch AI",
+     "kind": "sourced",
+     "sources": [
+      {
+       "short": "Epoch AI (2026). AI data centers",
+       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
+       "url": "https://epoch.ai/data/ai-data-centers"
+      },
+      {
+       "short": "Epoch AI (2026). AI data centers documentation: Methodology",
+       "citation": "Epoch AI. (2026). AI data centers documentation: Methodology. Epoch AI (accessed December 14, 2026).",
+       "url": "https://epoch.ai/data/data-centers-documentation/methodology"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Your own site",
+   "rows": [
+    {
+     "id": "C101",
+     "where": "Water use, % of flow, stress",
+     "claim": "Your own site: water use, % of flow and stress",
+     "kind": "calculated",
+     "how": "The same formulas, with the size and cooling you pick",
+     "sources": [
+      {
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      },
+      {
+       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
+       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
+       "url": "https://doi.org/10.71468/P1WC7Q"
+      },
+      {
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      },
+      {
+       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
+       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+       "url": "https://doi.org/10.5066/P1CFYEHO"
+      },
+      {
+       "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Control areas",
+       "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Control areas [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
+       "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

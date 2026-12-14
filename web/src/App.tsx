@@ -13,6 +13,8 @@ import { DropPanel, EmptyPanel, SitePanel } from './components/Panels';
 import Findings from './components/Findings';
 import { SHOW_FINDINGS } from './config';
 import Cases from './components/Cases';
+import Methods from './components/Methods';
+import Overview from './components/Overview';
 import About from './components/About';
 
 export default function App() {
@@ -71,7 +73,7 @@ function Loaded({ ds, state, update }: { ds: Dataset; state: AppState; update: (
     <div className="app">
       <nav className="nav">
         <span className="brand">Data Center Water Map</span>
-        {(['map', 'findings', 'cases', 'about'] as const).filter(v => v !== 'findings' || SHOW_FINDINGS).map(v => <a key={v} className={`tab${state.view === v ? ' on' : ''}`} onClick={() => update({ view: v })}>{v === 'map' ? 'Map' : v === 'findings' ? 'Findings' : v === 'cases' ? 'Case studies' : 'Project info'}</a>)}
+        {(['overview', 'map', 'findings', 'cases', 'methods', 'about'] as const).filter(v => v !== 'findings' || SHOW_FINDINGS).map(v => <a key={v} className={`tab${state.view === v ? ' on' : ''}`} onClick={() => update({ view: v })}>{v === 'overview' ? 'Overview' : v === 'map' ? 'Map' : v === 'findings' ? 'Findings' : v === 'cases' ? 'Case studies' : v === 'methods' ? 'Methods and sources' : 'About'}</a>)}
         <span className="spacer" />
         <span className="small muted credit">EEPS 0830 · Brown University · Justin Dang and Joohyun Cha</span>
       </nav>
@@ -100,7 +102,9 @@ function Loaded({ ds, state, update }: { ds: Dataset; state: AppState; update: (
         )}
         {SHOW_FINDINGS && state.view === 'findings' && <Findings ds={ds} fig={state.fig} />}
         {state.view === 'cases' && <Cases ds={ds} onOpen={openSite} />}
-        {state.view === 'about' && <About ds={ds} />}
+        {state.view === 'overview' && <Overview />}
+        {state.view === 'methods' && <Methods ds={ds} onOpen={openSite} />}
+        {state.view === 'about' && <About />}
       </div>
     </div>
   );

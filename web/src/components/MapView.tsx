@@ -32,7 +32,7 @@ export default function MapView(props: Props) {
     <MapContainer center={[38.3, -96.5]} zoom={4.5} zoomSnap={0.25} minZoom={3} maxZoom={12} preferCanvas style={{ height: '100%' }} attributionControl zoomControl={false}>
       <FitUS />
       <ZoomControl position="topright" />
-      <TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}" className="leaflet-base-tiles" attribution='Map &copy; Esri, HERE, Garmin, OpenStreetMap contributors' maxNativeZoom={16} />
+      <TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}" className="leaflet-base-tiles" attribution='Map: Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS User Community' maxNativeZoom={16} />
       <Watersheds {...props} />
       <StateBorders lines={props.ds.stateBorders} />
       <TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}" pane="shadowPane" maxNativeZoom={16} />
@@ -47,7 +47,7 @@ export default function MapView(props: Props) {
 function FitUS() {
   const map = useMap();
   useEffect(() => {
-    map.attributionControl?.setPrefix(false); // just the credits; every source is listed on Project info
+    map.attributionControl?.setPrefix(false); // just the credits; every source is listed on Methods and sources
     let fitting = false, moved = false;
     const onMove = () => { if (!fitting) moved = true; };
     const fit = () => {

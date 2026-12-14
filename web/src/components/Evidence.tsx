@@ -4,14 +4,8 @@ import type { AppState } from '../state/url';
 import type { WaterResult } from '../model/water';
 import { galYr, fmtNum } from '../util/format';
 import { Info } from './Info';
+import { AWS_NA, AWS_OHIO, EPOCH, EPRI, GOODYEAR_CITY, GOOGLE, LBNL, META, MS_ARIZONA, MS_FACTS } from '../content/links';
 
-const GOOGLE = 'https://sustainability.google/reports/google-2026-environmental-report/';
-const META = 'https://sustainability.atmeta.com/asset/2026-sustainability-report/';
-const AWS_OHIO = 'https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-ohio.pdf';
-const AWS_NA = 'https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-indiana.pdf';
-const EPRI = 'https://restservice.epri.com/publicdownload/000000003002033251/0/Product';
-const LBNL = 'https://doi.org/10.71468/P1WC7Q';
-const EPOCH = 'https://epoch.ai/data/ai-data-centers';
 
 const LEVEL: Record<number, string> = { 1: 'The operator’s own figure, reported or stated', 2: 'Rate from the operator’s own reports', 3: 'Published rate for this kind of cooling', 4: 'US average rate' };
 
@@ -19,9 +13,6 @@ const Src = ({ href, children = 'Source' }: { href: string; children?: ReactNode
 
 const reporter = (url: string | null) => (url?.includes('google') ? 'Google' : url?.includes('meta') ? 'Meta' : url?.includes('spacex') ? 'SpaceX' : 'The operator');
 
-const MS_FACTS = 'https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf';
-const MS_ARIZONA = 'https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Arizona.pdf';
-const GOODYEAR_CITY = 'https://www.aztechcouncil.org/microsoft-agrees-to-make-data-centers-air-cooled-amid-water-infrastructure-challenges-in-goodyear/';
 
 /** An operator's (or official's) own words, where the water number rests on a statement rather than a reported figure. */
 function Statement({ p }: { p: Site['p'] }): ReactNode {

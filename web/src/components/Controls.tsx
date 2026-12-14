@@ -44,7 +44,7 @@ export default function Controls({ ds, state, shown, update }: { ds: Dataset; st
       </div>
       <div className="card">
         <h3>Simulate different cooling <Info about="simulating cooling">
-          <b>Actual cooling</b> uses what each site really has: its operator’s reported water use, or our estimate for its cooling type. The others are simulations that recalculate every site as if it were cooled the same way.
+          <b>Actual cooling</b> uses what each site really has: its operator’s own figure (reported or stated), or our estimate for its cooling type. The others are simulations that recalculate every site as if it were cooled the same way.
           <CoolingTypes types={['Evaporative', 'Dry', 'US average']} constants={ds.constants} />
         </Info></h3>
         <Choice label="Simulate different cooling" options={SCENARIOS} value={state.cooling} onChange={cooling => update({ cooling })} columns={2} />

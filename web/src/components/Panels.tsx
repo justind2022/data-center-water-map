@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { Dataset, Site, WatershedProps } from '../data/types';
 import type { AppState, Drop } from '../state/url';
 import { MONTHS, peak, DRY_LOW_MEASURED_L_PER_KWH, isUpperBound, shownCooling, waterFor, type Cooling, type WaterResult } from '../model/water';
-import { DROP_RATE, indirectTimesDirect, shareCounts } from '../model/analysis';
+import { DROP_RATE, indirectTimesDirect, shareCounts, totals } from '../model/analysis';
 import { SHARE_LABEL, directOnlyNote } from '../content/labels';
 import { galYr, mgd, mgdParts, oneIn, GAL_PER_PERSON_DAY, mw as fmw, pct, sui as fsui, fmtNum, people, galMonth, timesFlow } from '../util/format';
 import { ShareBars, SuiLines, ShapeBars } from './charts';
@@ -130,7 +130,7 @@ export function SitePanel({ site, r, ds, state, onClose, onZoom }: { site: Site;
             <How>We use {r.wue} L/kWh, EPRI’s example for liquid cooling with dry coolers. The lowest we calculate from an operator’s report is {DRY_LOW_MEASURED_L_PER_KWH} (Google Storey County, NV, 2025: reported water ÷ our estimate of its electricity). At that rate this site would use {mgd(r.directGalYr * DRY_LOW_MEASURED_L_PER_KWH / r.wue)} million gal/day, {pct(pk.value * DRY_LOW_MEASURED_L_PER_KWH / r.wue)} of typical flow at its peak.</How></Info></p>}
       </WaterUse>
       <FlowShare r={r} month={m} note={directOnlyNote(indirectTimesDirect(ds))} upperBound={withdrawalRate} />
-      {r.seasonalShape && <><h3>Seasonal model: relative monthly water use</h3><ShapeBars shape={r.seasonalShape} /><div className="hint">Annual total unchanged; months redistributed by local climate (see Project info).</div></>}
+      {r.seasonalShape && <><h3>Seasonal model: relative monthly water use</h3><ShapeBars shape={r.seasonalShape} /><div className="hint">Annual total unchanged; months redistributed by local climate (see Methods and sources).</div></>}
       <Fold title="Direct water’s effect on stress"><StressDetail r={r} ws={ws} month={m} /></Fold>
       <Fold title="Where its electricity comes from">
         <p>{INDIRECT_LEAD} <span className="nowrap">regional grid. <Info about="indirect water use">{indirectHow(ds, ds.gridMix.grids[p.ba].l_per_kwh)}</Info></span></p>
@@ -187,8 +187,7 @@ export function DropPanel({ drop, r, ws, ds, state, drops, onChange, onRemove, o
 /** Nothing selected: the totals for the sites on the map, in the site panel's layout. Follows the current scenario and filters. */
 export function EmptyPanel({ ds, cooling, sites, results, label, onOpen }: { ds: Dataset; cooling: Cooling; sites: Site[]; results: Map<string, WaterResult>; label: string; onOpen: (id: string) => void }) {
   const total = ds.sites.filter(s => s.p.mw_current > 0).length;
-  const sum = (k: 'directGalYr' | 'indirectGalYr') => sites.reduce((a, s) => a + results.get(s.p.id)![k], 0);
-  const direct = sum('directGalYr'), indirect = sum('indirectGalYr');
+  const { direct, indirect } = totals(sites, results);
   const verified = sites.filter(s => results.get(s.p.id)!.basis === 'reported'); const stated = verified.filter(s => s.p.verified_kind === 'statement').length;
   // the same sites under the best estimate, so a "what if" shows how far it moves the total
   const best = sites.reduce((a, s) => a + waterFor(s, { cooling: 'default', power: 'current', year: 2026, seasonal: false }, ds).directGalYr, 0);

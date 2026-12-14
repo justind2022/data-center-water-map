@@ -38,9 +38,9 @@ export function indirectTimesDirect(ds: Dataset): number {
   return r.reduce((a, x) => a + x.indirectGalYr, 0) / r.reduce((a, x) => a + x.directGalYr, 0);
 }
 
-/** Totals for a set of sites (used by the unused SummaryBar component). */
+/** Totals for a set of sites: the overview panel's numbers. nAbove counts sites at or above thresh (used by the unused SummaryBar). */
 export interface Totals { direct: number; indirect: number; mw: number; n: number; nOperating: number; nAbove: number }
-export function totals(sites: Site[], results: Map<string, WaterResult>, thresh: number): Totals {
+export function totals(sites: Site[], results: Map<string, WaterResult>, thresh = 0): Totals {
   const t: Totals = { direct: 0, indirect: 0, mw: 0, n: 0, nOperating: 0, nAbove: 0 };
   for (const s of sites) {
     const r = results.get(s.p.id)!;
