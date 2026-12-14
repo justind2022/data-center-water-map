@@ -9,12 +9,12 @@ export interface AppState {
   view: View; month: number; cooling: Cooling;
   layer: 'sui' | 'impact' | 'grid'; site: string | null; drops: Drop[]; sel: string | null;
   label: 'all' | 'Evaporative' | 'Dry' | 'Hybrid'; verified: boolean;
-  present: boolean; panel: boolean; play: boolean; dropMode: boolean; dropMw: number; dropCool: DropCool; fig: string | null;
+  panel: boolean; play: boolean; dropMode: boolean; dropMw: number; dropCool: DropCool; fig: string | null;
 }
 export const DEFAULTS: AppState = {
   view: 'map', month: 7, cooling: 'default',
   layer: 'sui', site: null, drops: [], sel: null, label: 'all', verified: false,
-  present: false, panel: true, play: false, dropMode: false, dropMw: 500, dropCool: 'evap', fig: null,
+  panel: true, play: false, dropMode: false, dropMw: 500, dropCool: 'evap', fig: null,
 };
 
 function parse(): AppState {
@@ -27,7 +27,7 @@ function parse(): AppState {
   s.cooling = str('cooling', s.cooling, ['default', 'dry', 'avg', 'evap']); // the all-modeled view lives on Findings only
   s.layer = str('layer', s.layer, ['sui', 'impact', 'grid']); s.site = q.get('site');
   s.label = str('label', s.label, ['all', 'Evaporative', 'Dry', 'Hybrid']); s.verified = q.get('verified') === '1';
-  s.present = q.get('present') === '1'; s.panel = q.get('panel') !== '0'; s.play = q.get('play') === '1';
+  s.panel = q.get('panel') !== '0'; s.play = q.get('play') === '1';
   s.dropMw = num('dropMw', s.dropMw); s.dropCool = str('dropCool', s.dropCool, ['dry', 'avg', 'evap']);
   const d = q.get('drops');
   if (d) s.drops = d.split('|').map(t => { const [lat, lon, mw, cool] = t.split(':'); return { lat: +lat, lon: +lon, mw: +mw, cool: (['dry', 'avg', 'evap'].includes(cool) ? cool : 'evap') as DropCool }; })
@@ -42,7 +42,7 @@ function serialize(s: AppState): string {
   set('view', s.view, DEFAULTS.view); set('month', s.month + 1, DEFAULTS.month + 1); set('cooling', s.cooling, DEFAULTS.cooling);
 
   set('layer', s.layer, DEFAULTS.layer); set('site', s.site, null); set('label', s.label, DEFAULTS.label); set('verified', s.verified ? '1' : '', '');
-  set('present', s.present ? '1' : '', ''); set('panel', s.panel ? '' : '0', ''); set('dropMw', s.dropMw, DEFAULTS.dropMw); set('dropCool', s.dropCool, DEFAULTS.dropCool);
+  set('panel', s.panel ? '' : '0', ''); set('dropMw', s.dropMw, DEFAULTS.dropMw); set('dropCool', s.dropCool, DEFAULTS.dropCool);
   set('sel', s.sel, null); set('fig', s.fig, null);
   if (s.drops.length) q.set('drops', s.drops.map(d => `${d.lat.toFixed(4)}:${d.lon.toFixed(4)}:${d.mw}:${d.cool}`).join('|'));
   const str = q.toString();

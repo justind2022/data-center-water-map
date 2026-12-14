@@ -14,6 +14,8 @@ export function stressColor(v: number | null | undefined): string {
 export const SITING_RAMP = ['#f3f0fd', '#ddd5f8', '#c0b2f1', '#a08ce8', '#7f66dc', '#6046c4', '#43309a'];
 /** Siting layer: peak share of flow, log-spaced bins (% of typical monthly flow). */
 export const SITING_BINS = [0.01, 0.03, 0.1, 0.3, 1, 3];
+/** The three round breaks of that scale, largest first: the overview counts sites in the ranges between them. */
+export const SHARE_THRESHOLDS = [SITING_BINS[4], SITING_BINS[2], SITING_BINS[0]];
 export function sitingColor(v: number | undefined): string {
   if (v == null) return '#e6e6e6';
   let i = 0; while (i < SITING_BINS.length && v >= SITING_BINS[i]) i++;
@@ -31,13 +33,12 @@ export const waterRadius = (galPerYear: number) => Math.max(MIN_DOT_PX, PX_AT_1_
 /**
  * Grid layer: water used at power plants per kWh (L/kWh, excluding reservoirs). Breaks are natural breaks (Jenks, 5
  * classes) of the 43 grid factors on the map, rounded to one decimal inside the gap between classes.
- * Its own single hue (rose), light to dark, so it never reads as the stress or share-of-flow scale. Design choice.
+ * Its own single hue (muted mauve), light to dark, so it never reads as the stress or share-of-flow scale. Design choice.
  */
 export const GRID_BREAKS = [0.4, 0.8, 1.2, 1.8];
-export const GRID_RAMP = ['#fbe9f0', '#f1b9d0', '#dd7ba6', '#b53f78', '#741345'];
+export const GRID_RAMP = ['#f6ecf0', '#e2c5d0', '#c597aa', '#9a607a', '#5f2f47'];
 export const gridClass = (lPerKwh: number) => GRID_BREAKS.filter(b => lPerKwh >= b).length;
 export const gridColor = (lPerKwh: number | null | undefined) => (lPerKwh == null ? '#e6e6e6' : GRID_RAMP[gridClass(lPerKwh)]);
 
-/** Fuel groups in the grid-mix bars, in bar order. Neighbours pass the colour-blindness check; values are also in the table. */
-export const FUEL_COLOR: Record<string, string> = { nuclear: '#6a4ce2', coal: '#ec4647', gas: '#f2a600', hydro: '#257de0', 'wind+solar': '#00b894', other: '#9c9c9c' };
+/** Power sources in the indirect water chart. */
 export const FUEL_LABEL: Record<string, string> = { nuclear: 'Nuclear', coal: 'Coal', gas: 'Gas', hydro: 'Hydro', 'wind+solar': 'Wind + solar', other: 'Other' };

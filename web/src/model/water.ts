@@ -14,7 +14,7 @@ import { shapeFor, type SeasonalKind } from './seasonal';
 export const DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const HOURS_PER_YEAR = 8760;
-/** Lowest operator-verified rate at a dry-cooled site (Google Storey County, NV, 2025: 0.048 L/kWh). Used only for the sensitivity line on Tier-3 dry sites. */
+/** Lowest rate from metered, operator-reported water at a dry-cooled site (Google Storey County, NV, 2025: 0.048 L/kWh). Used only for the sensitivity line on Tier-3 dry sites. */
 export const DRY_LOW_MEASURED_L_PER_KWH = 0.05;
 
 export type Cooling = 'default' | 'evidenced' | 'dry' | 'avg' | 'evap';
@@ -23,7 +23,7 @@ export interface Scenario { cooling: Cooling; power: PowerMode; year: number; se
 export const DEFAULT_SCENARIO: Scenario = { cooling: 'default', power: 'current', year: 2026, seasonal: false };
 
 export const COOLING_LABELS: Record<Cooling, string> = {
-  default: 'Best estimate (reported water where available)',
+  default: 'Best estimate (operator’s figure where available)',
   evidenced: 'Best estimate, modeled for every site',
   dry: 'What if every site were dry-cooled (0.2 L/kWh)',
   avg: 'What if every site used the US average (0.36 L/kWh)',
@@ -31,7 +31,7 @@ export const COOLING_LABELS: Record<Cooling, string> = {
 };
 /** One-line explanation shown under the cooling dropdown. */
 export const COOLING_HINTS: Record<Cooling, string> = {
-  default: 'Operator-reported water at the 10 verified sites; everywhere else, estimated from each site’s power and cooling type.',
+  default: 'The operator’s own figure, reported or stated, at verified sites; everywhere else, estimated from each site’s power and cooling type.',
   evidenced: 'Every site estimated the same way (power × its cooling type’s water rate), so sites compare like for like.',
   dry: 'Every site cooled with closed-loop or dry coolers, which use little water. The low end.',
   avg: 'Every site at the average rate of US data centers in 2023 (LBNL).',
@@ -42,6 +42,9 @@ export const COOLING_HINTS: Record<Cooling, string> = {
 export function shownCooling(site: Site, cooling: Cooling): string {
   return cooling === 'dry' ? 'Dry' : cooling === 'evap' ? 'Evaporative' : cooling === 'avg' ? 'US average' : site.p.cooling_label;
 }
+
+/** Goodyear's rate rests on Microsoft's regional withdrawal, so its number is an upper bound wherever its own cooling is shown. */
+export const isUpperBound = (site: Site, cooling: Cooling) => site.p.id === 'microsoft_goodyear' && (cooling === 'default' || cooling === 'evidenced');
 
 /** Water that sets a dot's size: this view's water, or for a site not yet built, its water at planned power at this view's rate. */
 export function dotWaterGalYr(site: Site, r: WaterResult, c: Constants): number {

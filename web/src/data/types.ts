@@ -19,6 +19,11 @@ export interface SiteProps {
   water_basis: 'reported' | 'estimated'; shown_gal_yr: number; pct_flow_shown: Monthly | null;
   reported_gal_yr: number | null; reported_year: number | null; reported_location: string | null;
   reported_scope: string | null; reported_source: string | null; pct_flow_reported: Monthly | null;
+  verified_kind: 'reported' | 'statement' | null; // the operator's own figure: metered/reported, or stated/projected
+  statement_kind: 'statement' | 'projected' | null; statement_year: number | null; statement_by: string | null; statement_quote: string | null;
+  statement_url: string | null; statement_scope: string | null; statement_note: string | null; statement_note_url: string | null; statement_gal_yr: number | null;
+  pre_ai_year: number | null; pre_ai_mgal: number | null; pre_ai_share: number | null; pre_ai_source: string | null; pre_ai_source_url: string | null; // campus water before Epoch's first AI building
+  cooling_evidence: string | null; cooling_sources: string[] | null; // better evidence than Epoch’s class, where we have it
 }
 export interface Site { p: SiteProps; lon: number; lat: number }
 
@@ -51,4 +56,5 @@ export interface Dataset {
   sites: Site[]; siteById: Map<string, Site>;
   watersheds: WatershedCollection; wsByHuc8: Map<string, WatershedProps>;
   constants: Constants; yearly: YearlyPower; climate: Climate | null; gridMix: GridMix;
+  stateBorders: GeoJSON.FeatureCollection | null; // drawing only (US Census Bureau 2024)
 }

@@ -14,15 +14,17 @@ const indirectMgd = (sc: Scenario) => ds.sites.reduce((a, s) => a + waterFor(s, 
 const sc = (o: Partial<Scenario>): Scenario => ({ ...DEFAULT_SCENARIO, ...o });
 
 describe('methods-doc results table (million gal/day)', () => {
-  it('default view: reported for 10 verified sites + estimates = 22.4', () => expect(totalMgd(sc({}))).toBeCloseTo(22.4, 0));
-  it('verified sites alone = 7.4', () => {
+  it('default view: operator’s figure at 25 verified sites + estimates = 20.1', () => expect(totalMgd(sc({}))).toBeCloseTo(20.1, 1));
+  it('verified sites alone = 7.5 (7.4 reported at 10 sites, 0.2 stated at 15)', () => {
     const v = ds.sites.filter(s => s.p.verified);
-    expect(v.length).toBe(10);
-    expect(v.reduce((a, s) => a + waterFor(s, sc({}), ds).directGalYr, 0) / 365 / 1e6).toBeCloseTo(7.4, 0);
+    expect(v.length).toBe(25);
+    expect(v.filter(s => s.p.verified_kind === 'statement').length).toBe(15);
+    expect(v.filter(s => s.p.verified_kind === 'statement').every(s => s.p.statement_quote && s.p.statement_url)).toBe(true);
+    expect(v.reduce((a, s) => a + waterFor(s, sc({}), ds).directGalYr, 0) / 365 / 1e6).toBeCloseTo(7.54, 1);
   });
-  it('each site’s own cooling, estimated: 26.5 current / 52.8 planned', () => {
-    expect(totalMgd(sc({ cooling: 'evidenced' }))).toBeCloseTo(26.5, 0);
-    expect(totalMgd(sc({ cooling: 'evidenced', power: 'planned' }))).toBeCloseTo(52.8, 0);
+  it('each site’s own cooling, modeled: 24.2 current / 48.2 planned', () => {
+    expect(totalMgd(sc({ cooling: 'evidenced' }))).toBeCloseTo(24.2, 1);
+    expect(totalMgd(sc({ cooling: 'evidenced', power: 'planned' }))).toBeCloseTo(48.2, 1);
   });
   it('all dry: 8.5 / 21.9', () => {
     expect(totalMgd(sc({ cooling: 'dry' }))).toBeCloseTo(8.5, 0);
@@ -90,11 +92,14 @@ describe('per-site shares reproduce the processed file and the methods doc', () 
       s.p.pct_flow_current.forEach((v, m) => { if (v != null) expect(r.pct[m]).toBeCloseTo(v, 3); });
     }
   });
-  it('largest peak shares: Helios 1.9% Aug, Abilene 1.7% Nov', () => {
+  it('peak shares: Goodyear 1.6% Jun (the largest), Helios 0.57% Aug, Colossus 2 zero', () => {
     const r1 = peak(waterFor(ds.siteById.get('coreweave_helios')!, sc({}), ds).pct);
-    const r2 = peak(waterFor(ds.siteById.get('openai_stargate_abilene')!, sc({}), ds).pct);
-    expect(r1.value).toBeCloseTo(1.9, 1); expect(r1.month).toBe(7);
-    expect(r2.value).toBeCloseTo(1.7, 1); expect(r2.month).toBe(10);
+    const r2 = peak(waterFor(ds.siteById.get('microsoft_goodyear')!, sc({}), ds).pct);
+    const all = ds.sites.filter(s => s.p.mw_current > 0).map(s => peak(waterFor(s, sc({}), ds).pct).value);
+    expect(Math.max(...all)).toBe(r2.value);
+    expect(waterFor(ds.siteById.get('colossus_2')!, sc({}), ds).directGalYr).toBe(0);
+    expect(r1.value).toBeCloseTo(0.57, 2); expect(r1.month).toBe(7);
+    expect(r2.value).toBeCloseTo(1.6, 1); expect(r2.month).toBe(5);
   });
   it('year slider totals match yearly_power.json', () => {
     ds.yearly.years.forEach((y, k) => {

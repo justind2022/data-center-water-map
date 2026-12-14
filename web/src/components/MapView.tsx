@@ -1,4 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
+import { cityState } from '../util/place';
+import { peakText } from '../util/peak';
+import { tipHtml, type TipRow } from '../util/tip';
 import { MapContainer, TileLayer, ZoomControl, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -9,7 +12,7 @@ import type { WatershedImpact } from '../model/analysis';
 import { MONTHS, peak, shownCooling, dotWaterGalYr } from '../model/water';
 import { galMonth, pct, sui as fsui, fmtNum, mgd } from '../util/format';
 
-import { LABEL_COLOR, gridColor, stressColor, sitingColor, waterRadius } from '../model/colors';
+import { LABEL_COLOR, SITING_RAMP, gridColor, stressColor, sitingColor, waterRadius } from '../model/colors';
 
 interface Props {
   ds: Dataset; state: AppState; results: Map<string, WaterResult>; shown: Set<string>;
@@ -21,14 +24,17 @@ interface Props {
 
 /** Lower 48 (display extent only). */
 const US_BOUNDS: L.LatLngBoundsExpression = [[24.4, -124.9], [49.5, -66.9]];
+/** Southern and eastern edge of the lower 48 (approximate), to check the country against the legend. */
+const US_COAST: [number, number][] = [[25.9, -97.2], [28, -97], [29.3, -94.8], [29, -89.2], [30.2, -85.8], [27.8, -82.8], [25.1, -81.1], [24.5, -81.8], [25.3, -80.2], [27, -80], [30.5, -81.4], [32, -80.8], [33.8, -78], [35.2, -75.5], [37, -75.9], [40.5, -74], [41.3, -70]];
 
 export default function MapView(props: Props) {
   return (
     <MapContainer center={[38.3, -96.5]} zoom={4.5} zoomSnap={0.25} minZoom={3} maxZoom={12} preferCanvas style={{ height: '100%' }} attributionControl zoomControl={false}>
       <FitUS />
-      <ZoomControl position="bottomright" />
-      <TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}" attribution='Basemap: Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors' maxNativeZoom={16} />
+      <ZoomControl position="topright" />
+      <TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}" className="leaflet-base-tiles" attribution='Map &copy; Esri, HERE, Garmin, OpenStreetMap contributors' maxNativeZoom={16} />
       <Watersheds {...props} />
+      <StateBorders lines={props.ds.stateBorders} />
       <TileLayer url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}" pane="shadowPane" maxNativeZoom={16} />
       <SiteMarkers {...props} />
       <DropMarkers {...props} />
@@ -41,6 +47,7 @@ export default function MapView(props: Props) {
 function FitUS() {
   const map = useMap();
   useEffect(() => {
+    map.attributionControl?.setPrefix(false); // just the credits; every source is listed on Project info
     let fitting = false, moved = false;
     const onMove = () => { if (!fitting) moved = true; };
     const fit = () => {
@@ -52,9 +59,13 @@ function FitUS() {
         const floating = (sel: string) => { const o = el.closest('.map-view')?.querySelector(sel); return o && getComputedStyle(o).position === 'absolute' ? o.getBoundingClientRect() : null; };
         const left = floating('.controls'), right = floating('.panel'), bottom = floating('.legend');
         const credit = map.attributionControl?.getContainer()?.offsetHeight ?? 0;
-        map.fitBounds(US_BOUNDS, { animate: false,
+        const fitAbove = (below: number) => map.fitBounds(US_BOUNDS, { animate: false,
           paddingTopLeft: [6 + (left ? left.right - box.left : 0), 6],
-          paddingBottomRight: [6 + (right ? box.right - right.left : 0), 6 + (bottom ? box.bottom - bottom.top : credit)] });
+          paddingBottomRight: [6 + (right ? box.right - right.left : 0), 6 + below] });
+        // Use as much of the map's height as possible: only lift the country as far as it takes to keep its coast off the legend.
+        const full = bottom ? box.bottom - bottom.top : credit;
+        const hits = () => !!bottom && US_COAST.some(c => { const p = map.latLngToContainerPoint(c); return p.x > bottom.left - box.left - 12 && p.y > bottom.top - box.top - 12; });
+        for (let below = credit; ; below += 20) { fitAbove(Math.min(below, full)); if (below >= full || !hits()) break; }
       }
       fitting = false;
     };
@@ -63,6 +74,18 @@ function FitUS() {
     const ro = new ResizeObserver(fit); ro.observe(map.getContainer());
     return () => { ro.disconnect(); map.off('zoomstart dragstart', onMove); };
   }, [map]);
+  return null;
+}
+
+/** State borders and the US outline over the watershed colors and under the circles: same canvas, drawn in that order. A pale edge keeps the line visible on dark colors. */
+function StateBorders({ lines }: { lines: GeoJSON.FeatureCollection | null }) {
+  const map = useMap();
+  useEffect(() => {
+    if (!lines) return;
+    const g = L.layerGroup([{ color: '#ffffff', extra: 1.4, opacity: 0.45 }, { color: '#6b6b6b', extra: 0, opacity: 0.7 }]
+      .map(({ color, extra, opacity }) => L.geoJSON(lines, { style: f => ({ color, opacity, fill: false, weight: (f?.properties.kind === 'country' ? 1.2 : 0.9) + extra }), interactive: false, pane: 'overlayPane' }))).addTo(map);
+    return () => { g.remove(); };
+  }, [map, lines]);
   return null;
 }
 
@@ -82,7 +105,7 @@ function Watersheds({ ds, state, impact, preview, onDrop }: Props) {
     if (s.layer === 'impact') {
       const v = s.impact?.get(p.huc8)?.pct[s.month];
       // watersheds with no data center stay nearly blank, so the few that have one stand out
-      return v == null ? { color: '#ffffff', weight: 0.6, fillColor: '#ffffff', fillOpacity: 0.35, opacity: 0.9 } : { color: '#ffffff', weight: 0.6, fillColor: sitingColor(v), fillOpacity: 0.85, opacity: 0.9 };
+      return v == null ? { color: '#ffffff', weight: 0.6, fillColor: '#ffffff', fillOpacity: 0.35, opacity: 0.9 } : { color: SITING_RAMP[6], weight: 1.4, fillColor: sitingColor(v), fillOpacity: 0.95, opacity: 1 }; // outlined: many are small and sit under a circle
     }
     if (s.layer === 'grid') return { color: '#ffffff', weight: 0.6, fillColor: gridColor(p.ba_factor_l_per_kwh), fillOpacity: 0.85, opacity: 0.9 };
     return { color: '#ffffff', weight: 0.6, fillColor: stressColor(p.sui[s.month]), fillOpacity: 0.78, opacity: 0.9 };
@@ -91,7 +114,7 @@ function Watersheds({ ds, state, impact, preview, onDrop }: Props) {
   useEffect(() => {
     const gj = L.geoJSON(ds.watersheds as GeoJSON.FeatureCollection, {
       style, pane: 'overlayPane',
-      attribution: 'Data: Epoch AI (CC BY 4.0) · USGS NWAA water years 2010–2020 · USGS WBD · EPRI 2025 · LBNL 2024 · operator reports',
+      attribution: 'Data: Epoch AI (CC BY 4.0), USGS',
       onEachFeature: (f, layer) => {
         const p = (f as WatershedFeature).properties;
         layer.on({
@@ -99,17 +122,27 @@ function Watersheds({ ds, state, impact, preview, onDrop }: Props) {
             const s = stRef.current; const m = s.month;
             const im = s.impact?.get(p.huc8);
             const pv = s.preview?.get(p.huc8)?.[m];
-            const extra = s.preview ? `<br>A ${fmtNum(s.dropMw)} MW ${s.dropCool === 'evap' ? 'evaporative' : s.dropCool === 'dry' ? 'dry-cooled' : 'US-average'} site here would use <b>${pct(pv)}</b> of typical ${MONTHS[m]} flow` : s.layer === 'grid' ? `<br>Grid: <b>${p.ba_name}</b><br>Indirect water (power plants): <b>${p.ba_factor_l_per_kwh.toFixed(2)} L/kWh</b>` : s.layer !== 'impact' ? '' : im ? `<br>Data centers here (${im.n}) use <b>${pct(im.pct[m])}</b> of typical ${MONTHS[m]} flow` : '<br>No data center shown in this watershed';
-            l.bindTooltip(`<b>${p.outlet_name}</b> <span style="color:#666">HUC8 ${p.huc8}</span><br>${MONTHS[m]} stress index: <b>${fsui(p.sui[m])}</b><br>Typical ${MONTHS[m]} flow: ${p.median_flow_gal[m] ? galMonth(p.median_flow_gal[m] as number) : 'n/a'}<br>Upstream area: ${fmtNum(p.upstream_km2)} km²${extra}`, { sticky: true, className: 'ws' }).openTooltip(); },
-          mouseout: e => { const l = e.target as L.Path; l.setStyle({ weight: 0.6, color: '#ffffff' }); l.closeTooltip(); },
+            const coolWord = s.dropCool === 'evap' ? 'evaporative' : s.dropCool === 'dry' ? 'dry-cooled' : 'US-average';
+            const rows: TipRow[] = [
+              { label: `Water stress, ${MONTHS[m]}`, value: `${fsui(p.sui[m])} of 1`, color: s.preview || s.layer !== 'sui' ? undefined : stressColor(p.sui[m]) },
+              { label: `Typical flow, ${MONTHS[m]}`, value: p.median_flow_gal[m] ? galMonth(p.median_flow_gal[m] as number) : 'n/a' },
+            ];
+            if (s.preview) rows.push({ label: `Direct % of flow, ${MONTHS[m]}`, value: pct(pv), color: pv == null ? undefined : sitingColor(pv) });
+            else if (s.layer === 'grid') rows.push({ label: 'Indirect water', value: `${p.ba_factor_l_per_kwh.toFixed(2)} L per kWh`, color: gridColor(p.ba_factor_l_per_kwh) });
+            else if (s.layer === 'impact' && im) rows.push({ label: `Direct % of flow, ${MONTHS[m]}`, value: pct(im.pct[m]), color: sitingColor(im.pct[m] ?? undefined) });
+            const foot = s.preview ? `For a ${fmtNum(s.dropMw)} MW ${coolWord} site. Click to place it.` : s.layer === 'grid' ? `Grid: ${p.ba_name}` : s.layer !== 'impact' ? undefined : im ? `${im.n} data center${im.n === 1 ? '' : 's'} here` : 'No data center here';
+            l.bindTooltip(tipHtml({ title: p.outlet_name, sub: 'Watershed', rows, foot }), { sticky: true, opacity: 1, className: 'ws', direction: (e as L.LeafletMouseEvent).containerPoint.x + 315 > map.getSize().x ? 'left' : 'right' }).openTooltip(); },
+          mouseout: e => { const l = e.target as L.Path; gj.resetStyle(l); l.closeTooltip(); },
         });
       },
     }).addTo(map);
     layerRef.current = gj;
+    gj.bringToBack(); // always under the borders and circles, even if this layer is re-added after them
     return () => { gj.remove(); };
   }, [map, ds, style]);
 
-  useEffect(() => { layerRef.current?.setStyle(style); }, [state.month, state.layer, impact, preview, style]);
+  useEffect(() => { layerRef.current?.setStyle(style); if (state.layer === 'impact' && !preview) layerRef.current?.eachLayer(l => { if (!impact?.has((l as L.Polygon & { feature: WatershedFeature }).feature.properties.huc8)) (l as L.Polygon).bringToBack(); }); } // outlines over their neighbors, still under the circles
+  , [state.month, state.layer, impact, preview, style]);
   useEffect(() => {
     const onClick = (e: L.LeafletMouseEvent) => { if (stRef.current.dropMode) onDropRef.current(e.latlng.lat, e.latlng.lng); };
     map.on('click', onClick);
@@ -138,17 +171,28 @@ function SiteMarkers({ ds, state, results, shown, onSelectSite }: Props) {
       const cool = shownCooling(s, state.cooling);
       const sel = state.site === s.p.id;
       const m = L.circleMarker([s.lat, s.lon], {
-        radius: waterRadius(water.get(s.p.id)!), fillColor: LABEL_COLOR[cool], fillOpacity: operating ? 0.8 : 0.12,
-        color: sel || r.basis === 'reported' ? '#191919' : '#ffffff', weight: sel ? 3 : r.basis === 'reported' ? 2 : 1.5, // dark ring = operator-reported water in this view
+        radius: waterRadius(water.get(s.p.id)!), fillColor: LABEL_COLOR[cool], fillOpacity: !operating ? 0.12 : state.layer === 'impact' ? 0.3 : 0.8, // see-through on the % of flow layer, so the watershed under it shows
+        color: sel || r.basis === 'reported' ? '#191919' : '#ffffff', weight: sel ? 3 : r.basis === 'reported' ? 2 : 1.5, // dark ring = the operator’s own figure in this view
         dashArray: operating ? undefined : '3 3',
       });
-      const pk = peak(r.pct);
-      const w = operating ? `${mgd(r.directGalYr)} million gal/day` : `${mgd(water.get(s.p.id)!)} million gal/day when built`;
-      m.bindTooltip(`<b>${s.p.name}</b><br>${operating ? fmtNum(r.mw) + ' MW' : 'planned ' + fmtNum(s.p.mw_planned) + ' MW'} · ${cool}${s.p.verified && r.basis === 'reported' ? ' · verified' : ''}<br>On-site water: ${w}<br>Peak share of typical flow: ${pk.value >= 0 ? pct(pk.value) + ' (' + MONTHS[pk.month] + ')' : 'n/a'}`, { className: 'ws', direction: 'top', offset: [0, -6] });
+      const pk = peakText(r.pct);
+      const basis = r.basis === 'reported' ? `Verified: ${s.p.verified_kind === 'statement' ? 'stated' : 'reported'}` : 'Estimated';
+      const gap = waterRadius(water.get(s.p.id)!) + 2;
+      m.on('mouseover', () => { // above the circle, or below it when the box wouldn't fit under the map's top edge
+        const t = m.getTooltip(); const below = map.latLngToContainerPoint(m.getLatLng()).y < 170 + gap;
+        if (t) { t.options.direction = below ? 'bottom' : 'top'; t.options.offset = L.point(0, below ? gap : -gap); }
+      });
+      m.bindTooltip(tipHtml({
+        title: s.p.name, dot: LABEL_COLOR[cool], sub: [cityState(s.p), `${fmtNum(operating ? r.mw : s.p.mw_planned)} MW${operating ? '' : ' planned'}`, cool].filter(Boolean).join(' · '),
+        rows: [
+          { label: 'Direct water use', value: `${mgd(operating ? r.directGalYr : water.get(s.p.id)!)} million gal/day` },
+          { label: 'Indirect water use', value: `${mgd(r.indirectGalYr)} million gal/day` },
+          { label: 'Direct % of flow', value: `${pk.share}${pk.month && ` (${pk.month} peak)`}` },
+        ], foot: `${basis} · Click for details` }), { className: 'ws', opacity: 1, direction: 'top', offset: [0, -gap] });
       m.on('click', e => { if (dropRef.current) return; L.DomEvent.stopPropagation(e); cb.current(s.p.id); }); // in drop mode the click places a site
       g.addLayer(m);
     }
-  }, [ds, results, shown, state.site, state.cooling]);
+  }, [ds, results, shown, state.site, state.cooling, state.layer]);
   return null;
 }
 
@@ -165,7 +209,9 @@ function DropMarkers({ state, dropResults, onMoveDrop, onSelectDrop }: Props) {
       const icon = L.divIcon({ className: '', html: `<div class="drop-icon${sel ? ' sel' : ''}" title="hypothetical data center">DC</div>`, iconSize: [22, 22], iconAnchor: [11, 11] });
       const m = L.marker([d.lat, d.lon], { icon, draggable: true, pane: 'markerPane' });
       const r = dropResults.get(d.id); const pk = r ? peak(r.r.pct) : null;
-      m.bindTooltip(`<b>Hypothetical ${fmtNum(d.mw)} MW, ${d.cool === 'evap' ? 'evaporative' : d.cool === 'dry' ? 'dry' : 'US-average'} cooling</b><br>Peak share of typical flow: ${pk && pk.value >= 0 ? pct(pk.value) + ' (' + MONTHS[pk.month] + ')' : 'n/a'}<br><span style="color:#666">drag to move</span>`, { className: 'ws', direction: 'top', offset: [0, -12] });
+      m.bindTooltip(tipHtml({
+        title: 'Hypothetical data center', sub: `${fmtNum(d.mw)} MW · ${d.cool === 'evap' ? 'Evaporative' : d.cool === 'dry' ? 'Dry' : 'US average'}`,
+        rows: [{ label: 'Direct % of flow', value: pk && pk.value >= 0 ? `${pct(pk.value)} (${MONTHS[pk.month]} peak)` : 'n/a' }], foot: 'Estimated · Drag to move' }), { className: 'ws', opacity: 1, direction: 'top', offset: [0, -12] });
       m.on('click', e => { L.DomEvent.stopPropagation(e); sd.current(d.id); });
       m.on('dragend', () => { const ll = m.getLatLng(); mv.current(d.id, ll.lat, ll.lng); });
       g.addLayer(m);

@@ -20,22 +20,15 @@ export default function App() {
   const [err, setErr] = useState<string | null>(null);
   const [state, update] = useAppState();
   useEffect(() => { loadDataset().then(setDs).catch(e => setErr(String(e))); }, []);
-  useEffect(() => { document.body.classList.toggle('present', state.present); }, [state.present]);
-  useEffect(() => {
-    if (!state.present) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') update({ present: false }); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [state.present, update]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') update({ dropMode: false, play: false }); };
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
   }, [update]);
   useEffect(() => {
     if (!state.play) return;
-    const t = setInterval(() => update(s => ({ month: (s.month + 1) % 12 })), state.present ? 900 : 700);
+    const t = setInterval(() => update(s => ({ month: (s.month + 1) % 12 })), 700);
     return () => clearInterval(t);
-  }, [state.play, state.present, update]);
+  }, [state.play, update]);
 
   if (err) return <div className="loading">Could not load data: {err}</div>;
   if (!ds) return <div className="loading">Loading watersheds and data centers…</div>;
@@ -71,7 +64,7 @@ function Loaded({ ds, state, update }: { ds: Dataset; state: AppState; update: (
 
   const selDrop = state.sel ? state.drops.find(d => d.id === state.sel) : null;
   const selSite = !selDrop && state.site ? ds.siteById.get(state.site) : null;
-  const SHORT: Record<string, string> = { default: 'best estimate', evidenced: 'best estimate, all modeled', dry: 'what if all dry-cooled', avg: 'what if all at US average', evap: 'what if all evaporative' };
+  const SHORT: Record<string, string> = { default: '', evidenced: '', dry: 'if all were dry-cooled', avg: 'if all used the US average rate', evap: 'if all were evaporative' };
   const scenarioLabel = SHORT[state.cooling];
 
   return (
@@ -80,24 +73,19 @@ function Loaded({ ds, state, update }: { ds: Dataset; state: AppState; update: (
         <span className="brand">Data Center Water Map</span>
         {(['map', 'findings', 'cases', 'about'] as const).filter(v => v !== 'findings' || SHOW_FINDINGS).map(v => <a key={v} className={`tab${state.view === v ? ' on' : ''}`} onClick={() => update({ view: v })}>{v === 'map' ? 'Map' : v === 'findings' ? 'Findings' : v === 'cases' ? 'Case studies' : 'Project info'}</a>)}
         <span className="spacer" />
-        <span className="small muted credit">EEPS 830 · Brown University · Justin Dang and Joohyun Cha</span>
-        <button className="small" onClick={() => navigator.clipboard.writeText(window.location.href)}>Copy link</button>
-        <button className="small" onClick={() => update({ present: true })}>Presentation mode</button>
+        <span className="small muted credit">EEPS 0830 · Brown University · Justin Dang and Joohyun Cha</span>
       </nav>
-      {state.present && <button className="exit-present" onClick={() => update({ present: false })} title="Exit presentation mode (Esc)">Exit presentation <span className="muted">Esc</span></button>}
       <div className={`main${state.view === 'map' ? ' map-view' : ''}`}>
         {state.view === 'map' && (
           <>
-            <Controls ds={ds} state={state} update={update} />
+            <Controls ds={ds} state={state} shown={shownSites.length} update={update} />
             <div className="map-col">
               <div className="map-wrap"><MapView ds={ds} state={state} results={results} shown={shown} impact={impact} preview={preview} dropResults={dropResults} focus={focus}
                 onSelectSite={id => update({ site: id, sel: null, panel: true })} onDrop={addDrop} onMoveDrop={(id, lat, lon) => changeDrop(id, { lat, lon })} onSelectDrop={id => update({ sel: id, site: null, panel: true })} /></div>
-              <Legend state={state} />
-              {(selDrop || selSite || !state.present) && (
-                <button className="panel-handle" onClick={() => update({ panel: !state.panel })} title={state.panel ? 'Hide the side panel' : 'Show the side panel'} aria-label={state.panel ? 'Hide the side panel' : 'Show the side panel'}>{state.panel ? '›' : '‹'}</button>
-              )}
+              <Legend state={state} ds={ds} />
+              <button className="panel-handle" onClick={() => update({ panel: !state.panel })} title={state.panel ? 'Hide the side panel' : 'Show the side panel'} aria-label={state.panel ? 'Hide the side panel' : 'Show the side panel'}>{state.panel ? '›' : '‹'}</button>
             </div>
-            {(selDrop || selSite || !state.present) && state.panel && (
+            {state.panel && (
               <aside className={`panel${selDrop || selSite ? '' : ' empty'}`}>
                 {selDrop ? (
                   <DropPanel drop={selDrop} r={dropResults.get(selDrop.id)!.r} ws={dropResults.get(selDrop.id)!.ws ? ds.wsByHuc8.get(dropResults.get(selDrop.id)!.ws!) : undefined} ds={ds} state={state}
@@ -105,7 +93,7 @@ function Loaded({ ds, state, update }: { ds: Dataset; state: AppState; update: (
                     onChange={p => changeDrop(selDrop.id, p)} onRemove={() => removeDrop(selDrop.id)} onClose={() => update({ sel: null })} onSelect={id => update({ sel: id })} />
                 ) : selSite ? (
                   <SitePanel site={selSite} r={results.get(selSite.p.id)!} ds={ds} state={state} onClose={() => update({ site: null })} onZoom={() => setFocus({ lat: selSite.lat, lon: selSite.lon, k: Date.now() })} />
-                ) : <EmptyPanel ds={ds} sites={shownSites} results={results} label={scenarioLabel} />}
+                ) : <EmptyPanel ds={ds} cooling={state.cooling} sites={shownSites} results={results} label={scenarioLabel} onOpen={id => update({ site: id, sel: null })} />}
               </aside>
             )}
           </>

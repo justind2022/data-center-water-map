@@ -1,8 +1,8 @@
 import type { Dataset } from '../data/types';
 import { allResults } from '../model/analysis';
-import { MONTHS, peak } from '../model/water';
+import { peakText } from '../util/peak';
 import { CASE_TEXT } from '../content/text';
-import { mgd, fmtNum, pct, sui as fsui } from '../util/format';
+import { mgd, fmtNum, sui as fsui } from '../util/format';
 
 const CASES = [
   { key: 'memphis' as const, title: 'Memphis, Tennessee: Colossus 1 and 2', ids: ['colossus_1', 'colossus_2'],
@@ -28,9 +28,9 @@ export default function Cases({ ds, onOpen }: { ds: Dataset; onOpen: (id: string
             <h3>{c.title}</h3>
             <div className="small muted" style={{ marginBottom: 8 }}>{c.angle}</div>
             <table className="data"><thead><tr><th>Site</th><th>Cooling</th><th className="num">MW</th><th className="num">Water</th><th className="num">Peak share</th><th className="num">Peak stress</th></tr></thead>
-              <tbody>{c.ids.map(id => { const s = ds.siteById.get(id)!; const r = R.get(id)!; const pk = peak(r.pct); const ws = ds.wsByHuc8.get(s.p.huc8); const ps = ws ? Math.max(...ws.sui.map(v => v ?? 0)) : null; return (
-                <tr key={id}><td><a onClick={() => onOpen(id)} style={{ cursor: 'pointer' }}>{s.p.name}</a>{r.basis === 'reported' && <span className="badge ok" style={{ marginLeft: 4 }}>verified</span>}</td><td>{s.p.cooling_label}</td><td className="num">{fmtNum(r.mw)}</td><td className="num">{mgd(r.directGalYr)}</td><td className="num">{pct(pk.value)} {MONTHS[pk.month]}</td><td className="num">{fsui(ps)}</td></tr>); })}</tbody></table>
-            <div className="hint">Water in million gal/day on site. Watershed: {c.ids.map(id => ds.wsByHuc8.get(ds.siteById.get(id)!.p.huc8)?.outlet_name).filter((v, i, a) => a.indexOf(v) === i).join('; ')}.</div>
+              <tbody>{c.ids.map(id => { const s = ds.siteById.get(id)!; const r = R.get(id)!; const pk = peakText(r.pct); const ws = ds.wsByHuc8.get(s.p.huc8); const ps = ws ? Math.max(...ws.sui.map(v => v ?? 0)) : null; return (
+                <tr key={id}><td><a onClick={() => onOpen(id)} style={{ cursor: 'pointer' }}>{s.p.name}</a>{r.basis === 'reported' && <span className="badge ok" style={{ marginLeft: 4 }}>verified</span>}</td><td>{s.p.cooling_label}</td><td className="num">{fmtNum(r.mw)}</td><td className="num">{mgd(r.directGalYr)}</td><td className="num">{pk.share} {pk.month}</td><td className="num">{fsui(ps)}</td></tr>); })}</tbody></table>
+            <div className="hint">Direct water use in million gal/day. Watershed: {c.ids.map(id => ds.wsByHuc8.get(ds.siteById.get(id)!.p.huc8)?.outlet_name).filter((v, i, a) => a.indexOf(v) === i).join('; ')}.</div>
             {CASE_TEXT[c.key] ? <p style={{ marginTop: 10 }}>{CASE_TEXT[c.key]}</p> : <div className="todo" style={{ marginTop: 10 }}>Team narrative to be written (src/content/text.ts → CASE_TEXT.{c.key}).</div>}
             <div className="small" style={{ marginTop: 8 }}><b>Sources</b><ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>{c.sources.map(([t, u]) => <li key={u}><a href={u} target="_blank" rel="noreferrer">{t}</a></li>)}</ul></div>
           </div>

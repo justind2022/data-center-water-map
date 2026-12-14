@@ -70,6 +70,7 @@ GEOCODES = ROOT / "data" / "reference" / "epoch_us_geocodes.csv"
 COOLING = ROOT / "data" / "reference" / "epoch_us_cooling.csv"
 OVERRIDES = ROOT / "data" / "reference" / "cooling_overrides.csv"
 MEASURED = ROOT / "data" / "reference" / "measured_water_2025.csv"  # company-reported 2025 water by site  # operator-reported WUE for specific sites  # cooling type from each Epoch site page
+STATEMENTS = ROOT / "data" / "reference" / "operator_statements.csv"  # site-specific statements or projections, quoted, one source each
 AS_OF = "2026-12-04"  # "current" = latest Epoch timeline entry on or before this date
 
 CONSTANTS = {
@@ -526,7 +527,35 @@ def stage_final():
     sites.loc[mt, "rate_source"] = "https://sustainability.atmeta.com/asset/2026-sustainability-report/"
     # Only same-building reports count as the site's verified number; other reports are whole-campus context
     same = sites.name.map(meas.calibrate).fillna(False).astype(bool) & sites.cooling_class.str.endswith("_calibrated")
-    sites["verified"] = same
+    # Operator statements also count as verified: the operator's own figure for the same buildings, stated not metered.
+    # They never enter the Google pooled rate above. Rate = stated gallons / electricity at the power the statement covers;
+    # shown water = that rate at current power (the stated figure itself where it covers today's buildings).
+    st = pd.read_csv(STATEMENTS).set_index("name")
+    unknown = set(st.index) - set(sites.name)
+    if unknown or set(st.index) & set(sites.name[same]):
+        raise SystemExit(f"operator_statements.csv: unknown or already reported sites {sorted(unknown or set(st.index) & set(sites.name[same]))}")
+    stated = sites.name.isin(st.index)
+    for i in sites.index[stated]:
+        t = st.loc[sites.name[i]]
+        mw_ref = {"current": sites.mw_current[i], "planned": sites.mw_planned[i]}.get(str(t.basis_mw)) if str(t.basis_mw) in ("current", "planned") else float(t.basis_mw)
+        rate = t.annual_gal * c["liters_per_gallon"] / (mw_ref * 1000 * 8760 * c["utilization"]) if t.annual_gal else 0.0
+        sites.loc[i, "wue_l_per_kwh"] = round(rate, 5)
+        sites.loc[i, "stated_gal_yr"] = round(sites.mw_current[i] * 1000 * 8760 * c["utilization"] * rate / c["liters_per_gallon"])
+        sites.loc[i, "cooling_class"] = "dry_statement"
+        sites.loc[i, "rate_basis"] = f"Operator statement ({t.kind}, {'undated' if pd.isna(t.year) else int(t.year)}) / estimated electricity (Epoch power x 50%)"
+        sites.loc[i, "rate_source"] = t.source_url
+    for col, src in {"statement_kind": "kind", "statement_year": "year", "statement_by": "speaker", "statement_quote": "quote", "statement_url": "source_url",
+                     "statement_scope": "scope", "statement_note": "note", "statement_note_url": "note_source_url", "statement_gal_yr": "annual_gal"}.items():
+        sites[col] = sites.name.map(st[src])
+    # Reported figures at campuses that already used water before Epoch's first AI building
+    sites["pre_ai_year"] = sites.name.map(meas.pre_ai_year)
+    sites["pre_ai_mgal"] = sites.name.map(meas.pre_ai_consumption_mgal)
+    sites["pre_ai_share"] = (sites.pre_ai_mgal * 1e6 / sites.reported_gal_yr).round(4)
+    sites["pre_ai_source"] = sites.name.map(meas.pre_ai_source)
+    sites["pre_ai_source_url"] = sites.name.map(meas.pre_ai_source_url)
+    sites["verified"] = same | stated
+    sites["verified_kind"] = np.where(same, "reported", np.where(stated, "statement", None))
+    sites["verified_gal_yr"] = np.where(stated, sites.stated_gal_yr, sites.reported_gal_yr)
     sites["reported_is_context"] = sites.reported_gal_yr.notna() & ~same
     # Grid (balancing authority) of each site and its water factor at power plants, excluding reservoir evaporation
     ba = pd.read_csv(BA_FACTORS).set_index("ba")
@@ -560,11 +589,11 @@ def stage_final():
         flow = hydro.get(row.huc8, {}).get("median_flow_gal")
         if not flow or not row.verified:
             return None
-        return [None if not flow[m] else round(100 * row.reported_gal_yr * DAYS_IN_MONTH[m] / 365 / flow[m], 4) for m in range(12)]
+        return [None if not flow[m] else round(100 * row.verified_gal_yr * DAYS_IN_MONTH[m] / 365 / flow[m], 4) for m in range(12)]
     sites["pct_flow_reported"] = sites.apply(pct_reported, axis=1)
     # What the map shows by default: reported water where we have it, otherwise the estimate at current power
     sites["water_basis"] = np.where(sites.verified, "reported", "estimated")
-    sites["shown_gal_yr"] = np.where(sites.verified, sites.reported_gal_yr, sites.direct_gal_yr_current)
+    sites["shown_gal_yr"] = np.where(sites.verified, sites.verified_gal_yr, sites.direct_gal_yr_current)
     sites["pct_flow_shown"] = [r if v else e for r, e, v in zip(sites.pct_flow_reported, sites.pct_flow_current, sites.verified)]
 
     # Simple popup/legend label and evidence tier
@@ -589,6 +618,16 @@ def stage_final():
         if r.cooling_class in ("evaporative", "dry", "mixed"): return 3
         return 4
     sites["evidence_tier"] = sites.apply(tier, axis=1)
+    # display only: how we know the cooling design, where we have better evidence than Epoch's class, and its links
+    ov = pd.read_csv(OVERRIDES).set_index("name")
+    links = ov.source_url.fillna("") + " " + ov.additional_sources.fillna("")
+    sites["cooling_evidence"] = sites.name.map(ov.cooling_evidence.str.replace(r"; rate from .*$", "", regex=True))
+    sites["cooling_sources"] = sites.name.map(links.str.findall(r"https?://[^\s;]+").map(lambda u: list(dict.fromkeys(u))))
+    # One row per site, for readers of the repo
+    ev = sites.assign(shown_mgd=(sites.shown_gal_yr / 365e6).round(3)).sort_values(["evidence_tier", "shown_mgd"], ascending=[True, False], kind="stable")
+    ev[["name", "evidence_tier", "owner", "status", "mw_current", "mw_planned", "epoch_cooling", "cooling_label", "cooling_class", "wue_l_per_kwh", "rate_basis",
+        "rate_source", "cooling_evidence", "water_basis", "verified_kind", "shown_mgd", "reported_gal_yr", "reported_scope", "reported_source", "statement_quote",
+        "statement_url", "geocode_method"]].to_csv(ROOT / "data" / "reference" / "site_evidence.csv", index=False)
     OUT.mkdir(parents=True, exist_ok=True)
     keep = ["id", "name", "owner", "users", "address", "status", "mw_current", "mw_planned", "planned_by",
             "huc8", "geocode_method", "epoch_cooling", "cooling_class", "wue_l_per_kwh", "rate_basis", "rate_source",
@@ -597,7 +636,9 @@ def stage_final():
             "ba", "ba_name", "ba_factor_l_per_kwh", "ba_basis",
             "pct_flow_current", "pct_flow_planned", "cooling_label", "evidence_tier", "wue_class_l_per_kwh", "verified", "reported_is_context", "water_basis", "shown_gal_yr",
             "pct_flow_shown", "reported_gal_yr", "reported_year", "reported_location", "reported_scope",
-            "reported_source", "pct_flow_reported"]
+            "reported_source", "pct_flow_reported", "cooling_evidence", "cooling_sources", "verified_kind",
+            "statement_kind", "statement_year", "statement_by", "statement_quote", "statement_url", "statement_scope", "statement_note", "statement_note_url", "statement_gal_yr",
+            "pre_ai_year", "pre_ai_mgal", "pre_ai_share", "pre_ai_source", "pre_ai_source_url"]
     feats = []
     for _, s in sites.iterrows():
         props = {k: (None if isinstance(s[k], float) and np.isnan(s[k]) else s[k]) for k in keep}

@@ -1,7 +1,8 @@
 import type { Climate, Dataset, GridCell, Monthly, Site, WatershedProps } from '../data/types';
 import type { AppState, Drop } from '../state/url';
 import { shapeFor } from './seasonal';
-import { dropWater, peak, waterFor, type Scenario, type WaterResult } from './water';
+import { SHARE_THRESHOLDS } from './colors';
+import { dropWater, peak, waterFor, DEFAULT_SCENARIO, type Scenario, type WaterResult } from './water';
 
 export const DROP_RATE = (ds: Dataset, cool: Drop['cool']) =>
   cool === 'dry' ? ds.constants.wue_low_l_per_kwh : cool === 'avg' ? ds.constants.wue_typical_l_per_kwh : ds.constants.wue_high_l_per_kwh;
@@ -19,6 +20,22 @@ export function isShown(site: Site, r: WaterResult, s: AppState): boolean {
   if (s.label !== 'all' && site.p.cooling_label !== s.label) return false;
   if (s.verified && !site.p.verified) return false;
   return true;
+}
+
+/** Operating sites by peak-month direct water use, % of typical flow, in separate ranges (each site counted once). Planned sites are left out. */
+export function shareCounts(sites: Site[], results: Map<string, WaterResult>): { label: string; min: number; max: number; n: number }[] {
+  const peaks = sites.filter(s => s.p.mw_current > 0).map(s => peak(results.get(s.p.id)!.pct).value);
+  const [hi, mid, lo] = SHARE_THRESHOLDS;
+  return [
+    { label: `${hi}% or more`, min: hi, max: Infinity }, { label: `${mid}% to ${hi}%`, min: mid, max: hi },
+    { label: `${lo}% to ${mid}%`, min: lo, max: mid }, { label: `Under ${lo}%`, min: 0, max: lo },
+  ].map(b => ({ ...b, n: peaks.filter(v => v >= b.min && v < b.max).length }));
+}
+
+/** Water used at power plants ÷ water used on site, all sites together, in the default view. */
+export function indirectTimesDirect(ds: Dataset): number {
+  const r = [...allResults(ds, DEFAULT_SCENARIO).values()];
+  return r.reduce((a, x) => a + x.indirectGalYr, 0) / r.reduce((a, x) => a + x.directGalYr, 0);
 }
 
 /** Totals for a set of sites (used by the unused SummaryBar component). */
@@ -64,7 +81,7 @@ export function dcShareByHuc8(ds: Dataset, sites: Site[], results: Map<string, W
   const out = new Map<string, WatershedImpact>();
   for (const s of sites) {
     const r = results.get(s.p.id)!; const ws = ds.wsByHuc8.get(s.p.huc8);
-    if (!ws || r.directGalYr <= 0) continue;
+    if (!ws || r.mw <= 0) continue; // a site that uses no cooling water still counts, at 0%
     const cur = out.get(s.p.huc8) ?? { pct: Array(12).fill(0), n: 0 };
     r.monthlyGal.forEach((g, m) => { const flow = ws.median_flow_gal[m]; cur.pct[m] = flow && cur.pct[m] != null ? (cur.pct[m] as number) + 100 * g / flow : null; });
     cur.n++; out.set(s.p.huc8, cur);

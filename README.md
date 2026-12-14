@@ -1,6 +1,6 @@
 # Data Center Water Map
 
-EEPS 830 "Water in Our World" final project (Brown University) by Justin and CJ.
+EEPS 0830 "Water in Our World" final project (Brown University) by Justin and CJ.
 
 An interactive map of the 79 largest US AI data centers against monthly watershed water stress. For each site it shows how much water it uses on site, what share of its watershed's typical monthly streamflow that is, and how both change with cooling design (current, all evaporative, all dry) and with planned growth. Users can also drop a hypothetical data center anywhere in the lower 48.
 
@@ -11,8 +11,9 @@ The full methods, every source and every decision are in the project's methods d
 | Path | What it is |
 |---|---|
 | `data/processed/` | **The three files the map loads.** `watersheds.geojson` (2,119 HUC8 watersheds with monthly stress and typical flow), `data_centers.geojson` (79 sites with power, cooling, water and share of flow), `constants.json` (rates shared by the script and the map) |
-| `data/reference/` | Files we compiled, each with its sources: geocodes, Epoch cooling types, operator-reported water (`measured_water_2025.csv`), site-specific cooling evidence (`cooling_overrides.csv`), a one-row-per-site evidence summary (`site_evidence.csv`), and the power-grid files for indirect water: each site's grid with its source (`site_balancing_authority.csv`), water per kWh by grid (`ba_water_factors.csv`), each grid's electricity and water by fuel (`ba_fuel_mix.csv`) and the approximate grid of every watershed (`huc8_balancing_authority.csv`); the last three are built by the `grid` stage |
+| `data/reference/` | Files we compiled, each with its sources: geocodes, Epoch cooling types, operator-reported water (`measured_water_2025.csv`), site-specific operator statements about water use (`operator_statements.csv`), site-specific cooling evidence (`cooling_overrides.csv`), a one-row-per-site evidence summary (`site_evidence.csv`), and the power-grid files for indirect water: each site's grid with its source (`site_balancing_authority.csv`), water per kWh by grid (`ba_water_factors.csv`), each grid's electricity and water by fuel (`ba_fuel_mix.csv`) and the approximate grid of every watershed (`huc8_balancing_authority.csv`); the last three are built by the `grid` stage |
 | `data/raw/epoch/`, `data/raw/pnnl/` | Downloaded datasets, unchanged |
+| `data/raw/census/`, `scripts/state_borders.py` | Census Bureau state shapes, and the script that turns them into the map's border lines (`data/processed/state_borders.geojson`, drawing only) |
 | `scripts/process_data.py` | One script from raw files to the processed outputs; every source is cited in its header |
 
 ## The interactive map (`web/`)
@@ -34,7 +35,7 @@ share of typical monthly flow and stress before/after; cooling and power scenari
 drop-a-data-center with side-by-side comparison; a siting layer that colors every watershed by the impact of a chosen
 data center; an optional seasonal water-use model (Li et al. 2023 wet-bulb curve on ERA5 climate normals); a Findings
 page with exportable figures and a CSV; case studies; an About page with formulas, constants, limitations and sources.
-Every control is in the URL, so any view can be shared or re-opened (`?present=1` hides secondary chrome for recording).
+Every control is in the URL, so any view can be shared or re-opened.
 
 Extra scripts: `scripts/yearly_power.py` (IT power by year-end from the Epoch timelines), `scripts/climate_normals.py`
 (Open-Meteo ERA5 monthly wet-bulb normals, water years 2010-2020; cached in `data/work/climate_cache/`),
@@ -68,9 +69,9 @@ python3 scripts/process_data.py --stage final   # just recompute outputs from ca
 
 ## How each site's water is set
 
-1. **Verified (10 sites):** the operator reports water for the same buildings (Google 2026 Environmental Report; SpaceX for Colossus 1).
-2. **Operator-measured rate (27):** Epoch IT power x 50% utilization x a rate the operator measured (Google pooled, Meta fleet, AWS regional WUE).
-3. **Cooling evidence + published rate (30):** EPRI's rate for the documented cooling type.
+1. **Verified (25 sites):** the operator's own figure for the same buildings. Reported for 10 (Google 2026 Environmental Report; SpaceX for Colossus 1); a quoted, site-specific statement or projection for 15 (`operator_statements.csv`), 10 of which say cooling uses no water.
+2. **Operator-measured rate (20):** Epoch IT power x 50% utilization x a rate the operator measured (Google pooled, Meta fleet, AWS regional WUE).
+3. **Cooling evidence + published rate (22):** EPRI's rate for the documented cooling type (Microsoft Goodyear's first three buildings use Microsoft's Phoenix-area withdrawal rate instead).
 4. **Generic (12, all planned):** the LBNL US-average rate.
 
 Every operating site is in tiers 1-3. Field-by-field definitions are in the methods doc.

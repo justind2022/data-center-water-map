@@ -58,6 +58,12 @@
   },
   {
    "group": "Datasets",
+   "citation": "U.S. Census Bureau. (2025). Cartographic boundary files, 2024: States, 1:20,000,000 [Data set]. Used only to draw state borders.",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_20m.zip",
+   "from": "About page (not yet in docs/methods.md)"
+  },
+  {
+   "group": "Datasets",
    "citation": "Basemap tiles © Esri, HERE, Garmin, © OpenStreetMap contributors (Esri World Light Gray Canvas).",
    "url": null,
    "from": "About page (not yet in docs/methods.md)"
@@ -349,6 +355,114 @@
    "citation": "Grid region (balancing authority) for Stargate Milam: Baxtel (weakest: one industry directory)",
    "url": "https://baxtel.com/campus/sb-energy-stargate-milam-campus",
    "from": "docs/methods.md"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Cooling evidence for OpenAI Stargate Abilene: openai.com.",
+   "url": "https://openai.com/index/building-the-compute-infrastructure-for-the-intelligence-age/",
+   "from": "data/reference/cooling_overrides.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Cooling evidence for Microsoft Goodyear: local.microsoft.com.",
+   "url": "https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Arizona.pdf",
+   "from": "data/reference/cooling_overrides.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Cooling evidence for Microsoft Goodyear: aztechcouncil.org.",
+   "url": "https://www.aztechcouncil.org/microsoft-agrees-to-make-data-centers-air-cooled-amid-water-infrastructure-challenges-in-goodyear/",
+   "from": "data/reference/cooling_overrides.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Water use rate for Microsoft Goodyear: cdn-dynmedia-1.microsoft.com.",
+   "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+   "from": "data/reference/cooling_overrides.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Water use rate for Microsoft Goodyear: datacenters.microsoft.com.",
+   "url": "https://datacenters.microsoft.com/sustainability/efficiency/",
+   "from": "data/reference/cooling_overrides.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Google 2024 Environmental Report: gstatic.com.",
+   "url": "https://www.gstatic.com/gumdrop/sustainability/google-2024-environmental-report.pdf",
+   "from": "data/reference/measured_water_2025.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Google 2023 Environmental Report: gstatic.com.",
+   "url": "https://www.gstatic.com/gumdrop/sustainability/google-2023-environmental-report.pdf",
+   "from": "data/reference/measured_water_2025.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Water use statement for Colossus 2: newsletter.semianalysis.com.",
+   "url": "https://newsletter.semianalysis.com/p/from-tokens-to-burgers-a-water-footprint",
+   "from": "data/reference/operator_statements.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Water use statement for Microsoft Fairwater Atlanta: blogs.microsoft.com.",
+   "url": "https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/",
+   "from": "data/reference/operator_statements.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Water use statement for Anthropic Lake Mariner: lakemarinerdata.com.",
+   "url": "https://www.lakemarinerdata.com/faq",
+   "from": "data/reference/operator_statements.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Water use statement for Meta Rosemount: datacenters.atmeta.com.",
+   "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Rosemount-Data-Center.pdf",
+   "from": "data/reference/operator_statements.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Water use statement for Meta Jeffersonville: datacenters.atmeta.com.",
+   "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Jeffersonville-Data-Center.pdf",
+   "from": "data/reference/operator_statements.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Water use statement for Meta Temple: datacenters.atmeta.com.",
+   "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Metas-Temple-Data-Center.pdf",
+   "from": "data/reference/operator_statements.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Water use statement for Meta Bowling Green: datacenters.atmeta.com.",
+   "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Bowling-Green-Data-Center.pdf",
+   "from": "data/reference/operator_statements.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Water use statement for OpenAI Stargate Abilene: yahoo.com.",
+   "url": "https://www.yahoo.com/news/articles/inside-look-abilene-data-center-031405132.html",
+   "from": "data/reference/operator_statements.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Water use statement for CoreWeave Helios: everythinglubbock.com.",
+   "url": "https://www.everythinglubbock.com/news/latest/south-plains-data-centers-could-be-the-first-test-of-new-utility-regulations/",
+   "from": "data/reference/operator_statements.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Water use statement for Microsoft Fairwater Wisconsin: wpr.org.",
+   "url": "https://www.wpr.org/news/microsoft-data-centers-8-million-gallons-water-each-year",
+   "from": "data/reference/operator_statements.csv"
+  },
+  {
+   "group": "Site-specific sources",
+   "citation": "Water use statement for Anthropic-Amazon New Carlisle: abc57.com.",
+   "url": "https://abc57.com/news/amazon-details-water-and-energy-usage-at-new-carlisle-data-center",
+   "from": "data/reference/operator_statements.csv"
   },
   {
    "group": "Site-specific sources",

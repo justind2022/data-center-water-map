@@ -7,3 +7,5 @@ data/raw/watershed_boundaries/*.zip
 __pycache__/
 # Siddik et al. 2024 electricity water factors (100+ MB CSVs; downloaded by process_data.py --stage grid)
 data/raw/siddik2024/
+# Audit screenshots (local only)
+docs/screenshots/

@@ -31,6 +31,7 @@ const ABOUT_ONLY = [
   { group: 'Water use rates and constants', citation: 'Han, Y., Li, P., Wierman, A., & Ren, S. (2026). Small bottle, big pipe: Quantifying and addressing the impact of data centers on public water systems. arXiv:2603.02705.', url: 'https://arxiv.org/abs/2603.02705' },
   { group: 'Datasets', citation: 'Open-Meteo historical weather API (ERA5 / ERA5-Land reanalysis; Hersbach et al. 2020). Used for the seasonal model’s wet-bulb temperatures.', url: null },
   { group: 'Grid and power data', citation: 'U.S. Energy Information Administration. EIA-930 Reference Tables (balancing authority names).', url: null },
+  { group: 'Datasets', citation: 'U.S. Census Bureau. (2025). Cartographic boundary files, 2024: States, 1:20,000,000 [Data set]. Used only to draw state borders.', url: 'https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_20m.zip' },
   { group: 'Datasets', citation: 'Basemap tiles © Esri, HERE, Garmin, © OpenStreetMap contributors (Esri World Light Gray Canvas).', url: null },
 ];
 
@@ -92,8 +93,8 @@ for (const file of readdirSync(refDir).filter(f => f.endsWith('.csv')).sort()) {
       if (!/source/.test(col)) continue;
       for (const u of val.match(URL_RE) ?? []) {
         if (seen.has(norm(u))) continue;
-        const who = r.site ?? r.name ?? '';
-        const what = file === 'site_balancing_authority.csv' ? `Grid region (balancing authority) for ${who}` : file === 'cooling_overrides.csv' ? `Cooling evidence for ${who}` : `Source for ${who}`;
+        const who = (r.site ?? r.name ?? '').replace(/\bCoreweave\b/g, 'CoreWeave');
+        const what = file === 'site_balancing_authority.csv' ? `Grid region (balancing authority) for ${who}` : col === 'rate_source_url' ? `Water use rate for ${who}` : file === 'cooling_overrides.csv' ? `Cooling evidence for ${who}` : file === 'operator_statements.csv' ? `Water use statement for ${who}` : col === 'pre_ai_source_url' ? r.pre_ai_source.replace(/,? p\. \d+/, '') : `Source for ${who}`;
         const host = new URL(u).hostname.replace(/^www\./, '');
         if (add({ group: 'Site-specific sources', citation: `${what}: ${host}.`, url: u, from: `data/reference/${file}` })) fromCsv.push(u);
       }
