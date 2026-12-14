@@ -3,7 +3,7 @@ import type { Dataset } from '../data/types';
 import { EPOCH, LBNL, SIDDIK, USGS } from '../content/links';
 import { METHODS_SUMMARY } from '../content/text';
 import { MONTHS } from '../model/water';
-import { COLUMN_ORIGIN, LEVEL_NAME, STEPS, methodsCsv, methodsRows, methodsTotals, sortRows, type MethodsRow, type SortKey } from '../model/methodsTable';
+import { COLUMN_ORIGIN, LEVEL_LABEL, STEPS, methodsCsv, methodsRows, methodsTotals, sortRows, type MethodsRow, type SortKey } from '../model/methodsTable';
 import { fmtNum, mgd, pct } from '../util/format';
 import { downloadText } from './Figure';
 import { Info } from './Info';
@@ -19,12 +19,12 @@ const COLS: { key: SortKey; label: ReactNode; num?: boolean; w: number; cell: (r
   { key: 'operator', label: 'Operator', w: 96, cell: r => r.operator },
   { key: 'mw', label: 'IT power, MW', num: true, w: 60, cell: r => fmtNum(r.mw) },
   { key: 'cooling', label: 'Cooling', w: 80, cell: (r, open) => <button type="button" className="link" title={`Open ${r.site} on the map to see the evidence`} onClick={() => open(r.id)}>{r.cooling}</button> },
-  { key: 'level', label: 'Evidence level', w: 96, cell: r => <>{r.level}. {LEVEL_NAME[r.level]}</> },
+  { key: 'level', label: 'Evidence level', w: 96, cell: r => r.level },
   { key: 'basis', label: 'Basis', w: 74, cell: r => r.basis },
   { key: 'rate', label: 'Water rate, L/kWh', num: true, w: 90, cell: r => <>{rate(r.rate)}<div><A href={r.rateFrom.url}>{r.rateFrom.name}</A></div></> },
   { key: 'directMgd', label: 'Direct (on-site) water, M gal/day', num: true, w: 84, cell: r => <>{water(r.directMgd)}{r.upperBound && r.directMgd > 0 && <div className="muted">upper bound</div>}</> },
   { key: 'watershed', label: 'Watershed', w: 122, cell: r => <span title={`HUC8 ${r.huc8}`}>{r.watershed}</span> },
-  { key: 'peakPct', label: 'Peak % of typical flow', num: true, w: 78, cell: r => (r.peakPct == null ? '–' : <>{pct(r.peakPct)}<div className="muted">{MONTHS[r.peakMonth]}</div></>) },
+  { key: 'peakPct', label: 'Peak on-site % of typical flow', num: true, w: 78, cell: r => (r.peakPct == null ? '–' : <>{pct(r.peakPct)}<div className="muted">{MONTHS[r.peakMonth]}</div></>) },
   { key: 'grid', label: 'Grid region', w: 122, cell: r => <span title={`${r.grid} (${r.gridCode})`}>{r.grid.replace(/,? (LLC|Inc\.)$/, '')}</span> },
   { key: 'gridFactor', label: 'Grid factor, L/kWh', num: true, w: 56, cell: r => r.gridFactor.toFixed(2) },
   { key: 'indirectMgd', label: 'Indirect (off-site) water, M gal/day', num: true, w: 84, cell: r => water(r.indirectMgd) },
@@ -65,10 +65,10 @@ export default function Methods({ ds, onOpen }: { ds: Dataset; onOpen: (id: stri
         <div>
           <h2>Evidence levels</h2>
           <ul>
-            <li><b>1. Verified, reported</b> ({n(p => p.verified_kind === 'reported')}): the operator’s reported water for the same buildings</li>
-            <li><b>1. Verified, stated</b> ({n(p => p.verified_kind === 'statement')}): a direct statement or projection for that site, quoted in its panel</li>
-            <li><b>2. Operator’s rate</b> ({n(p => p.evidence_tier === 2)}): our estimate, with a rate from the operator’s own reports</li>
-            <li><b>3. Published rate</b> ({n(p => p.evidence_tier === 3)}): our estimate, with a published rate for this kind of cooling</li>
+            <li><b>{LEVEL_LABEL.reported}</b> ({n(p => p.verified_kind === 'reported')}): the operator’s reported water for the same buildings</li>
+            <li><b>{LEVEL_LABEL.stated}</b> ({n(p => p.verified_kind === 'statement')}): a direct statement or projection for that site, quoted in its panel</li>
+            <li><b>{LEVEL_LABEL.operatorRate}</b> ({n(p => p.evidence_tier === 2)}): our estimate, with a rate from the operator’s own reports</li>
+            <li><b>{LEVEL_LABEL.publishedRate}</b> ({n(p => p.evidence_tier === 3)}): our estimate, with a published rate for this kind of cooling</li>
           </ul>
         </div>
       </div>

@@ -5,7 +5,7 @@ import { buildDataset } from '../data/load';
 import SOURCES from '../content/sources.json';
 import { DEFAULTS } from '../state/url';
 import { allResults, isShown, scenarioOf, totals } from './analysis';
-import { COLUMN_ORIGIN, STEPS, methodsCsv, methodsRows, methodsTotals, sortRows } from './methodsTable';
+import { COLUMN_ORIGIN, LEVEL_LABEL, STEPS, methodsCsv, methodsRows, methodsTotals, sortRows } from './methodsTable';
 
 const P = resolve(__dirname, '../../../data/processed');
 const rd = (f: string) => JSON.parse(readFileSync(resolve(P, f), 'utf8'));
@@ -55,5 +55,10 @@ describe('Methods table', () => {
     const c = ds.constants;
     expect(STEPS[1]).toContain(`${c.utilization} utilization`); expect(STEPS[2]).toContain(c.liters_per_gallon.toFixed(3));
     expect(STEPS[4]).toContain(`${c.pue} PUE`); expect(STEPS[4]).toContain(c.liters_per_gallon.toFixed(3));
+  });
+  it('evidence levels use the page’s names, split like the map’s badges', () => {
+    const n = (l: string) => rows.filter(r => r.level === l).length;
+    expect([n(LEVEL_LABEL.reported), n(LEVEL_LABEL.stated), n(LEVEL_LABEL.operatorRate), n(LEVEL_LABEL.publishedRate)]).toEqual([10, 14, 19, 18]);
+    for (const r of rows) { const p = ds.siteById.get(r.id)!.p; expect(r.level[0]).toBe(String(p.evidence_tier)); expect(r.level === LEVEL_LABEL.stated).toBe(r.basis === 'Stated'); expect(r.level === LEVEL_LABEL.reported).toBe(r.basis === 'Reported'); }
   });
 });

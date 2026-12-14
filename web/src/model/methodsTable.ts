@@ -1,4 +1,4 @@
-import type { Dataset } from '../data/types';
+import type { Dataset, SiteProps } from '../data/types';
 import { EPOCH, HIFLD_GRIDS, HIFLD_UTILITIES, USGS, WATERSHEDS, WATER_IMPACT, rateSource } from '../content/links';
 import { cityState, ownerName } from '../util/place';
 import { waterFor, peak, isUpperBound, MONTHS, DEFAULT_SCENARIO } from './water';
@@ -6,19 +6,21 @@ import { waterFor, peak, isUpperBound, MONTHS, DEFAULT_SCENARIO } from './water'
 /** One site's calculation, in the order it is done, for the sites on the map (operating sites, current power). Every water value comes from waterFor(), the map's own model. */
 export interface MethodsRow {
   id: string; site: string; place: string; operator: string;
-  mw: number; cooling: string; level: 1 | 2 | 3 | 4; basis: 'Reported' | 'Stated' | 'Estimated';
+  mw: number; cooling: string; level: string; basis: 'Reported' | 'Stated' | 'Estimated';
   rate: number; rateFrom: { name: string; url: string }; upperBound: boolean;
   directMgd: number; watershed: string; huc8: string; peakPct: number | null; peakMonth: number; // 0 = Jan; -1 = none
   grid: string; gridCode: string; gridFactor: number; indirectMgd: number;
 }
-export const LEVEL_NAME: Record<number, string> = { 1: 'Operator’s figure', 2: 'Operator’s rate', 3: 'Published rate', 4: 'US average' };
+/** Evidence levels, named once for the list at the top of the page, the table and the CSV. Level 1 follows the map's two badges. */
+export const LEVEL_LABEL = { reported: '1. Verified, reported', stated: '1. Verified, stated', operatorRate: '2. Operator’s rate', publishedRate: '3. Published rate', usAverage: '4. US average' } as const;
+const levelLabel = (p: SiteProps) => p.verified_kind === 'reported' ? LEVEL_LABEL.reported : p.verified_kind === 'statement' ? LEVEL_LABEL.stated : p.evidence_tier === 2 ? LEVEL_LABEL.operatorRate : p.evidence_tier === 3 ? LEVEL_LABEL.publishedRate : LEVEL_LABEL.usAverage;
 
 export function methodsRows(ds: Dataset): MethodsRow[] {
   return ds.sites.filter(s => s.p.mw_current > 0).map(s => {
     const p = s.p, r = waterFor(s, DEFAULT_SCENARIO, ds), pk = peak(r.pct), ws = ds.wsByHuc8.get(p.huc8);
     return {
       id: p.id, site: p.name, place: cityState(p) ?? '', operator: ownerName(p.owner),
-      mw: r.mw, cooling: p.cooling_label, level: p.evidence_tier,
+      mw: r.mw, cooling: p.cooling_label, level: levelLabel(p),
       basis: r.basis === 'reported' ? (p.verified_kind === 'statement' ? 'Stated' : 'Reported') : 'Estimated',
       rate: r.wue, rateFrom: rateSource(p), upperBound: isUpperBound(s, 'default'),
       directMgd: r.directGalYr / 365e6, watershed: ws?.outlet_name ?? '', huc8: p.huc8, peakPct: pk.value > 0 ? pk.value : null, peakMonth: pk.value > 0 ? pk.month : -1,
@@ -73,13 +75,13 @@ export function sortRows(rows: MethodsRow[], key: SortKey, dir: 1 | -1): Methods
 
 export function methodsCsv(rows: MethodsRow[]): string {
   const head = ['site', 'place', 'operator', 'it_power_mw', 'cooling', 'evidence_level', 'evidence_name', 'basis', 'water_rate_l_per_kwh', 'water_rate_source', 'water_rate_source_url',
-    'direct_onsite_mgd', 'watershed', 'huc8', 'peak_pct_of_typical_flow', 'peak_month', 'grid', 'grid_code', 'grid_factor_l_per_kwh', 'indirect_offsite_mgd', 'note'];
+    'direct_onsite_mgd', 'watershed', 'huc8', 'peak_onsite_pct_of_typical_flow', 'peak_month', 'grid', 'grid_code', 'grid_factor_l_per_kwh', 'indirect_offsite_mgd', 'note'];
   // second header row: where each column comes from
   const origin = [originText('site'), 'Source: address in Epoch AI', originText('operator'), originText('mw'), 'Note: evidence in each site’s panel on the map', 'Note: 1 is the strongest evidence; see Evidence levels on the Methods and sources page', 'Note: name of the evidence level',
     'Note: reported or stated by the operator, or our estimate', 'Note: source in the next two columns', 'Note: where the rate comes from', 'Note: link to that source', originText('directMgd'), originText('watershed'), originText('watershed'), originText('peakPct'), originText('peakPct'),
     originText('grid'), originText('grid'), originText('gridFactor'), originText('indirectMgd'), 'Note: anything to know about this row'];
   const t = methodsTotals(rows);
-  const body: (string | number)[][] = rows.map(r => [r.site, r.place, r.operator, r.mw, r.cooling, r.level, LEVEL_NAME[r.level], r.basis, r.rate, r.rateFrom.name, r.rateFrom.url,
+  const body: (string | number)[][] = rows.map(r => [r.site, r.place, r.operator, r.mw, r.cooling, r.level[0], r.level.slice(3), r.basis, r.rate, r.rateFrom.name, r.rateFrom.url,
     +r.directMgd.toFixed(6), r.watershed, r.huc8, r.peakPct == null ? '' : +r.peakPct.toFixed(6), r.peakMonth >= 0 ? MONTHS[r.peakMonth] : '', r.grid, r.gridCode, r.gridFactor, +r.indirectMgd.toFixed(6), r.upperBound ? 'direct water is an upper bound' : '']);
   body.push(['TOTAL', '', '', +t.mw.toFixed(1), '', '', '', '', '', '', '', +t.directMgd.toFixed(6), '', '', '', '', '', '', '', +t.indirectMgd.toFixed(6), '']);
   return '﻿' + [head, origin, ...body].map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n'); // BOM so Excel reads the accents
