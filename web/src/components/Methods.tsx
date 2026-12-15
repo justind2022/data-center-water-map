@@ -44,7 +44,7 @@ export default function Methods({ ds, m, jump, update, onShow }: { ds: Dataset; 
         </section>
         <section id="calculation"><h2>Formulas</h2><Calculation ds={ds} /></section>
         <section id="claims"><h2>Where each number comes from</h2>
-          <p className="small muted"><span className="tag src">sourced</span> comes straight from the source. <span className="tag calc">calculated from sourced inputs</span> is our own calculation, using the sources listed. Display choices, like colors and button sizes, are ours and aren’t listed, and neither are plain labels or common knowledge.</p>
+          <p className="small muted"><span className="tag src">sourced</span> comes straight from the source. <span className="tag calc">calculated from sourced inputs</span> is our own calculation, using the sources listed.</p>
           <Claims sites={sites} onShow={onShow} />
         </section>
         <section id="sources">
