@@ -2,8 +2,8 @@
 import { SHOW_LIMITATIONS } from '../config';
 
 const ALL_SECTIONS = [
-  ['summary', 'Summary'], ['calculation', 'The calculation'], ['claims', 'Every number on the map'],
-  ['sources', 'Sources'], ['limitations', 'Limitations'],
+  ['summary', 'Our approach'], ['calculation', 'Formulas'], ['claims', 'Where each number comes from'],
+  ['sources', 'Sources'], ['bibliography', 'Annotated bibliography'], ['limitations', 'Limitations'],
 ] as const;
 export type Section = (typeof ALL_SECTIONS)[number][0];
 /** The page's sections in order (each has an id that links can jump to). Limitations only while SHOW_LIMITATIONS is on. */

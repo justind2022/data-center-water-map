@@ -35,7 +35,7 @@ describe('site panels of the sites on the map', () => {
         for (const [, href] of html.matchAll(/href="(https?:[^"]+)"/g)) { seen.add(href); expect(listed.has(norm(href)), `${site.p.name} (${cooling}): ${href}`).toBe(true); }
       }
     }
-    expect(seen.size).toBeGreaterThan(40);
+    expect(seen.size).toBeGreaterThanOrEqual(40);
   });
   it('the grid claim cites the source of the grid region of every site on the map', () => {
     const grid = CLAIMS.groups.flatMap(g => g.rows).find(r => r.claim === 'Which grid supplies the site')!;

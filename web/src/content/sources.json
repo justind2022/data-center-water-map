@@ -128,7 +128,7 @@
    "citation": "Amazon Web Services. (2026). Sustainability fact sheet: Ohio.",
    "url": "https://sustainability.aboutamazon.com/aws-sustainability-fact-sheets/aws-fact-sheet-ohio.pdf",
    "used_for": "AWS Ohio rate, 0.06 L/kWh",
-   "from": "data/reference/cooling_overrides.csv; docs/methods.md; web/src/content/links.ts"
+   "from": "docs/methods.md; web/src/content/links.ts"
   },
   {
    "id": "amazon-2020",
@@ -645,15 +645,6 @@
    "url": "https://grist.org/climate-energy/nebraska-wants-data-centers-to-come-clean-about-water-usage/",
    "used_for": "Cooling at Meta Sarpy",
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md; web/src/components/Cases.tsx"
-  },
-  {
-   "id": "yoganathan-2026-flatwater",
-   "group": "Site-specific sources",
-   "short": "Yoganathan (2026). Data centers can guzzle serious water",
-   "citation": "Yoganathan, A. (2026, July 9). Data centers can guzzle serious water. As some Nebraskans worry, tech giants seek solutions. Flatwater Free Press, in Nebraska Examiner.",
-   "url": "https://nebraskaexaminer.com/2026/07/09/data-centers-can-guzzle-serious-water-as-some-nebraskans-worry-tech-giants-seek-solutions/",
-   "used_for": "Cooling at Meta Sarpy",
-   "from": "data/reference/cooling_overrides.csv; docs/methods.md; web/src/components/Cases.tsx"
   }
  ]
 }

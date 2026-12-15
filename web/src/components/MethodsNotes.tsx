@@ -1,9 +1,10 @@
 import type { Dataset } from '../data/types';
 import SOURCES from '../content/sources.json';
 import { useContext, type ReactNode } from 'react';
+import { BIBLIOGRAPHY } from '../content/bibliography';
 import { GAL_PER_PERSON_DAY, mgd } from '../util/format';
 import { siteRows, sitesCsv } from '../model/sitesCsv';
-import { ALL_SOURCES, aroundTitle, claimsUsing, filterSources } from '../model/methodsFilter';
+import { ALL_SOURCES, SOURCE_BY_ID, aroundTitle, claimsUsing, filterSources } from '../model/methodsFilter';
 import { CLEAR_CLAIMS, CLEAR_SOURCES } from '../state/methods';
 import { downloadText } from './Figure';
 import { Chip, Cite, FilterBar, Go, PageContext } from './methodsPage';
@@ -81,10 +82,27 @@ export function Sources() {
             <ul className="sources">{shown.filter(e => e.group === g).map(e => { const used = claimsUsing(e.id); const [before, title, after] = aroundTitle(e); return (
               <li key={e.id} id={`source-${e.id}`} className={m.hash === `source-${e.id}` ? 'target' : ''}>{before}<Cite id={e.id}>{title}</Cite>{after}
                 {e.more?.map((u, i) => <span key={u}>{' '}<Cite id={e.id} url={u}>{e.more_names![i]}</Cite></span>)}
-                <div className="muted">Used for: {e.used_for}. Used in {used ? <Go to={{ ...CLEAR_CLAIMS, cSource: e.id, hash: 'claims' }}>{count(used)}</Go> : count(0)}</div>
+                <div className="muted">Used for: {e.used_for}.{used > 0 && <> Used in <Go to={{ ...CLEAR_CLAIMS, cSource: e.id, hash: 'claims' }}>{count(used)}</Go></>}</div>
               </li>); })}</ul>
           </div>))}
         {!shown.length && <p className="none">No sources match these filters.</p>}
+      </div>
+    </>
+  );
+}
+
+/** APA annotated bibliography: a sample of the sources, checked one by one. */
+export function Bibliography() {
+  return (
+    <>
+      <p className="small muted">{BIBLIOGRAPHY.length} of the {ALL_SOURCES.length} sources above, in APA style.</p>
+      <div className="bibliography">
+        {BIBLIOGRAPHY.map(b => (
+          <div key={b.id}>
+            <p className="ref">{b.ref.split('*').map((t, i) => (i % 2 ? <i key={i}>{t}</i> : t))}{' '}
+              <a href={SOURCE_BY_ID.get(b.id)!.url} target="_blank" rel="noreferrer">{SOURCE_BY_ID.get(b.id)!.url}</a></p>
+            <p className="note">{b.note}</p>
+          </div>))}
       </div>
     </>
   );

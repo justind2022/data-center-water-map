@@ -26,7 +26,7 @@ export default function Claims({ sites, onShow }: { sites: [id: string, name: st
         <Chip name="Source" all="All sources" value={m.cSource} options={USED} onChange={cSource => set({ cSource })} />
       </FilterBar>
       {filters && <div className="filtered"><span>Filtered: <b>{filters}</b></span><button type="button" onClick={() => set(CLEAR_CLAIMS)}>✕ Clear</button></div>}
-      <div className="claim-scroll" tabIndex={0} role="region" aria-label="Every number on the map">
+      <div className="claim-scroll" tabIndex={0} role="region" aria-label="Where each number comes from">
         <table className="data claim-table">
           <thead><tr><th>Where</th><th>What it says</th><th>Source</th><th>How it’s calculated</th></tr></thead>
           <tbody>{shown.map((c, i) => { const all = cites(c); return (

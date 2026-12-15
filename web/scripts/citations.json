@@ -560,7 +560,8 @@
   "group": "Site-specific sources",
   "citation": "Yoganathan, A. (2026, July 9). Data centers can guzzle serious water. As some Nebraskans worry, tech giants seek solutions. Flatwater Free Press, in Nebraska Examiner.",
   "url": "https://nebraskaexaminer.com/2026/07/09/data-centers-can-guzzle-serious-water-as-some-nebraskans-worry-tech-giants-seek-solutions/",
-  "used_for": "Cooling at Meta Sarpy"
+  "used_for": "Cooling at Meta Sarpy",
+  "off_map": "case studies, not shown yet"
  },
  {
   "id": "openai-2026",

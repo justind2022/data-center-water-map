@@ -170,6 +170,10 @@ button.info:hover, button.info.on { background: var(--text-1); border-color: var
 .methods .inner { max-width: 1440px; } .methods { padding-top: 14px; scroll-padding-top: 12px; }
 .methods h1 { margin-bottom: 4px; } .methods h2 { margin-bottom: 6px; } .methods section > p { margin: 0 0 8px; } .methods section > h3 { margin: 14px 0 2px; }
 .methods section { padding: 22px 0 0; } .methods .todo { max-width: 980px; }
+.methods-summary { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 12px; line-height: 1.6; } .summary-text p { margin: 0 0 12px; } .summary-text p:last-child { margin: 0; }
+.summary-lists { display: grid; grid-template-rows: auto 1fr; gap: 12px; }
+.summary-text, .summary-lists > div { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-1); } .summary-lists h3 { margin: 0 0 4px; font-size: 14px; } .summary-lists ul { margin: 0; padding-left: 18px; font-size: 13.5px; } .summary-lists li { margin: 3px 0; }
+@media (max-width: 900px) { .methods-summary { grid-template-columns: minmax(0, 1fr); } }
 /* The calculation: two compact tables in the claims table's style, then the CSV. */
 .calc-table { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .calc-table table.data { font-size: 13px; } .calc-table table.data th, .calc-table table.data td { padding: 8px 12px; vertical-align: top; } .calc-table tr:last-child > * { border-bottom: 0; }
@@ -186,10 +190,11 @@ button.info:hover, button.info.on { background: var(--text-1); border-color: var
 td.none, p.none { padding: 16px; color: var(--text-2); }
 .source-scroll { max-height: calc(100vh - 200px); overflow: auto; padding: 10px 16px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); } .source-scroll h3 { margin: 14px 0 4px; } .source-scroll > div:first-child h3 { margin-top: 0; }
 .source-scroll li { padding: 3px 6px; margin: 4px 0 4px -6px !important; border-radius: 6px; } .source-scroll li.target { background: #fff4d6; }
+.bibliography { padding: 14px 18px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); font-size: 13.5px; line-height: 1.6; } .bibliography > div + div { margin-top: 16px; } .bibliography p { margin: 0; overflow-wrap: anywhere; } .bibliography .ref { padding-left: 32px; text-indent: -32px; } .bibliography .note { margin-top: 4px; padding-left: 32px; }
 .claim-scroll { max-height: calc(100vh - 220px); overflow: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); } .claim-table { min-width: 860px; table-layout: fixed; border-collapse: separate; border-spacing: 0; } .claim-table thead th { position: sticky; top: 0; z-index: 2; background: #f3f2ef; } .claim-table .group th { width: auto; padding-top: 12px; color: var(--text-1); font-weight: 650; } .claim-table th:nth-child(1) { width: 17%; } .claim-table th:nth-child(2) { width: 30%; } .claim-table th:nth-child(3) { width: 29%; }
 table.claim-table td { vertical-align: top; padding: 8px 12px; overflow-wrap: anywhere; } table.claim-table th { padding: 6px 12px; } .claim-table tr:last-child td { border-bottom: 0; } .claim-src + .claim-src, .claim-src + .more { margin-top: 3px; } .claim-table button.more { display: block; margin-top: 3px; padding: 0; border: 0; background: none; color: var(--text-2); font-size: inherit; } .claim-table button.more:hover { color: var(--text-1); text-decoration: underline; }
 .tag { display: inline-block; margin-top: 4px; padding: 0 7px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; white-space: nowrap; } .tag.src { background: #e6f6e8; border-color: #bfe5c5; color: #0b5e17; } .tag.calc { background: #eef4fb; border-color: #cfe0f5; color: #163f7a; }
-.methods details.section { margin-top: 0; } .methods #limitations details { max-width: 980px; } #sources details > p { margin: 8px 0; } .methods #limitations li { margin: 5px 0; font-size: 13px; }
+.methods details.section { margin-top: 0; } .methods #limitations details { max-width: 980px; } #sources details > p, #bibliography details > p { margin: 8px 0; } .methods #limitations li { margin: 5px 0; font-size: 13px; }
 @media (max-width: 1200px) {
   .panel { width: 320px; padding: 12px 14px; }
   .controls { width: 290px; }

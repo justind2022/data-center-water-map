@@ -912,7 +912,7 @@
     },
     {
      "id": "C034",
-     "where": "Hybrid / US average / Not published",
+     "where": "US average",
      "claim": "US average: an estimate of the average water rate across all US data centers",
      "kind": "sourced",
      "sources": [
@@ -1937,6 +1937,12 @@
        "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca"
       },
       {
+       "id": "usgs-watershed-names",
+       "short": "U.S. Geological Survey (n.d.). Watershed Boundary Dataset, 8-digit hydrologic units",
+       "citation": "U.S. Geological Survey. (n.d.). Watershed Boundary Dataset, 8-digit hydrologic units [Map service]. The National Map (accessed December 14, 2026).",
+       "url": "https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4"
+      },
+      {
        "id": "usgs-water-budget",
        "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
        "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
@@ -2100,6 +2106,12 @@
        "short": "Meta (2022). Public water reporting: Expanding the operating envelope",
        "citation": "Meta. (2022). Public water reporting: Expanding the operating envelope [Case study].",
        "url": "https://sustainability.atmeta.com/wp-content/uploads/2022/02/Public-Water-Reporting_Expanding-the-Operating-Envelope.pdf"
+      },
+      {
+       "id": "meta-2026-report",
+       "short": "Meta (2026). 2026 sustainability report: Reporting on fiscal year 2025, p. 39",
+       "citation": "Meta. (2026). 2026 sustainability report: Reporting on fiscal year 2025.",
+       "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/"
       },
       {
        "id": "epoch-data",

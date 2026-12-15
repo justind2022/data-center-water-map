@@ -50,7 +50,7 @@ describe('links between the page and the map', () => {
   it('nothing links to the removed site table', () => {
     const files = (readdirSync(SRC, { recursive: true }) as string[]).filter(x => /\.tsx?$/.test(x) && !x.includes('.test.')); expect(files.length).toBeGreaterThan(20);
     for (const x of files) expect(src(x), x).not.toMatch(/hash: ['"]sites['"]|#sites\b|SiteTable|forSite|[?&]for=/);
-    expect(SECTIONS.map(s => s[0])).toEqual(['summary', 'calculation', 'claims', 'sources', ...(SHOW_LIMITATIONS ? ['limitations'] : [])]); // no Verification section
+    expect(SECTIONS.map(s => s[0])).toEqual(['summary', 'calculation', 'claims', 'sources', 'bibliography', ...(SHOW_LIMITATIONS ? ['limitations'] : [])]); // no Verification section
   });
   it('every link to a section goes to one that exists, and a site panel goes to its own claims', () => {
     const ids = [...SECTIONS.map(s => s[0] as string), 'source-', 'limitations']; // the Limitations link only renders while it's shown
