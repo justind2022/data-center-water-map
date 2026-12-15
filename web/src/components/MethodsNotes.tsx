@@ -71,7 +71,7 @@ export function Sources() {
   const shown = filterSources(m); const filtered = Object.keys(CLEAR_SOURCES).some(k => m[k as keyof typeof CLEAR_SOURCES]);
   return (
     <>
-      <p className="small muted">Every source behind the map, each checked by hand.</p>
+      <p className="small muted">Every source behind the map.</p>
       <FilterBar label="Search sources" query={m.rQ} onQuery={rQ => set({ rQ })} count={`${shown.length} of ${ALL_SOURCES.length} sources`} onClear={filtered ? () => set(CLEAR_SOURCES) : undefined}>
         <Chip name="Group" all="All groups" value={m.rGroup} options={SOURCES.groups} onChange={rGroup => set({ rGroup })} />
       </FilterBar>
