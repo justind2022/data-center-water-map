@@ -17,5 +17,3 @@ export function MethodsLink({ to, className, children }: { to: Partial<MethodsSt
 export const FormulaLink = () => <div className="formula">Formula and sources: <MethodsLink to={{ hash: 'calculation' }}>Methods</MethodsLink></div>;
 /** On a site panel's Evidence and sources row: that site's claims, with their sources and calculations. */
 export const SiteMethodsLink = ({ site }: { site: string }) => <span className="fold-action" title="This site’s sources and calculations on Methods and sources"><MethodsLink to={{ cSite: site, hash: 'claims' }}>Methods{'\u00a0'}→</MethodsLink></span>;
-/** Last row of the overview panel: the overview's claims, with their sources and calculations. */
-export const OverviewMethodsLink = () => <p className="panel-methods"><MethodsLink to={{ cSection: 'Overview panel', hash: 'claims' }}><span>Sources and calculation</span><span aria-hidden="true">→</span></MethodsLink></p>;

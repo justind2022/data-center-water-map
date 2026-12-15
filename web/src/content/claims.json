@@ -1247,16 +1247,16 @@
        "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0"
       },
       {
+       "id": "corio-2024",
+       "short": "Corio (2024). Our work to build a more sustainable future in Arizona",
+       "citation": "Corio, A. P. (2024, March 14). Our work to build a more sustainable future in Arizona. Google.",
+       "url": "https://blog.google/outreach-initiatives/sustainability/google-carbon-free-data-center-arizona"
+      },
+      {
        "id": "hifld-utilities",
        "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Electric retail service territories",
        "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Electric retail service territories [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
        "url": "https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0"
-      },
-      {
-       "id": "eia-930-names",
-       "short": "U.S. Energy Information Administration (n.d.). EIA-930 reference tables",
-       "citation": "U.S. Energy Information Administration. (n.d.). EIA-930 reference tables [Data set] (accessed December 14, 2026).",
-       "url": "https://www.eia.gov/electricity/930-content/EIA930_Reference_Tables.xlsx"
       },
       {
        "id": "aps-2022",
@@ -1265,22 +1265,16 @@
        "url": "https://aps.com/runway"
       },
       {
-       "id": "corio-2024",
-       "short": "Corio (2024). Our work to build a more sustainable future in Arizona",
-       "citation": "Corio, A. P. (2024, March 14). Our work to build a more sustainable future in Arizona. Google.",
-       "url": "https://blog.google/outreach-initiatives/sustainability/google-carbon-free-data-center-arizona"
-      },
-      {
        "id": "galaxy-2026",
        "short": "Galaxy (2026). Galaxy secures ERCOT approval to double power capacity at Helios data center campus",
        "citation": "Galaxy. (2026, January). Galaxy secures ERCOT approval to double power capacity at Helios data center campus [Press release].",
        "url": "https://www.galaxy.com/newsroom/secures-ercot-approval-at-helios-data-center"
       },
       {
-       "id": "miller-2019",
-       "short": "Miller (2019). Stream Data Centers plans massive Phoenix campus",
-       "citation": "Miller, R. (2019, February 15). Stream Data Centers plans massive Phoenix campus. Data Center Frontier.",
-       "url": "https://www.datacenterfrontier.com/cloud/article/11429759/stream-data-centers-plans-massive-phoenix-campus"
+       "id": "johnson-2025",
+       "short": "Johnson (2025). Meta, Silicon Ranch partner on solar farm for South Carolina data center",
+       "citation": "Johnson, L. (2025, August 22). Meta, Silicon Ranch partner on solar farm for South Carolina data center. Utility Dive.",
+       "url": "https://www.utilitydive.com/news/meta-silicon-ranch-partner-south-carolina-solar-farm-aiken-data-center/758112/"
       },
       {
        "id": "montana-dakota-2023",
@@ -1289,16 +1283,22 @@
        "url": "https://www.psc.nd.gov/webdocs/case/23-0322/001-010.pdf"
       },
       {
+       "id": "miller-2019",
+       "short": "Miller (2019). Stream Data Centers plans massive Phoenix campus",
+       "citation": "Miller, R. (2019, February 15). Stream Data Centers plans massive Phoenix campus. Data Center Frontier.",
+       "url": "https://www.datacenterfrontier.com/cloud/article/11429759/stream-data-centers-plans-massive-phoenix-campus"
+      },
+      {
        "id": "oliver-2018",
        "short": "Oliver (2018). New data center will be large electricity customer for Dalton Utilities",
        "citation": "Oliver, C. (2018, November 30). New data center will be large electricity customer for Dalton Utilities. Dalton Daily Citizen.",
        "url": "https://daltoncitizen.com/2018/11/30/new-data-center-will-be-large-electricity-customer-for-dalton-utilities-2"
       },
       {
-       "id": "johnson-2025",
-       "short": "Johnson (2025). Meta, Silicon Ranch partner on solar farm for South Carolina data center",
-       "citation": "Johnson, L. (2025, August 22). Meta, Silicon Ranch partner on solar farm for South Carolina data center. Utility Dive.",
-       "url": "https://www.utilitydive.com/news/meta-silicon-ranch-partner-south-carolina-solar-farm-aiken-data-center/758112/"
+       "id": "eia-930-names",
+       "short": "U.S. Energy Information Administration (n.d.). EIA-930 reference tables",
+       "citation": "U.S. Energy Information Administration. (n.d.). EIA-930 reference tables [Data set] (accessed December 14, 2026).",
+       "url": "https://www.eia.gov/electricity/930-content/EIA930_Reference_Tables.xlsx"
       }
      ],
      "sites": "all",
@@ -1512,28 +1512,40 @@
        "url": "https://www.spacex.com/Mid-South"
       },
       {
+       "id": "leahy-2026",
+       "short": "Leahy (2026). Amazon details water and energy usage at New Carlisle data center",
+       "citation": "Leahy, K. (2026, October 28). Amazon details water and energy usage at New Carlisle data center. ABC57.",
+       "url": "https://abc57.com/news/amazon-details-water-and-energy-usage-at-new-carlisle-data-center"
+      },
+      {
+       "id": "smith-2025",
+       "short": "Smith (2025). An inside look: Abilene data center opens doors for facility tour",
+       "citation": "Smith, T. (2025, September 24). An inside look: Abilene data center opens doors for facility tour. Yahoo News.",
+       "url": "https://www.yahoo.com/news/articles/inside-look-abilene-data-center-031405132.html"
+      },
+      {
        "id": "guthrie-2025",
        "short": "Guthrie (2025). Infinite scale: The architecture behind the Azure AI superfactory",
        "citation": "Guthrie, S. (2025, November 12). Infinite scale: The architecture behind the Azure AI superfactory. Official Microsoft Blog.",
        "url": "https://blogs.microsoft.com/blog/2025/11/12/infinite-scale-the-architecture-behind-the-azure-ai-superfactory/"
       },
       {
+       "id": "kaeding-2025",
+       "short": "Kaeding (2025). Microsoft data centers will use up to 8.4M gallons of water each year, records show",
+       "citation": "Kaeding, D. (2025, September 17). Microsoft data centers will use up to 8.4M gallons of water each year, records show. WPR.",
+       "url": "https://www.wpr.org/news/microsoft-data-centers-8-million-gallons-water-each-year"
+      },
+      {
+       "id": "amazon-2026-madison-county",
+       "short": "Amazon (2026). Amazon data center overview: Madison County, Mississippi",
+       "citation": "Amazon. (2026). Amazon data center overview: Madison County, Mississippi [Brochure]. Hosted by the City of Ridgeland.",
+       "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf"
+      },
+      {
        "id": "lake-mariner",
        "short": "Lake Mariner Data (n.d.). FAQ",
        "citation": "Lake Mariner Data. (n.d.). FAQ (accessed December 14, 2026).",
        "url": "https://www.lakemarinerdata.com/faq"
-      },
-      {
-       "id": "meta-cheyenne",
-       "short": "Meta (2026). Meta’s Cheyenne data center",
-       "citation": "Meta. (2026, September). Meta’s Cheyenne data center [Fact sheet].",
-       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Cheyenne-Data-Center.pdf"
-      },
-      {
-       "id": "meta-aiken",
-       "short": "Meta (2026). Meta’s Aiken data center",
-       "citation": "Meta. (2026, September). Meta’s Aiken data center [Fact sheet].",
-       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Aiken-Data-Center.pdf"
       },
       {
        "id": "meta-rosemount",
@@ -1554,10 +1566,10 @@
        "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Metas-Temple-Data-Center.pdf"
       },
       {
-       "id": "smith-2025",
-       "short": "Smith (2025). An inside look: Abilene data center opens doors for facility tour",
-       "citation": "Smith, T. (2025, September 24). An inside look: Abilene data center opens doors for facility tour. Yahoo News.",
-       "url": "https://www.yahoo.com/news/articles/inside-look-abilene-data-center-031405132.html"
+       "id": "meta-cheyenne",
+       "short": "Meta (2026). Meta’s Cheyenne data center",
+       "citation": "Meta. (2026, September). Meta’s Cheyenne data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Cheyenne-Data-Center.pdf"
       },
       {
        "id": "gates-2026",
@@ -1566,22 +1578,10 @@
        "url": "https://www.everythinglubbock.com/news/latest/south-plains-data-centers-could-be-the-first-test-of-new-utility-regulations/"
       },
       {
-       "id": "kaeding-2025",
-       "short": "Kaeding (2025). Microsoft data centers will use up to 8.4M gallons of water each year, records show",
-       "citation": "Kaeding, D. (2025, September 17). Microsoft data centers will use up to 8.4M gallons of water each year, records show. WPR.",
-       "url": "https://www.wpr.org/news/microsoft-data-centers-8-million-gallons-water-each-year"
-      },
-      {
-       "id": "leahy-2026",
-       "short": "Leahy (2026). Amazon details water and energy usage at New Carlisle data center",
-       "citation": "Leahy, K. (2026, October 28). Amazon details water and energy usage at New Carlisle data center. ABC57.",
-       "url": "https://abc57.com/news/amazon-details-water-and-energy-usage-at-new-carlisle-data-center"
-      },
-      {
-       "id": "amazon-2026-madison-county",
-       "short": "Amazon (2026). Amazon data center overview: Madison County, Mississippi, p. 2",
-       "citation": "Amazon. (2026). Amazon data center overview: Madison County, Mississippi [Brochure]. Hosted by the City of Ridgeland.",
-       "url": "https://www.ridgelandms.org/wp-content/uploads/2026/06/Madison-County-MS-Brochure_DIGITAL-VERSION.pdf"
+       "id": "meta-aiken",
+       "short": "Meta (2026). Meta’s Aiken data center",
+       "citation": "Meta. (2026, September). Meta’s Aiken data center [Fact sheet].",
+       "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Aiken-Data-Center.pdf"
       }
      ],
      "sites": [
@@ -1941,38 +1941,6 @@
        "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
        "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
        "url": "https://doi.org/10.5066/P1CFYEHO"
-      }
-     ],
-     "sites": "all",
-     "show": {
-      "target": "site-evidence",
-      "site": "google_pryor_north"
-     }
-    },
-    {
-     "id": "C083",
-     "where": "Technical details",
-     "claim": "Water rate (WUE), 50% utilization and watershed code",
-     "kind": "calculated",
-     "how": "The inputs to the direct water calculation",
-     "sources": [
-      {
-       "id": "epoch-data",
-       "short": "Epoch AI (2026). AI data centers",
-       "citation": "Epoch AI. (2026). AI data centers [Data set, including building-by-building site timelines]. CC BY 4.0. Retrieved December 4, 2026.",
-       "url": "https://epoch.ai/data/ai-data-centers"
-      },
-      {
-       "id": "lbnl-2024",
-       "short": "Shehabi et al. (2024). 2024 United States data center energy usage report (LBNL-2001637), pp. 6, 47, 48",
-       "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
-       "url": "https://doi.org/10.71468/P1WC7Q"
-      },
-      {
-       "id": "usgs-watersheds",
-       "short": "U.S. Geological Survey (2020). Watershed Boundary Dataset, October 2020 version",
-       "citation": "U.S. Geological Survey. (2020). Watershed Boundary Dataset, October 2020 version [Data set]. ScienceBase.",
-       "url": "https://www.sciencebase.gov/catalog/item/67082a0fd34e969edc5a1cca"
       }
      ],
      "sites": "all",

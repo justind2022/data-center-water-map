@@ -10,7 +10,7 @@ import GridMix from './GridMix';
 import CoolingTypes from './CoolingTypes';
 import { Fold, Info } from './Info';
 import { HL } from '../content/highlights';
-import { FormulaLink, OverviewMethodsLink, SiteMethodsLink } from '../state/nav';
+import { FormulaLink, SiteMethodsLink } from '../state/nav';
 import Evidence from './Evidence';
 import { cityState, ownerName } from '../util/place';
 import { peakText } from '../util/peak';
@@ -220,7 +220,6 @@ export function EmptyPanel({ ds, cooling, sites, results, label, onOpen }: { ds:
           <dt>Drop a data center</dt><dd>place your own anywhere; drop two to compare</dd>
         </dl>
       </Fold>
-      <OverviewMethodsLink />
     </div>
   );
 }

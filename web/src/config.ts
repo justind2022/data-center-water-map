@@ -10,3 +10,9 @@ export const SHOW_FINDINGS = false;
  * The intro lines, tables and sources in Cases.tsx are kept; set this to true to show them again.
  */
 export const SHOW_CASE_STUDIES: boolean = false;
+
+/**
+ * SHOW_LIMITATIONS: while false, the Limitations section on Methods and sources is hidden (its nav entry and the link to it
+ * from The calculation too). The text is kept in MethodsNotes.tsx; set this to true to show it again.
+ */
+export const SHOW_LIMITATIONS: boolean = false;

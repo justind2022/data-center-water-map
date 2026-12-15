@@ -9,6 +9,9 @@ import { AWS_NA, AWS_OHIO, EPOCH, EPRI, GOODYEAR_CITY, GOOGLE, LBNL, META, MS_AR
 
 const LEVEL: Record<number, string> = { 1: 'The operator’s own figure, reported or stated', 2: 'Rate from the operator’s own reports', 3: 'Published rate for this kind of cooling', 4: 'US average rate' };
 
+/** The site's water rate, as it reads in a sentence: " (2.05 L/kWh)". */
+const rate = (v: number) => <span className="nowrap">({+v.toFixed(v < 0.1 ? 3 : 2)} L/kWh)</span>;
+
 const Src = ({ href, children = 'Source' }: { href: string; children?: ReactNode }) => <a className="src" href={href} target="_blank" rel="noreferrer">{children} ↗</a>;
 
 const reporter = (url: string | null) => (url?.includes('google') ? 'Google' : url?.includes('meta') ? 'Meta' : url?.includes('spacex') ? 'SpaceX' : 'The operator');
@@ -25,18 +28,18 @@ function Statement({ p }: { p: Site['p'] }): ReactNode {
 
 /** Where the water number on screen comes from: one or two sentences and the link behind it. */
 function waterSource({ p }: Site, r: WaterResult, state: AppState): ReactNode {
-  if (state.cooling === 'avg') return <>Simulated using the average US data center’s rate from Lawrence Berkeley National Lab (LBNL). <Src href={LBNL}>LBNL 2024</Src></>;
-  if (state.cooling === 'dry' || state.cooling === 'evap') return <>Simulated using the {state.cooling === 'dry' ? 'dry' : 'evaporative'}-cooling rate from the Electric Power Research Institute (EPRI). <Src href={EPRI}>EPRI 2025</Src></>;
+  if (state.cooling === 'avg') return <>Simulated using the average US data center’s rate from Lawrence Berkeley National Lab (LBNL) {rate(r.wue)}. <Src href={LBNL}>LBNL 2024</Src></>;
+  if (state.cooling === 'dry' || state.cooling === 'evap') return <>Simulated using the {state.cooling === 'dry' ? 'dry' : 'evaporative'}-cooling rate from the Electric Power Research Institute (EPRI) {rate(r.wue)}. <Src href={EPRI}>EPRI 2025</Src></>;
   if (p.verified_kind === 'statement') return <Statement p={p} />;
-  if (p.verified && r.basis !== 'reported') return <>Estimated with a rate from this site’s own reported water ({p.reported_year}). {p.reported_source && <Src href={p.reported_source}>{reporter(p.reported_source)} report</Src>}</>;
+  if (p.verified && r.basis !== 'reported') return <>Estimated with a rate from this site’s own reported water ({p.reported_year}), {+r.wue.toFixed(r.wue < 0.1 ? 3 : 2)} L/kWh. {p.reported_source && <Src href={p.reported_source}>{reporter(p.reported_source)} report</Src>}</>;
   if (r.basis === 'reported') return <>{reporter(p.reported_source)} reports {p.reported_source?.includes('spacex') ? `about 820,000 gallons a day for ${p.name} (read in ${p.reported_year})` : `${galYr(p.reported_gal_yr!)} consumed at its ${p.reported_location} campus in ${p.reported_year}`}. {p.reported_source && <Src href={p.reported_source}>{reporter(p.reported_source)} report</Src>}</>;
-  if (p.cooling_class === 'evaporative_google_pooled') return <>Estimated with a rate we calculated from 7 other Google sites with cooling towers: the water Google reported, divided by the electricity we estimate they used. <Src href={GOOGLE}>Google 2026 report</Src></>;
-  if (p.evidence_tier === 2 && p.rate_basis?.startsWith('Meta')) return <>Estimated with the average Meta reports across its own data centers for 2025. <Src href={META}>Meta 2026 report</Src></>;
-  if (p.evidence_tier === 2) { const ohio = !!p.rate_basis?.includes('Ohio'); return <>Estimated with the 2025 average Amazon reports for its {ohio ? 'Ohio' : 'North America'} data centers. <Src href={ohio ? AWS_OHIO : AWS_NA}>AWS fact sheet</Src></>; }
+  if (p.cooling_class === 'evaporative_google_pooled') return <>Estimated with a rate we calculated from 7 other Google sites with cooling towers {rate(r.wue)}: the water Google reported, divided by the electricity we estimate they used. <Src href={GOOGLE}>Google 2026 report</Src></>;
+  if (p.evidence_tier === 2 && p.rate_basis?.startsWith('Meta')) return <>Estimated with the average Meta reports across its own data centers for 2025 {rate(r.wue)}. <Src href={META}>Meta 2026 report</Src></>;
+  if (p.evidence_tier === 2) { const ohio = !!p.rate_basis?.includes('Ohio'); return <>Estimated with the 2025 average Amazon reports for its {ohio ? 'Ohio' : 'North America'} data centers {rate(r.wue)}. <Src href={ohio ? AWS_OHIO : AWS_NA}>AWS fact sheet</Src></>; }
   if (p.name === 'Microsoft Goodyear') return <><b>Upper bound: based on Microsoft’s regional withdrawal rate; consumption is lower.</b> Buildings 1–3 (about 142 MW) use Microsoft’s Phoenix-area rate, 1.19 L/kWh: the water it withdrew there in the year to June 2025 ÷ the electricity it used, adjusted to IT electricity. Building 4 (about 60 MW) uses EPRI’s dry example, 0.2, because the 2023 city agreement requires air cooling from the fourth building on. Together: 0.90. <Src href={MS_FACTS}>Microsoft data, p. 25</Src><Src href={MS_ARIZONA}>Microsoft Arizona</Src><Src href={GOODYEAR_CITY}>City agreement</Src><Src href={EPRI}>EPRI 2025</Src></>;
-  if (p.cooling_class === 'mixed') return <>Estimated with EPRI’s example rates: evaporative for Building 1 (47 MW) and dry for the rest (191 MW), weighted by power. <Src href={EPRI}>EPRI 2025</Src></>;
-  if (p.evidence_tier === 3) return <>Estimated with an example rate from the Electric Power Research Institute (EPRI) for a data center with {p.cooling_label === 'Evaporative' ? 'water-cooled chillers' : 'liquid cooling and dry coolers'}. <Src href={EPRI}>EPRI 2025</Src></>;
-  return <>Estimated with the average US data center’s rate, because this site’s cooling design isn’t public. <Src href={LBNL}>LBNL 2024</Src></>;
+  if (p.cooling_class === 'mixed') return <>Estimated with EPRI’s example rates: evaporative for Building 1 (47 MW) and dry for the rest (191 MW), weighted by power: {+r.wue.toFixed(2)} L/kWh. <Src href={EPRI}>EPRI 2025</Src></>;
+  if (p.evidence_tier === 3) return <>Estimated with an example rate from the Electric Power Research Institute (EPRI) for a data center with {p.cooling_label === 'Evaporative' ? 'water-cooled chillers' : 'liquid cooling and dry coolers'} {rate(r.wue)}. <Src href={EPRI}>EPRI 2025</Src></>;
+  return <>Estimated with the average US data center’s rate {rate(r.wue)}, because this site’s cooling design isn’t public. <Src href={LBNL}>LBNL 2024</Src></>;
 }
 
 const epochList = (s: string) => s.split(' + ').filter(x => x !== 'Unknown').map(x => x.toLowerCase()).join(' and ');
@@ -78,7 +81,6 @@ export default function Evidence({ site, r, ds, state }: { site: Site; r: WaterR
       <p>{coolingSource(site)}</p>
       <h4>Where is it?</h4>
       <p>{p.address?.trim() ? <>{p.address.trim()}. </> : ''}{PLACED[p.geocode_method] ?? ''} It’s in the {ws?.outlet_name} watershed, which collects water from {fmtNum(ws?.upstream_km2 ?? 0)} km² of land.</p>
-      <p className="tech">Technical details: WUE {r.wue} L/kWh · {ds.constants.utilization * 100}% utilization · USGS watershed code (HUC8) {p.huc8}</p>
     </div>
   );
 }

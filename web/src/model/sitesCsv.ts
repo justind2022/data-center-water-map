@@ -33,7 +33,7 @@ const COLUMNS: [string, string, (r: Row) => string | number, 'sum'?][] = [
   ['status', 'Source: operating as of December 2026, from Epoch AI', () => 'Operating'],
   ['it_power_mw', `Source: Epoch AI, ${EPOCH}`, r => r.mw, 'sum'],
   ['cooling_type', 'Note: evidence in each site’s panel on the map', r => r.p.cooling_label],
-  ['evidence_level', 'Note: 1 is the strongest evidence; see Evidence levels on the Methods and sources page', r => r.level],
+  ['evidence_level', 'Note: 1 is the strongest evidence: 1 = the operator’s own figure (reported or stated), 2 = a rate from the operator’s reports, 3 = a published rate for this kind of cooling', r => r.level],
   ['basis', 'Note: reported or stated by the operator, or our estimate', r => r.basis],
   ['water_rate_l_per_kwh', 'Note: source in the next two columns. At level 1 the rate is worked back from the operator’s figure, using the power running at the time', r => r.rate],
   ['water_rate_source', 'Note: where the rate comes from', r => r.rateFrom.name],

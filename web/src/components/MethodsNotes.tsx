@@ -2,63 +2,33 @@ import type { Dataset } from '../data/types';
 import SOURCES from '../content/sources.json';
 import { useContext, type ReactNode } from 'react';
 import { GAL_PER_PERSON_DAY, mgd } from '../util/format';
-import { DRY_LOW_MEASURED_L_PER_KWH } from '../model/water';
-import { LEVEL_LABEL, siteRows, sitesCsv } from '../model/sitesCsv';
+import { siteRows, sitesCsv } from '../model/sitesCsv';
 import { ALL_SOURCES, aroundTitle, claimsUsing, filterSources } from '../model/methodsFilter';
 import { CLEAR_CLAIMS, CLEAR_SOURCES } from '../state/methods';
 import { downloadText } from './Figure';
 import { Chip, Cite, FilterBar, Go, PageContext } from './methodsPage';
 import { SHOW_FINDINGS } from '../config';
 
-/** Formulas, shared numbers and assumptions: the one place the map's notes point to. */
+/** The formulas, with the shared numbers written in, each with its source: the one place the map's notes point to. */
 export function Calculation({ ds }: { ds: Dataset }) {
   const c = ds.constants; const L = c.liters_per_gallon.toFixed(3);
-  const n = (f: (p: Dataset['sites'][number]['p']) => boolean) => ds.sites.filter(s => s.p.mw_current > 0 && f(s.p)).length;
-  const numbers: [string, string, ReactNode][] = [
-    ['Utilization', `${c.utilization * 100}%`, <>how hard the computers run on average, as assumed by <Cite id="lbnl-2024">LBNL 2024</Cite></>],
-    ['PUE', `${c.pue}`, <>a site’s total electricity ÷ its IT electricity, US average, <Cite id="lbnl-2024">LBNL 2024</Cite></>],
-    ['Dry rate', `${c.wue_low_l_per_kwh} L/kWh`, <>a 150 MW example with liquid cooling and dry coolers, <Cite id="epri-2025">EPRI 2025</Cite></>],
-    ['Evaporative rate', `${c.wue_high_l_per_kwh} L/kWh`, <>a similar example with water-cooled chillers, <Cite id="epri-2025">EPRI 2025</Cite></>],
-    ['US average rate', `${c.wue_typical_l_per_kwh} L/kWh`, <>used only when simulating cooling or placing your own site, <Cite id="lbnl-2024">LBNL 2024</Cite></>],
-    ['Google’s rate', `${c.wue_google_evap_pooled_l_per_kwh} L/kWh`, <>our calculation: water reported at 7 Google sites with cooling towers ÷ our estimate of their electricity, <Cite id="google-2026">Google 2026</Cite></>],
-    ['Lowest dry rate', `${DRY_LOW_MEASURED_L_PER_KWH} L/kWh`, <>our calculation for Google Storey County, behind “Likely high” in the site panels, <Cite id="google-2026">Google 2026</Cite></>],
-    ['Home water use', `${GAL_PER_PERSON_DAY} gallons`, <>per person per day, for “about what … people use at home”, <Cite id="epa-2026">EPA 2026</Cite></>],
+  const steps: [string, ReactNode, ReactNode][] = [
+    ['Electricity (IT kWh)', <>IT power (MW) × 1,000 × 8,760 hours × {c.utilization * 100}% utilization</>, <>IT power: <Cite id="epoch-data">Epoch AI</Cite><br />Utilization: <Cite id="lbnl-2024">LBNL 2024</Cite></>],
+    ['Direct (on-site) water, gal', <>IT kWh × water rate (L/kWh) ÷ {L} L/gal</>, <>Water rate: each site’s panel on the map</>],
+    ['% of typical flow', <>direct gallons ÷ median monthly streamflow at the watershed’s outlet</>, <>Streamflow: <Cite id="usgs-water-budget">USGS 2024</Cite></>],
+    ['Indirect (off-site) water, gal', <>IT kWh × PUE {c.pue} × grid water factor (L/kWh) ÷ {L} L/gal</>, <>Grid water factor: <Cite id="siddik-2024-data">Siddik et al. 2024</Cite><br />PUE: <Cite id="lbnl-2024">LBNL 2024</Cite></>],
+    ['Water stress', <>1 − (streamflow − water used up) ÷ median streamflow, plus the site’s direct % of flow, up to 1</>, <>Stress index: <Cite id="usgs-stress-definition">USGS 2025</Cite></>],
+    ['People at home', <>gallons per day ÷ {GAL_PER_PERSON_DAY} gallons per person</>, <>Gallons per person: <Cite id="epa-2026">EPA 2026</Cite></>],
   ];
   const rows = siteRows(ds); const sum = (k: 'directMgd' | 'indirectMgd') => mgd(rows.reduce((t, r) => t + r[k], 0) * 365e6);
   return (
     <>
-    <div className="calc">
-      <div>
-        <h3>Formulas</h3>
-        <ol>
-          <li><b>Electricity (IT kWh)</b> = <Cite id="epoch-data">IT power in MW</Cite> × 1,000 × 8,760 hours × utilization</li>
-          <li><b>Direct (on-site) gallons</b> = IT kWh × water rate (WUE, source in each site’s panel on the map) ÷ {L} liters per gallon. For verified sites, the operator’s own figure instead</li>
-          <li><b>% of typical flow</b> = direct gallons ÷ <Cite id="usgs-water-budget">median monthly streamflow</Cite> at the watershed’s outlet</li>
-          <li><b>Indirect (off-site) gallons</b> = IT kWh × PUE × <Cite id="siddik-2024-data">the grid’s water factor</Cite> ÷ {L}</li>
-          <li><b>Water stress</b> = 1 − (streamflow − water used up) ÷ median streamflow, the USGS <Cite id="usgs-stress-definition">supply and use index</Cite>. A site adds its direct % of typical flow, up to 1</li>
-        </ol>
-        <h3>Evidence levels</h3>
-        <ul className="plain">
-          <li><b>{LEVEL_LABEL.reported}</b> ({n(p => p.verified_kind === 'reported')}): the operator’s reported water for the same buildings</li>
-          <li><b>{LEVEL_LABEL.stated}</b> ({n(p => p.verified_kind === 'statement')}): a direct statement or projection for that site, quoted in its panel</li>
-          <li><b>{LEVEL_LABEL.operatorRate}</b> ({n(p => p.evidence_tier === 2)}): our estimate, with a rate from the operator’s own reports</li>
-          <li><b>{LEVEL_LABEL.publishedRate}</b> ({n(p => p.evidence_tier === 3)}): our estimate, with a published rate for this kind of cooling</li>
-        </ul>
+      <div className="calc-table"><table className="data calc-formulas"><tbody>{steps.map(([name, formula, from], i) => (
+        <tr key={name}><td className="step-n">{i + 1}</td><th scope="row">{name}</th><td className="formula">{formula}</td><td className="from">{from}</td></tr>))}</tbody></table></div>
+      <div className="calc-csv">
+        <button type="button" onClick={() => downloadText('data_center_water_sites.csv', sitesCsv(ds))}>Download all sites (CSV)</button>
+        <span>Inputs and results for the {rows.length} operating sites on the map. They add up to the overview totals: {sum('directMgd')} million gallons a day on site and {sum('indirectMgd')} off site.</span>
       </div>
-      <div>
-        <h3>Shared numbers</h3>
-        <table className="data numbers"><tbody>{numbers.map(([name, value, from]) => <tr key={name}><th scope="row">{name}</th><td className="nowrap"><b>{value}</b></td><td>{from}</td></tr>)}</tbody></table>
-        <h3>Assumptions</h3>
-        <ul>
-          <li>Each site uses water at the same rate all year (our assumption).</li>
-          <li>A typical month is the median of that month over 2010–2020, at the outlet of the site’s <Cite id="usgs-watersheds">HUC8 watershed</Cite>.</li>
-          <li>Grid water factors are <Cite id="siddik-2024">2022 averages for each regional grid</Cite>, without evaporation from hydropower reservoirs (our choice, explained under <Go to={{ hash: 'limitations' }}>Limitations</Go>).</li>
-          <li>The steps on the map’s color scales are round numbers we chose, not risk levels.</li>
-        </ul>
-      </div>
-    </div>
-    <p className="csv"><button type="button" className="link" onClick={() => downloadText('data_center_water_sites.csv', sitesCsv(ds))}>Download all sites (CSV)</button>
-      <span className="muted">Inputs and results for the {rows.length} operating sites on the map. They add up to the overview totals: {sum('directMgd')} million gallons a day on site and {sum('indirectMgd')} off site.</span></p>
     </>
   );
 }
@@ -100,7 +70,7 @@ export function Sources() {
   const shown = filterSources(m); const filtered = Object.keys(CLEAR_SOURCES).some(k => m[k as keyof typeof CLEAR_SOURCES]);
   return (
     <>
-      <p className="small muted">Every source behind the map, checked by a script (web/scripts/build-sources.mjs). Code and data: <a href="https://github.com/justind2022/data-center-water-map">github.com/justind2022/data-center-water-map</a>.</p>
+      <p className="small muted">Every source behind the map, each checked by hand.</p>
       <FilterBar label="Search sources" query={m.rQ} onQuery={rQ => set({ rQ })} count={`${shown.length} of ${ALL_SOURCES.length} sources`} onClear={filtered ? () => set(CLEAR_SOURCES) : undefined}>
         <Chip name="Group" all="All groups" value={m.rGroup} options={SOURCES.groups} onChange={rGroup => set({ rGroup })} />
       </FilterBar>

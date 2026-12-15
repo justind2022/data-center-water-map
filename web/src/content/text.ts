@@ -15,10 +15,6 @@ export const PROJECT_GOALS: { title: string; text: string }[] = [
 ];
 /** Methods and sources tab, above the calculation. */
 export const METHODS_SUMMARY = '';
-/** Methods and sources tab, Verification section: how the team checked the numbers. */
-export const VERIFICATION_NOTE = '';
-/** One line beside the collapsed Sources heading: what was checked, in short. */
-export const VERIFICATION_SUMMARY = '';
 export const AI_DISCLOSURE = '';
 export const CONTRIBUTIONS: { intro: string; people: { name: string; items: string[] }[] } | null = {
   intro: 'The contributions between Justin Dang and Joohyun Cha were approximately 50/50. The breakdown of work was as follows:',

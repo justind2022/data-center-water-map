@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { buildDataset } from '../data/load';
 import { HL } from '../content/highlights';
+import { SHOW_LIMITATIONS } from '../config';
 import { NO_FILTERS, SECTIONS, type MethodsState } from '../state/methods';
 import { ALL_CLAIMS, ALL_SOURCES, SOURCE_BY_ID, aroundTitle, claimsUsing, filterClaims, filterSources } from './methodsFilter';
 
@@ -49,13 +50,13 @@ describe('links between the page and the map', () => {
   it('nothing links to the removed site table', () => {
     const files = (readdirSync(SRC, { recursive: true }) as string[]).filter(x => /\.tsx?$/.test(x) && !x.includes('.test.')); expect(files.length).toBeGreaterThan(20);
     for (const x of files) expect(src(x), x).not.toMatch(/hash: ['"]sites['"]|#sites\b|SiteTable|forSite|[?&]for=/);
-    expect(SECTIONS.map(s => s[0])).toEqual(['summary', 'calculation', 'claims', 'sources', 'limitations', 'verification']);
+    expect(SECTIONS.map(s => s[0])).toEqual(['summary', 'calculation', 'claims', 'sources', ...(SHOW_LIMITATIONS ? ['limitations'] : [])]); // no Verification section
   });
-  it('every link to a section goes to one that exists, and the side panels go to their own claims', () => {
-    const ids = [...SECTIONS.map(s => s[0] as string), 'source-'];
+  it('every link to a section goes to one that exists, and a site panel goes to its own claims', () => {
+    const ids = [...SECTIONS.map(s => s[0] as string), 'source-', 'limitations']; // the Limitations link only renders while it's shown
     for (const x of ['state/nav.tsx', 'components/Methods.tsx', 'components/MethodsNotes.tsx', 'components/Claims.tsx']) for (const [, h] of src(x).matchAll(/hash: '([^']+)'/g)) expect(ids, `${x} ${h}`).toContain(h);
-    const nav = src('state/nav.tsx'), panels = src('components/Panels.tsx'); expect(nav).toContain("{ cSite: site, hash: 'claims' }"); expect(nav).toContain("{ cSection: 'Overview panel', hash: 'claims' }");
-    expect(panels).toMatch(/title="Evidence and sources"[^\n]*<SiteMethodsLink site=\{p\.id\} \/>/); expect(panels).toContain('<OverviewMethodsLink />'); expect(filterClaims(f({ cSection: 'Overview panel' })).length).toBeGreaterThan(5);
+    const nav = src('state/nav.tsx'), panels = src('components/Panels.tsx'); expect(nav).toContain("{ cSite: site, hash: 'claims' }");
+    expect(panels).toMatch(/title="Evidence and sources"[^\n]*<SiteMethodsLink site=\{p\.id\} \/>/); expect(filterClaims(f({ cSection: 'Overview panel' })).length).toBeGreaterThan(5);
   });
   it('the map’s ⓘ notes cite no shared constant, formula or source directly: they link to Methods', () => {
     for (const file of ['Panels', 'Controls', 'Legend', 'CoolingTypes']) {

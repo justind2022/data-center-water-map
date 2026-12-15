@@ -97,6 +97,11 @@ const offMap = citations.filter(c => c.off_map);
 const wronglyOff = offMap.filter(c => [c.url, ...(c.more ?? []), ...(c.aliases ?? [])].some(u => usedByMap.has(norm(u))));
 // Every citation has a short, permanent id (citations.json), used in links like ?view=methods#source-lbnl-2024.
 const badId = citations.filter((c, i) => !/^[a-z0-9-]+$/.test(c.id ?? '') || citations.findIndex(x => x.id === c.id) !== i);
+// Every link a site panel on the map can show (the operating sites) and their grid-region sources must be in the published list.
+const listed = new Set(citations.filter(c => !c.off_map).flatMap(c => [c.url, ...(c.more ?? []), ...(c.aliases ?? [])].map(norm)));
+const visible = new Set([...processed.filter(p => p.mw_current > 0).flatMap(p => Object.entries(p).filter(([k]) => !k.startsWith('corroboration')).flatMap(([, v]) => JSON.stringify(v ?? '').match(URL_RE) ?? [])),
+  ...parseCsv(readFileSync(join(refDir, 'site_balancing_authority.csv'), 'utf8')).filter(r => !planned.has(r.site)).flatMap(r => r.source_url.match(URL_RE) ?? [])].map(u => u.replace(/["\\]+$/, '')));
+const notListed = [...visible].filter(u => !listed.has(norm(u)));
 const entries = citations.filter(c => !c.off_map)
   .map(c => ({ id: c.id, group: c.group, short: shortCitation(c.citation), citation: c.citation, url: c.url, ...(c.more ? { more: c.more, more_names: c.more_names } : {}), used_for: c.used_for, from: [...usedBy.get(c)].sort().join('; ') }))
   .sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.citation.localeCompare(b.citation, 'en'));
@@ -110,6 +115,7 @@ console.log(`kept out of the list (${offMap.length}):`); for (const c of offMap)
 for (const c of wronglyOff) console.error(`MARKED OFF THE MAP, BUT THE MAP USES IT: ${c.citation}`);
 for (const v of uncited) console.error(`NO CITATION: ${v.url} (cited in ${[...v.from].join(', ')})`);
 for (const c of unused) console.error(`CITATION NOT USED ANYWHERE: ${c.citation}`);
+for (const u of notListed) console.error(`SHOWN ON THE SITE BUT NOT IN THE SOURCES LIST: ${u}`);
 for (const c of badId) console.error(`MISSING OR REPEATED ID: ${c.citation}`);
 for (const c of badGroup) console.error(`UNKNOWN GROUP "${c.group}": ${c.citation}`);
-if (uncited.length || unused.length || badGroup.length || wronglyOff.length || badId.length) process.exit(1);
+if (uncited.length || unused.length || badGroup.length || wronglyOff.length || badId.length || notListed.length) process.exit(1);
