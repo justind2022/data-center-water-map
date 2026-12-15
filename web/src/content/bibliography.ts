@@ -22,7 +22,7 @@ export const BIBLIOGRAPHY: { id: string; ref: string; note: string }[] = [
   },
   {
     id: 'jean-2026',
-    ref: 'Jean, R. (2026, May 8). *As data centers boom, Wyomingites want to know where the water’s coming from*. Cowboy State Daily.',
+    ref: 'Jean, R. (2026, May 8). As data centers boom, Wyomingites want to know where the water’s coming from. *Cowboy State Daily*.',
     note: 'This newspaper article from the Cowboy State Daily is used for the claim that the Meta Cheyenne Data Center uses closed-loop cooling. It has been verified to communicate this through the form of a quote from the Cheyenne mayor stating that newly built data centers must use closed-loop cooling. As a local newspaper, this source is only somewhat credible. However, it has also been cross-referenced and validated with another source, Meta’s own fact sheet on the Cheyenne Data Center, making this claim highly credible.',
   },
   {
