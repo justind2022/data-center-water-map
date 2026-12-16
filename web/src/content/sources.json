@@ -77,6 +77,15 @@
    "from": "docs/methods.md"
   },
   {
+   "id": "usgs-nrcs-2009",
+   "group": "Datasets",
+   "short": "U.S. Geological Survey & Natural Resources Conservation Service (2009). Federal guidelines, requirements, and procedures for the national Watershed Boundary Dataset (Techniques and Methods 11–A3)",
+   "citation": "U.S. Geological Survey & Natural Resources Conservation Service. (2009). Federal guidelines, requirements, and procedures for the national Watershed Boundary Dataset (Techniques and Methods 11–A3). U.S. Geological Survey.",
+   "url": "https://pubs.usgs.gov/tm/11/a3/pdf/tm11-a3_1ed.pdf",
+   "used_for": "Average size of a HUC‑8 subbasin (p. 23)",
+   "from": "average subbasin size (methods summary)"
+  },
+  {
    "id": "usgs-watersheds",
    "group": "Datasets",
    "short": "U.S. Geological Survey (2020). Watershed Boundary Dataset, October 2020 version",
@@ -149,15 +158,6 @@
    "from": "data/reference/cooling_overrides.csv; data/reference/operator_statements.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
-   "id": "amazon-2026-aws-cloud",
-   "group": "Water use rates and constants",
-   "short": "Amazon (2026). AWS Cloud: Sustainability",
-   "citation": "Amazon. (2026). AWS Cloud: Sustainability (accessed December 14, 2026).",
-   "url": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
-   "used_for": "AWS’s rate counts water withdrawn",
-   "from": "AWS defines its rate as water withdrawn (limitations)"
-  },
-  {
    "id": "epri-2025",
    "group": "Water use rates and constants",
    "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight",
@@ -192,15 +192,6 @@
    "url": "https://sustainability.google/reports/google-2026-environmental-report/",
    "used_for": "Reported water at Google sites, and the pooled evaporative rate (p. 97)",
    "from": "data/reference/measured_water_2025.csv; data/reference/site_evidence.csv; docs/methods.md; web/src/components/Cases.tsx; web/src/content/links.ts"
-  },
-  {
-   "id": "han-2026",
-   "group": "Water use rates and constants",
-   "short": "Han et al. (2026). Small bottle, big pipe: Quantifying and addressing the impact of data centers on public water systems",
-   "citation": "Han, Y., Li, P., Wierman, A., & Ren, S. (2026). Small bottle, big pipe: Quantifying and addressing the impact of data centers on public water systems. arXiv:2603.02705.",
-   "url": "https://arxiv.org/abs/2603.02705",
-   "used_for": "Dry cooling uses more electricity (p. 6)",
-   "from": "PUE comparison in the limitations"
   },
   {
    "id": "meta-2026-report",
@@ -360,24 +351,6 @@
    "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/",
    "used_for": "Water per kWh of each grid, 2022 (data)",
    "from": "docs/methods.md; web/src/content/links.ts"
-  },
-  {
-   "id": "eia-2026-new-capacity",
-   "group": "Grid and power data",
-   "short": "U.S. Energy Information Administration (2026). New U.S. electric generating capacity expected to reach a record high in 2026",
-   "citation": "U.S. Energy Information Administration. (2026, February 20). New U.S. electric generating capacity expected to reach a record high in 2026. Today in Energy.",
-   "url": "https://www.eia.gov/todayinenergy/detail.php?id=67205",
-   "used_for": "What new power plants are being built",
-   "from": "docs/methods.md"
-  },
-  {
-   "id": "eia-860m",
-   "group": "Grid and power data",
-   "short": "U.S. Energy Information Administration (2026). Preliminary monthly electric generator inventory (EIA-860M), December 2025",
-   "citation": "U.S. Energy Information Administration. (2026). Preliminary monthly electric generator inventory (EIA-860M), December 2025 [Data set].",
-   "url": "https://www.eia.gov/electricity/data/eia860m/",
-   "used_for": "How little new hydropower is planned",
-   "from": "docs/methods.md"
   },
   {
    "id": "eia-930-names",
@@ -605,8 +578,9 @@
    "id": "smith-2025",
    "group": "Site-specific sources",
    "short": "Smith (2025). An inside look: Abilene data center opens doors for facility tour",
-   "citation": "Smith, T. (2025, September 24). An inside look: Abilene data center opens doors for facility tour. Yahoo News.",
-   "url": "https://www.yahoo.com/news/articles/inside-look-abilene-data-center-031405132.html",
+   "citation": "Smith, T. (2025, September 23). An inside look: Abilene data center opens doors for facility tour. KTAB/KRBC BigCountryHomepage.",
+   "url": "https://www.bigcountryhomepage.com/news/stargate-abilene/an-inside-look-abilene-data-center-opens-doors-for-facility-tour/",
+   "italic_title": true,
    "used_for": "Water statement, OpenAI Stargate Abilene",
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },

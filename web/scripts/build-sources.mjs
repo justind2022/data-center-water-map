@@ -32,6 +32,7 @@ const ALSO_USED = {
   'https://arxiv.org/abs/2603.02705': 'PUE comparison in the limitations',
   'https://www.eia.gov/electricity/930-content/EIA930_Reference_Tables.xlsx': 'grid names (scripts/process_data.py)',
   'https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf': 'hydropower reservoir convention',
+  'https://pubs.usgs.gov/tm/11/a3/pdf/tm11-a3_1ed.pdf': 'average subbasin size (methods summary)',
   'https://sustainability.aboutamazon.com/products-services/aws-cloud': 'AWS defines its rate as water withdrawn (limitations)',
 };
 
@@ -103,7 +104,7 @@ const visible = new Set([...processed.filter(p => p.mw_current > 0).flatMap(p =>
   ...parseCsv(readFileSync(join(refDir, 'site_balancing_authority.csv'), 'utf8')).filter(r => !planned.has(r.site)).flatMap(r => r.source_url.match(URL_RE) ?? [])].map(u => u.replace(/["\\]+$/, '')));
 const notListed = [...visible].filter(u => !listed.has(norm(u)));
 const entries = citations.filter(c => !c.off_map)
-  .map(c => ({ id: c.id, group: c.group, short: shortCitation(c.citation), citation: c.citation, url: c.url, ...(c.more ? { more: c.more, more_names: c.more_names } : {}), used_for: c.used_for, from: [...usedBy.get(c)].sort().join('; ') }))
+  .map(c => ({ id: c.id, group: c.group, short: shortCitation(c.citation), citation: c.citation, url: c.url, ...(c.more ? { more: c.more, more_names: c.more_names } : {}), ...(c.italic_title ? { italic_title: true } : {}), used_for: c.used_for, from: [...usedBy.get(c)].sort().join('; ') }))
   .sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group) || a.citation.localeCompare(b.citation, 'en'));
 writeFileSync(OUT, JSON.stringify({ generated_by: 'web/scripts/build-sources.mjs', groups: GROUPS.filter(g => entries.some(e => e.group === g)), entries }, null, 1) + '\n');
 

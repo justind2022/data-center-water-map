@@ -167,7 +167,8 @@
   "group": "Water use rates and constants",
   "citation": "Amazon. (2026). AWS Cloud: Sustainability (accessed December 14, 2026).",
   "url": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
-  "used_for": "AWS’s rate counts water withdrawn"
+  "used_for": "AWS’s rate counts water withdrawn",
+  "off_map": "nothing on the map uses it"
  },
  {
   "id": "amazon-2026-madison-county",
@@ -202,7 +203,8 @@
   "group": "Water use rates and constants",
   "citation": "Han, Y., Li, P., Wierman, A., & Ren, S. (2026). Small bottle, big pipe: Quantifying and addressing the impact of data centers on public water systems. arXiv:2603.02705.",
   "url": "https://arxiv.org/abs/2603.02705",
-  "used_for": "Dry cooling uses more electricity (p. 6)"
+  "used_for": "Dry cooling uses more electricity (p. 6)",
+  "off_map": "hidden Limitations section only"
  },
  {
   "id": "off-li-2023",
@@ -252,14 +254,16 @@
   "group": "Grid and power data",
   "citation": "U.S. Energy Information Administration. (2026, February 20). New U.S. electric generating capacity expected to reach a record high in 2026. Today in Energy.",
   "url": "https://www.eia.gov/todayinenergy/detail.php?id=67205",
-  "used_for": "What new power plants are being built"
+  "used_for": "What new power plants are being built",
+  "off_map": "hidden Limitations section only"
  },
  {
   "id": "eia-860m",
   "group": "Grid and power data",
   "citation": "U.S. Energy Information Administration. (2026). Preliminary monthly electric generator inventory (EIA-860M), December 2025 [Data set].",
   "url": "https://www.eia.gov/electricity/data/eia860m/",
-  "used_for": "How little new hydropower is planned"
+  "used_for": "How little new hydropower is planned",
+  "off_map": "methods document only"
  },
  {
   "id": "eia-930-names",
@@ -574,9 +578,10 @@
  {
   "id": "smith-2025",
   "group": "Site-specific sources",
-  "citation": "Smith, T. (2025, September 24). An inside look: Abilene data center opens doors for facility tour. Yahoo News.",
-  "url": "https://www.yahoo.com/news/articles/inside-look-abilene-data-center-031405132.html",
-  "used_for": "Water statement, OpenAI Stargate Abilene"
+  "citation": "Smith, T. (2025, September 23). An inside look: Abilene data center opens doors for facility tour. KTAB/KRBC BigCountryHomepage.",
+  "url": "https://www.bigcountryhomepage.com/news/stargate-abilene/an-inside-look-abilene-data-center-opens-doors-for-facility-tour/",
+  "used_for": "Water statement, OpenAI Stargate Abilene",
+  "italic_title": true
  },
  {
   "id": "off-compute-atlas-2026",
@@ -690,5 +695,12 @@
   "citation": "U.S. Geological Survey. (n.d.). Watershed Boundary Dataset, 8-digit hydrologic units [Map service]. The National Map (accessed December 14, 2026).",
   "url": "https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4",
   "used_for": "Watershed names"
+ },
+ {
+  "id": "usgs-nrcs-2009",
+  "group": "Datasets",
+  "citation": "U.S. Geological Survey & Natural Resources Conservation Service. (2009). Federal guidelines, requirements, and procedures for the national Watershed Boundary Dataset (Techniques and Methods 11–A3). U.S. Geological Survey.",
+  "url": "https://pubs.usgs.gov/tm/11/a3/pdf/tm11-a3_1ed.pdf",
+  "used_for": "Average size of a HUC‑8 subbasin (p. 23)"
  }
 ]

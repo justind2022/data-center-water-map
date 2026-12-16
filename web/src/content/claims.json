@@ -199,7 +199,7 @@
      "where": "Water use › Indirect",
      "claim": "Indirect, at power plants: 68.3 million gal/day",
      "kind": "calculated",
-     "how": "Sum over the 61 sites. IT power × 8,760 hours × 50% utilization × PUE 1.4 × the grid’s water factor ÷ 3.785",
+     "how": "Sum over the 61 sites. IT power × 8,760 hours × 50% utilization × PUE 1.4 × the grid’s water factor ÷ 3.785. Evaporation from hydropower reservoirs is left out",
      "sources": [
       {
        "id": "epoch-data",
@@ -218,6 +218,12 @@
        "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
        "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
        "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      },
+      {
+       "id": "masanet-2026",
+       "short": "Masanet (2026). Estimating data center water use: Best practices and critical questions, p. 20",
+       "citation": "Masanet, E. (2026). Estimating data center water use: Best practices and critical questions. arXiv:2610.04735.",
+       "url": "https://arxiv.org/pdf/2610.04735"
       }
      ],
      "sites": [],
@@ -308,8 +314,8 @@
       {
        "id": "smith-2025",
        "short": "Smith (2025). An inside look: Abilene data center opens doors for facility tour",
-       "citation": "Smith, T. (2025, September 24). An inside look: Abilene data center opens doors for facility tour. Yahoo News.",
-       "url": "https://www.yahoo.com/news/articles/inside-look-abilene-data-center-031405132.html"
+       "citation": "Smith, T. (2025, September 23). An inside look: Abilene data center opens doors for facility tour. KTAB/KRBC BigCountryHomepage.",
+       "url": "https://www.bigcountryhomepage.com/news/stargate-abilene/an-inside-look-abilene-data-center-opens-doors-for-facility-tour/"
       },
       {
        "id": "gates-2026",
@@ -1035,8 +1041,8 @@
       {
        "id": "smith-2025",
        "short": "Smith (2025). An inside look: Abilene data center opens doors for facility tour",
-       "citation": "Smith, T. (2025, September 24). An inside look: Abilene data center opens doors for facility tour. Yahoo News.",
-       "url": "https://www.yahoo.com/news/articles/inside-look-abilene-data-center-031405132.html"
+       "citation": "Smith, T. (2025, September 23). An inside look: Abilene data center opens doors for facility tour. KTAB/KRBC BigCountryHomepage.",
+       "url": "https://www.bigcountryhomepage.com/news/stargate-abilene/an-inside-look-abilene-data-center-opens-doors-for-facility-tour/"
       },
       {
        "id": "gates-2026",
@@ -1195,7 +1201,7 @@
      "where": "Water use › Indirect",
      "claim": "Indirect water use",
      "kind": "calculated",
-     "how": "IT power × 8,760 hours × 50% utilization × PUE 1.4 × the grid’s water factor ÷ 3.785",
+     "how": "IT power × 8,760 hours × 50% utilization × PUE 1.4 × the grid’s water factor ÷ 3.785. Evaporation from hydropower reservoirs is left out",
      "sources": [
       {
        "id": "epoch-data",
@@ -1226,6 +1232,12 @@
        "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Electric retail service territories",
        "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Electric retail service territories [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
        "url": "https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0"
+      },
+      {
+       "id": "masanet-2026",
+       "short": "Masanet (2026). Estimating data center water use: Best practices and critical questions, p. 20",
+       "citation": "Masanet, E. (2026). Estimating data center water use: Best practices and critical questions. arXiv:2610.04735.",
+       "url": "https://arxiv.org/pdf/2610.04735"
       }
      ],
      "sites": "all",
@@ -1520,8 +1532,8 @@
       {
        "id": "smith-2025",
        "short": "Smith (2025). An inside look: Abilene data center opens doors for facility tour",
-       "citation": "Smith, T. (2025, September 24). An inside look: Abilene data center opens doors for facility tour. Yahoo News.",
-       "url": "https://www.yahoo.com/news/articles/inside-look-abilene-data-center-031405132.html"
+       "citation": "Smith, T. (2025, September 23). An inside look: Abilene data center opens doors for facility tour. KTAB/KRBC BigCountryHomepage.",
+       "url": "https://www.bigcountryhomepage.com/news/stargate-abilene/an-inside-look-abilene-data-center-opens-doors-for-facility-tour/"
       },
       {
        "id": "guthrie-2025",
