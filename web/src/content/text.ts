@@ -74,7 +74,7 @@ export const CONTRIBUTIONS: { intro: string; people: { name: string; detail: str
       email: 'justin_dang@brown.edu',
       items: [
         'Led project management and scope planning',
-        'Sourced and chose the datasets, water reports, and fact sheets',
+        'Sourced and chose the datasets, water reports, and fact sheets, and created the methods and sources tab',
         'Defined the analysis methodology, constants, and formulas',
         'Programmed the data pipeline, transformation, and classification',
       ],
@@ -86,7 +86,7 @@ export const CONTRIBUTIONS: { intro: string; people: { name: string; detail: str
       items: [
         'Programmed the interactive map web application',
         'Researched and wrote the case studies',
-        'Created the project overview',
+        'Created the project overview tab',
       ],
     },
   ],
