@@ -417,7 +417,7 @@
   "group": "Site-specific sources",
   "citation": "Bontigui, N. (2026, January 15). From tokens to burgers: A water footprint face-off. SemiAnalysis.",
   "url": "https://newsletter.semianalysis.com/p/from-tokens-to-burgers-a-water-footprint",
-  "used_for": "Colossus 2 cooling units"
+  "used_for": "Colossus 2 cooling units (an industry analyst’s estimate, newsletter)"
  },
  {
   "id": "hardiman-2025",
@@ -546,7 +546,8 @@
   "group": "Site-specific sources",
   "citation": "Citizen Portal. (2026, March 30). Meta says Aiken data center will use closed-loop cooling, create construction jobs and report operational metrics.",
   "url": "https://citizenportal.ai/articles/7719757/South-Carolina/2026-Legislative-Meetings/Meta-says-Aiken-data-center-will-use-closed-loop-cooling-create-construction-jobs-and-report-operational-metrics",
-  "used_for": "Cooling at Meta Aiken (state senate testimony)"
+  "used_for": "Cooling at Meta Aiken (state senate testimony)",
+  "off_map": "not needed; Meta’s fact sheet supports the claim"
  },
  {
   "id": "yoganathan-2026-grist",

@@ -1608,7 +1608,7 @@
     {
      "id": "C073",
      "where": "Colossus 2 note",
-     "claim": "Colossus 2: an outside analyst reports about 135 cooling units that can use water on hot days",
+     "claim": "Colossus 2: an industry analyst’s estimate (newsletter) of about 135 cooling units that can use water on hot days",
      "kind": "sourced",
      "sources": [
       {
@@ -2071,7 +2071,7 @@
     {
      "id": "C089",
      "where": "Cooling type › Meta Aiken",
-     "claim": "Meta Aiken: zero operational water, with dry coolers",
+     "claim": "Meta Aiken: closed-loop, liquid-cooled system with zero operational water",
      "kind": "sourced",
      "sources": [
       {
@@ -2079,12 +2079,6 @@
        "short": "Meta (2026). Meta’s Aiken data center",
        "citation": "Meta. (2026, September). Meta’s Aiken data center [Fact sheet].",
        "url": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Aiken-Data-Center.pdf"
-      },
-      {
-       "id": "citizen-portal-2026",
-       "short": "Citizen Portal (2026). Meta says Aiken data center will use closed-loop cooling, create construction jobs and report operational metrics",
-       "citation": "Citizen Portal. (2026, March 30). Meta says Aiken data center will use closed-loop cooling, create construction jobs and report operational metrics.",
-       "url": "https://citizenportal.ai/articles/7719757/South-Carolina/2026-Legislative-Meetings/Meta-says-Aiken-data-center-will-use-closed-loop-cooling-create-construction-jobs-and-report-operational-metrics"
       }
      ],
      "sites": [
