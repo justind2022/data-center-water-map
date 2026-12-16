@@ -1,5 +1,5 @@
 /**
  * SHOW_CASE_STUDIES: while false, the Case studies page shows only each study's title with a "coming soon" note.
- * The intro lines, tables and sources in Cases.tsx are kept; set this to true to show them again.
+ * While true, it shows each case's photo and the team-written text from src/content/text.ts (CASE_TEXT).
  */
-export const SHOW_CASE_STUDIES: boolean = false;
+export const SHOW_CASE_STUDIES: boolean = true;

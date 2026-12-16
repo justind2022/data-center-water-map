@@ -1,12 +1,20 @@
-import { PROJECT_GOALS } from '../content/text';
+import { OVERVIEW } from '../content/overview';
 
-/** First tab: what the project is for. Goals are team text (src/content/text.ts); an empty one shows as a placeholder. */
+/** First tab: goals, why it matters and the team. All text is the team's own (src/content/overview.ts). The AI disclosure is on the About tab. */
 export default function Overview() {
+  const { goals, why, team } = OVERVIEW;
   return (
-    <div className="page"><div className="inner" style={{ maxWidth: 860 }}>
+    <div className="page"><div className="inner overview" style={{ maxWidth: 860 }}>
       <h1>Overview</h1>
-      <h2 style={{ marginTop: 20 }}>Project goals</h2>
-      {PROJECT_GOALS.map((g, i) => <div className="figure" key={i}><h3>{g.title || `Goal ${i + 1}`}</h3>{g.text ? <p>{g.text}</p> : <p className="muted">Coming soon.</p>}</div>)}
+
+      <h2>{goals.heading}</h2>
+      {goals.items.map(g => <div className="card goal" key={g.title}><h3>{g.title}</h3><p>{g.text}</p></div>)}
+
+      <h2>{why.heading}</h2>
+      {why.paragraphs.map(t => <p key={t}>{t}</p>)}
+
+      <h2>{team.heading}</h2>
+      <div className="team">{team.lines.map(t => <p key={t}>{t}</p>)}</div>
     </div></div>
   );
 }
