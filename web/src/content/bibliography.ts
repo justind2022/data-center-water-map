@@ -1,11 +1,6 @@
 /** APA annotated bibliography of a sample of the sources (team-written). *Asterisks* mark italics. Each link comes from the Sources list by id. */
 export const BIBLIOGRAPHY: { id: string; ref: string; note: string }[] = [
   {
-    id: 'aws-2026-ohio',
-    ref: 'Amazon Web Services. (2026). *Sustainability fact sheet: Ohio* [Fact sheet].',
-    note: 'This Amazon Sustainability Fact Sheet is used for the claim that the AWS Ohio data center has a Water Usage Effectiveness (WUE) of 0.06 L/kWh. It has been verified to show this fact and is highly credible, as it is a disclosure by Amazon itself.',
-  },
-  {
     id: 'epoch-data',
     ref: 'Epoch AI. (2026). *AI data centers* [Data set]. Retrieved December 4, 2026, from',
     note: 'This dataset by Epoch AI is the foundation of the map, as it is used to determine the included data centers, their IT power, cooling equipment, and operators. It has been verified to communicate this information and is highly credible, as it is compiled by a nonprofit research institute that is commonly cited in academic and industry reports about artificial intelligence.',
