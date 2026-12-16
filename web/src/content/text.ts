@@ -61,9 +61,9 @@ export const METHODS_SUMMARY: { paragraphs: string[]; lists: { title: string; it
 };
 /** Overview tab, Use of AI section: one string per paragraph. An empty list shows the "to write" placeholder. */
 export const AI_DISCLOSURE: string[] = [
-  'We used AI for research of data sources in order to construct a comprehensive database to achieve the goal of the project. We manually verified every single source that the AI reported to make sure that it doesn’t include any fake or outdated data that could harm the quality of the information.',
-  'We also used AI to assist with programming the website and data modeling. We went through multiple discussions and revisions to modify and confirm the details of the user interface.',
-  'Written content on the overview, case studies, and our approach sections were done by hand.',
+  'We used AI for research of data sources in order to construct a comprehensive database to achieve the goal of the project. We verified every single source that the AI reported to make sure that it doesn’t include any fake or outdated data that could harm the quality of the information.',
+  'We also used AI to assist with building the data pipeline and water-use calculations, and programming the website. We went through multiple discussions and revisions to modify and confirm the accuracy of the data model and details of the user interface.',
+  'Written content on the overview, case studies, our approach, and annotated bibliography sections were done by hand.',
 ];
 export const CONTRIBUTIONS: { intro: string; people: { name: string; detail: string; email: string; items: string[] }[] } = {
   intro: 'The contributions between Justin Dang and Joohyun Cha were approximately 50/50. The breakdown of work was as follows:',
