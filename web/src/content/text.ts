@@ -62,7 +62,7 @@ export const METHODS_SUMMARY: { paragraphs: string[]; lists: { title: string; it
 /** Overview tab, Use of AI section: one string per paragraph. An empty list shows the "to write" placeholder. */
 export const AI_DISCLOSURE: string[] = [
   'We used AI for research of data sources in order to construct a comprehensive database to achieve the goal of the project. We verified every single source that the AI reported to make sure that it doesn’t include any fake or outdated data that could harm the quality of the information.',
-  'We also used AI to assist with building the data pipeline and water-use calculations, programming the website, and creating the where each number comes from and sources table. We went through multiple discussions and revisions to modify and confirm the accuracy of the data model and details of the user interface.',
+  'We also used AI to assist with building the data pipeline and water-use calculations, programming the website, and creating the “Where each number comes from” and “Sources” tables. We went through multiple discussions and revisions to modify and confirm the accuracy of the data model and details of the user interface.',
   'The written content on the overview, case studies, our approach, and annotated bibliography sections was written by hand.',
 ];
 export const CONTRIBUTIONS: { intro: string; people: { name: string; detail: string; email: string; items: string[] }[] } = {
