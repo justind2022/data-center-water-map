@@ -645,7 +645,8 @@
   "group": "Site-specific sources",
   "citation": "datacenterHawk. (n.d.). QTS DC 2, 1025 Jefferson Street NW, Atlanta (accessed December 14, 2026).",
   "url": "https://www.datacenterhawk.com/marketplace/providers/qts/1025-jefferson-street-nw/dc-2",
-  "used_for": "xAI QTS Atlanta"
+  "used_for": "xAI QTS Atlanta",
+  "off_map": "may need a sign-in to read, not used on the map"
  },
  {
   "id": "off-iseri-1974",

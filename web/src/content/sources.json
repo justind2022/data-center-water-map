@@ -440,15 +440,6 @@
    "from": "data/reference/cooling_overrides.csv; data/reference/site_evidence.csv; docs/methods.md"
   },
   {
-   "id": "datacenterhawk",
-   "group": "Site-specific sources",
-   "short": "datacenterHawk (n.d.). QTS DC 2, 1025 Jefferson Street NW, Atlanta",
-   "citation": "datacenterHawk. (n.d.). QTS DC 2, 1025 Jefferson Street NW, Atlanta (accessed December 14, 2026).",
-   "url": "https://www.datacenterhawk.com/marketplace/providers/qts/1025-jefferson-street-nw/dc-2",
-   "used_for": "xAI QTS Atlanta",
-   "from": "data/reference/cooling_overrides.csv; docs/methods.md"
-  },
-  {
    "id": "gates-2026",
    "group": "Site-specific sources",
    "short": "Gates (2026). South Plains data centers could be the first test of new utility regulations",
