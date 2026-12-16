@@ -77,15 +77,6 @@
    "from": "docs/methods.md"
   },
   {
-   "id": "usgs-nrcs-2009",
-   "group": "Datasets",
-   "short": "U.S. Geological Survey & Natural Resources Conservation Service (2009). Federal guidelines, requirements, and procedures for the national Watershed Boundary Dataset (Techniques and Methods 11–A3)",
-   "citation": "U.S. Geological Survey & Natural Resources Conservation Service. (2009). Federal guidelines, requirements, and procedures for the national Watershed Boundary Dataset (Techniques and Methods 11–A3). U.S. Geological Survey.",
-   "url": "https://pubs.usgs.gov/tm/11/a3/pdf/tm11-a3_1ed.pdf",
-   "used_for": "Average size of a HUC‑8 subbasin (p. 23)",
-   "from": "average subbasin size (methods summary)"
-  },
-  {
    "id": "usgs-watersheds",
    "group": "Datasets",
    "short": "U.S. Geological Survey (2020). Watershed Boundary Dataset, October 2020 version",
@@ -580,7 +571,6 @@
    "short": "Smith (2025). An inside look: Abilene data center opens doors for facility tour",
    "citation": "Smith, T. (2025, September 23). An inside look: Abilene data center opens doors for facility tour. KTAB/KRBC BigCountryHomepage.",
    "url": "https://www.bigcountryhomepage.com/news/stargate-abilene/an-inside-look-abilene-data-center-opens-doors-for-facility-tour/",
-   "italic_title": true,
    "used_for": "Water statement, OpenAI Stargate Abilene",
    "from": "data/reference/operator_statements.csv; data/reference/site_evidence.csv"
   },

@@ -80,7 +80,7 @@ export function Sources() {
           <div key={g}>
             <h3>{g}</h3>
             <ul className="sources">{shown.filter(e => e.group === g).map(e => { const used = claimsUsing(e.id); const [before, title, after] = aroundTitle(e); return (
-              <li key={e.id} id={`source-${e.id}`} className={m.hash === `source-${e.id}` ? 'target' : ''}>{before}<Cite id={e.id}>{e.italic_title ? <i>{title}</i> : title}</Cite>{after}
+              <li key={e.id} id={`source-${e.id}`} className={m.hash === `source-${e.id}` ? 'target' : ''}>{before}<Cite id={e.id}>{title}</Cite>{after}
                 {e.more?.map((u, i) => <span key={u}>{' '}<Cite id={e.id} url={u}>{e.more_names![i]}</Cite></span>)}
                 <div className="muted">Used for: {e.used_for}.{used > 0 && <> Used in <Go to={{ ...CLEAR_CLAIMS, cSource: e.id, hash: 'claims' }}>{count(used)}</Go></>}</div>
               </li>); })}</ul>

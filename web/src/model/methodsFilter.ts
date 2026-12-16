@@ -4,7 +4,7 @@ import type { MethodsState } from '../state/methods';
 
 export interface Show { target: string; site?: string; layer?: string; cooling?: string }
 export interface Claim { id: string; section: string; where: string; claim: string; kind: 'sourced' | 'calculated'; how?: string; sources: { id: string; short: string; citation: string; url: string }[]; sites: 'all' | string[]; show?: Show }
-export interface Source { id: string; group: string; short: string; citation: string; url: string; more?: string[]; more_names?: string[]; italic_title?: boolean; used_for: string }
+export interface Source { id: string; group: string; short: string; citation: string; url: string; more?: string[]; more_names?: string[]; used_for: string }
 
 export const ALL_CLAIMS: Claim[] = CLAIMS.groups.flatMap(g => (g.rows as unknown as Omit<Claim, 'section'>[]).map(r => ({ ...r, section: g.name })));
 export const ALL_SOURCES = SOURCES.entries as Source[];

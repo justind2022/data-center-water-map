@@ -580,8 +580,7 @@
   "group": "Site-specific sources",
   "citation": "Smith, T. (2025, September 23). An inside look: Abilene data center opens doors for facility tour. KTAB/KRBC BigCountryHomepage.",
   "url": "https://www.bigcountryhomepage.com/news/stargate-abilene/an-inside-look-abilene-data-center-opens-doors-for-facility-tour/",
-  "used_for": "Water statement, OpenAI Stargate Abilene",
-  "italic_title": true
+  "used_for": "Water statement, OpenAI Stargate Abilene"
  },
  {
   "id": "off-compute-atlas-2026",
@@ -695,12 +694,5 @@
   "citation": "U.S. Geological Survey. (n.d.). Watershed Boundary Dataset, 8-digit hydrologic units [Map service]. The National Map (accessed December 14, 2026).",
   "url": "https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4",
   "used_for": "Watershed names"
- },
- {
-  "id": "usgs-nrcs-2009",
-  "group": "Datasets",
-  "citation": "U.S. Geological Survey & Natural Resources Conservation Service. (2009). Federal guidelines, requirements, and procedures for the national Watershed Boundary Dataset (Techniques and Methods 11–A3). U.S. Geological Survey.",
-  "url": "https://pubs.usgs.gov/tm/11/a3/pdf/tm11-a3_1ed.pdf",
-  "used_for": "Average size of a HUC‑8 subbasin (p. 23)"
  }
 ]
