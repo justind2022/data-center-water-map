@@ -8,7 +8,7 @@ import { GRID_BREAKS, GRID_RAMP, gridClass, gridColor } from './colors';
 const P = resolve(__dirname, '../../../data');
 const rd = (f: string) => JSON.parse(readFileSync(resolve(P, 'processed', f), 'utf8'));
 const ds = buildDataset({ sitesFc: rd('data_centers.geojson'), watersheds: rd('watersheds.geojson'), constants: rd('constants.json'),
-  yearly: rd('yearly_power.json'), climate: null, gridMix: rd('ba_fuel_mix.json') });
+  gridMix: rd('ba_fuel_mix.json') });
 /** Reference CSVs: values are quoted only in ba_name and source, so read the plain columns by position from each end. */
 const csv = (f: string) => readFileSync(resolve(P, 'reference', f), 'utf8').trim().split(/\r?\n/).slice(1).map(l => l.match(/("([^"]|"")*"|[^,]*)(,|$)/g)!.map(v => v.replace(/,$/, '').replace(/^"|"$/g, '')));
 const factor = new Map(csv('ba_water_factors.csv').map(r => [r[0], Number(r[2])]));

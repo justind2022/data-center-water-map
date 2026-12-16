@@ -251,6 +251,24 @@
      }
     },
     {
+     "id": "C008",
+     "where": "Water use › Direct ⓘ",
+     "claim": "Water at the data centers themselves is mostly for cooling",
+     "kind": "sourced",
+     "sources": [
+      {
+       "id": "epri-2025",
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, p. 3",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      }
+     ],
+     "sites": [],
+     "show": {
+      "target": "overview-water"
+     }
+    },
+    {
      "id": "C009",
      "where": "Water use › Direct ⓘ",
      "claim": "For 24 of these sites we use the operator’s own figure (10 reported, 14 from statements or projections)",
@@ -887,6 +905,42 @@
    "name": "Cooling types",
    "rows": [
     {
+     "id": "C031",
+     "where": "Evaporative",
+     "claim": "Evaporative: cooling towers carry heat away by evaporating water, which uses that water up",
+     "kind": "sourced",
+     "sources": [
+      {
+       "id": "masanet-2026",
+       "short": "Masanet (2026). Estimating data center water use: Best practices and critical questions, p. 11",
+       "citation": "Masanet, E. (2026). Estimating data center water use: Best practices and critical questions. arXiv:2610.04735.",
+       "url": "https://arxiv.org/pdf/2610.04735"
+      }
+     ],
+     "sites": [],
+     "show": {
+      "target": "legend-sites"
+     }
+    },
+    {
+     "id": "C032",
+     "where": "Dry",
+     "claim": "Dry: equipment like air-cooled chillers and dry coolers releases heat to the outside air, using little water",
+     "kind": "sourced",
+     "sources": [
+      {
+       "id": "epri-2025",
+       "short": "Electric Power Research Institute (2025). Water usage in data centers: Technology innovation spotlight, pp. 3–4",
+       "citation": "Electric Power Research Institute. (2025). Water usage in data centers: Technology innovation spotlight.",
+       "url": "https://restservice.epri.com/publicdownload/000000003002033251/0/Product"
+      }
+     ],
+     "sites": [],
+     "show": {
+      "target": "legend-sites"
+     }
+    },
+    {
      "id": "C033",
      "where": "Dry",
      "claim": "Amazon’s sites use outside air most of the time and water on the hottest days",
@@ -933,6 +987,74 @@
      "show": {
       "target": "legend-sites",
       "cooling": "avg"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Hover boxes",
+   "rows": [
+    {
+     "id": "C049",
+     "where": "Watershed",
+     "claim": "Each watershed’s water stress and typical flow, by month",
+     "kind": "calculated",
+     "how": "Median of each month over 2010–2020, at the watershed’s outlet",
+     "sources": [
+      {
+       "id": "usgs-water-budget",
+       "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
+       "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
+       "url": "https://doi.org/10.5066/P1CFYEHO"
+      },
+      {
+       "id": "usgs-stress-definition",
+       "short": "U.S. Geological Survey (2025). National Water Availability Assessment Data Companion: Surface water supply and use index",
+       "citation": "U.S. Geological Survey. (2025). National Water Availability Assessment Data Companion: Surface water supply and use index [Data set README].",
+       "url": "https://water.usgs.gov/nwaa-data/data/integrated-water-availability/iwa-assessment-outputs-conus-2025/sui/sui_iwa-assessment-outputs-conus-2025_README.html"
+      }
+     ],
+     "sites": [],
+     "show": {
+      "target": "legend-layer"
+     }
+    },
+    {
+     "id": "C050",
+     "where": "Watershed › Indirect layer",
+     "claim": "Indirect water per kWh, by grid region",
+     "kind": "calculated",
+     "how": "Each grid’s 2022 average, from hourly data. Evaporation from hydropower reservoirs is left out",
+     "sources": [
+      {
+       "id": "siddik-2024-data",
+       "short": "Siddik et al. (2024). Water IMPACT data, 2018–2022",
+       "citation": "Siddik, M. A. B., Shehabi, A., Rao, P., & Marston, L. T. (2024). Water IMPACT data, 2018–2022 [Data set]. CC BY 4.0. HydroShare.",
+       "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/"
+      },
+      {
+       "id": "hifld-grids",
+       "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Control areas",
+       "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Control areas [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
+       "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/HIFLD_control_areas_geojson/FeatureServer/0"
+      },
+      {
+       "id": "hifld-utilities",
+       "short": "Homeland Infrastructure Foundation-Level Data (n.d.). Electric retail service territories",
+       "citation": "Homeland Infrastructure Foundation-Level Data. (n.d.). Electric retail service territories [Data set; public copy]. ArcGIS FeatureServer (accessed December 14, 2026).",
+       "url": "https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0"
+      },
+      {
+       "id": "masanet-2026",
+       "short": "Masanet (2026). Estimating data center water use: Best practices and critical questions, p. 20",
+       "citation": "Masanet, E. (2026). Estimating data center water use: Best practices and critical questions. arXiv:2610.04735.",
+       "url": "https://arxiv.org/pdf/2610.04735"
+      }
+     ],
+     "sites": [],
+     "show": {
+      "target": "legend-layer",
+      "layer": "grid"
      }
     }
    ]
@@ -1383,6 +1505,25 @@
        "short": "Miller et al. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020",
        "citation": "Miller, O. L., Martinez, A. J., Cashman, M. J., Powlen, K. A., Padilla, J. A., & Stets, E. G. (2024). Water budget results for a water availability assessment across the conterminous United States for water years 2010–2020 [Data set]. U.S. Geological Survey.",
        "url": "https://doi.org/10.5066/P1CFYEHO"
+      }
+     ],
+     "sites": "all",
+     "show": {
+      "target": "site-flow",
+      "site": "google_pryor_north"
+     }
+    },
+    {
+     "id": "C065",
+     "where": "% of typical flow ⓘ",
+     "claim": "The water may come from a utility or wells",
+     "kind": "sourced",
+     "sources": [
+      {
+       "id": "masanet-2026",
+       "short": "Masanet (2026). Estimating data center water use: Best practices and critical questions, p. 4",
+       "citation": "Masanet, E. (2026). Estimating data center water use: Best practices and critical questions. arXiv:2610.04735.",
+       "url": "https://arxiv.org/pdf/2610.04735"
       }
      ],
      "sites": "all",

@@ -26,13 +26,8 @@ const DROPPED = { 'https://neocloudgroup.com/registry/ctp-chester-va-coreweave':
 const ALSO_USED = {
   'https://www.arcgis.com/home/item.html?id=ed712cb1db3e4bae9e85329040fb9a49': 'background map (tiles)',
   'https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_20m.zip': 'state borders (scripts/state_borders.py)',
-  'https://open-meteo.com/en/docs/historical-weather-api': 'seasonal model (scripts/climate_normals.py)',
-  'https://doi.org/10.1002/qj.3803': 'seasonal model (ERA5)',
-  'https://arxiv.org/abs/2304.03271': 'seasonal model curve',
-  'https://arxiv.org/abs/2603.02705': 'PUE comparison in the limitations',
   'https://www.eia.gov/electricity/930-content/EIA930_Reference_Tables.xlsx': 'grid names (scripts/process_data.py)',
   'https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf': 'hydropower reservoir convention',
-  'https://sustainability.aboutamazon.com/products-services/aws-cloud': 'AWS defines its rate as water withdrawn (limitations)',
 };
 
 const URL_RE = /https?:\/\/[^\s)>\]'"`}|]+[^\s)>\].,;'"`}|]/g;

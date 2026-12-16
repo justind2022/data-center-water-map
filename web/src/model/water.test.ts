@@ -7,7 +7,7 @@ import { waterFor, dropWater, peak, type Scenario, DEFAULT_SCENARIO } from './wa
 const P = resolve(__dirname, '../../../data/processed');
 const rd = (f: string) => JSON.parse(readFileSync(resolve(P, f), 'utf8'));
 const ds = buildDataset({ sitesFc: rd('data_centers.geojson'), watersheds: rd('watersheds.geojson'),
-  constants: rd('constants.json'), yearly: rd('yearly_power.json'), gridMix: rd('ba_fuel_mix.json'), climate: null });
+  constants: rd('constants.json'), gridMix: rd('ba_fuel_mix.json') });
 
 const totalMgd = (sc: Scenario) => ds.sites.reduce((a, s) => a + waterFor(s, sc, ds).directGalYr, 0) / 365 / 1e6;
 const indirectMgd = (sc: Scenario) => ds.sites.reduce((a, s) => a + waterFor(s, sc, ds).indirectGalYr, 0) / 365 / 1e6;
@@ -45,10 +45,6 @@ describe('methods-doc results table (million gal/day)', () => {
   it('indirect water follows power, not cooling, in every scenario', () => {
     for (const power of ['current', 'planned'] as const) for (const cooling of ['default', 'evidenced', 'dry', 'avg', 'evap'] as const)
       expect(indirectMgd(sc({ cooling, power }))).toBeCloseTo(indirectMgd(sc({ power })), 9);
-    for (const s of ds.sites) {
-      const r = waterFor(s, sc({ power: 'year', year: 2028 }), ds);
-      expect(r.indirectGalYr).toBeCloseTo(r.mw * 1000 * 8760 * ds.constants.utilization * ds.constants.pue * s.p.ba_factor_l_per_kwh / ds.constants.liters_per_gallon, 3);
-    }
   });
   it('indirect water never enters share of flow or stress', () => {
     const s = ds.siteById.get('google_pryor_north')!; const thirsty = { ...s, p: { ...s.p, ba_factor_l_per_kwh: s.p.ba_factor_l_per_kwh * 100 } };
@@ -74,13 +70,13 @@ describe('methods-doc results table (million gal/day)', () => {
 describe('worked example: 100 MW at 50% utilization', () => {
   const c = ds.constants;
   it('direct 23 / 42 / 324 million gal/yr; indirect follows the grid', () => {
-    expect(dropWater(100, c.wue_low_l_per_kwh, c.utilization, undefined, c, null).directGalYr / 1e6).toBeCloseTo(23.1, 0);
-    expect(dropWater(100, c.wue_typical_l_per_kwh, c.utilization, undefined, c, null).directGalYr / 1e6).toBeCloseTo(41.7, 0);
-    expect(dropWater(100, c.wue_high_l_per_kwh, c.utilization, undefined, c, null).directGalYr / 1e6).toBeCloseTo(324, 0);
+    expect(dropWater(100, c.wue_low_l_per_kwh, c.utilization, undefined, c).directGalYr / 1e6).toBeCloseTo(23.1, 0);
+    expect(dropWater(100, c.wue_typical_l_per_kwh, c.utilization, undefined, c).directGalYr / 1e6).toBeCloseTo(41.7, 0);
+    expect(dropWater(100, c.wue_high_l_per_kwh, c.utilization, undefined, c).directGalYr / 1e6).toBeCloseTo(324, 0);
     const ws = ds.wsByHuc8.get('12060102')!; // Abilene: ERCOT
     expect(ws.ba).toBe('ERCO');
-    expect(dropWater(100, c.wue_high_l_per_kwh, c.utilization, ws, c, null).indirectGalYr / 1e6).toBeCloseTo(438 * c.pue * ws.ba_factor_l_per_kwh / c.liters_per_gallon, 3);
-    expect(dropWater(100, c.wue_high_l_per_kwh, c.utilization, undefined, c, null).indirectGalYr).toBeNaN();
+    expect(dropWater(100, c.wue_high_l_per_kwh, c.utilization, ws, c).indirectGalYr / 1e6).toBeCloseTo(438 * c.pue * ws.ba_factor_l_per_kwh / c.liters_per_gallon, 3);
+    expect(dropWater(100, c.wue_high_l_per_kwh, c.utilization, undefined, c).indirectGalYr).toBeNaN();
   });
 });
 
@@ -100,12 +96,6 @@ describe('per-site shares reproduce the processed file and the methods doc', () 
     expect(waterFor(ds.siteById.get('colossus_2')!, sc({}), ds).directGalYr).toBe(0);
     expect(r1.value).toBeCloseTo(0.57, 2); expect(r1.month).toBe(7);
     expect(r2.value).toBeCloseTo(1.6, 1); expect(r2.month).toBe(5);
-  });
-  it('year slider totals match yearly_power.json', () => {
-    ds.yearly.years.forEach((y, k) => {
-      const tot = ds.sites.reduce((a, s) => a + waterFor(s, sc({ power: 'year', year: y }), ds).mw, 0);
-      expect(Math.round(tot)).toBe(ds.yearly.total_mw[k]);
-    });
   });
 });
 

@@ -9,7 +9,7 @@ import { LEVEL_LABEL, STEPS, siteRows, sitesCsv } from './sitesCsv';
 
 const P = resolve(__dirname, '../../../data/processed');
 const rd = (f: string) => JSON.parse(readFileSync(resolve(P, f), 'utf8'));
-const ds = buildDataset({ sitesFc: rd('data_centers.geojson'), watersheds: rd('watersheds.geojson'), constants: rd('constants.json'), yearly: rd('yearly_power.json'), gridMix: rd('ba_fuel_mix.json'), climate: null });
+const ds = buildDataset({ sitesFc: rd('data_centers.geojson'), watersheds: rd('watersheds.geojson'), constants: rd('constants.json'), gridMix: rd('ba_fuel_mix.json') });
 const rows = siteRows(ds); const c = ds.constants;
 // the file as someone would open it
 const [head, origin, ...body] = sitesCsv(ds).replace('﻿', '').split('\r\n').map(l => l.match(/"(?:[^"]|"")*"/g)!.map(v => v.slice(1, -1).replace(/""/g, '"')));

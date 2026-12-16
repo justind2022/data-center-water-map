@@ -8,8 +8,7 @@
  *   share of typical flow (month m) = 100 x direct gal_m / median flow gal_m
  *   new SUI_m = min(1, SUI_m + direct gal_m / median flow gal_m)
  */
-import type { Constants, Dataset, Monthly, Site, WatershedProps, YearlyPower } from '../data/types';
-import { shapeFor, type SeasonalKind } from './seasonal';
+import type { Constants, Dataset, Monthly, Site, WatershedProps } from '../data/types';
 
 export const DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -18,9 +17,9 @@ export const HOURS_PER_YEAR = 8760;
 export const DRY_LOW_MEASURED_L_PER_KWH = 0.05;
 
 export type Cooling = 'default' | 'evidenced' | 'dry' | 'avg' | 'evap';
-export type PowerMode = 'current' | 'planned' | 'year';
-export interface Scenario { cooling: Cooling; power: PowerMode; year: number; seasonal: boolean }
-export const DEFAULT_SCENARIO: Scenario = { cooling: 'default', power: 'current', year: 2026, seasonal: false };
+export type PowerMode = 'current' | 'planned';
+export interface Scenario { cooling: Cooling; power: PowerMode }
+export const DEFAULT_SCENARIO: Scenario = { cooling: 'default', power: 'current' };
 
 export const COOLING_LABELS: Record<Cooling, string> = {
   default: 'Best estimate (operator’s figure where available)',
@@ -59,12 +58,8 @@ export function indirectGalPerYear(mw: number, util: number, gridLPerKwh: number
   return kwhPerYear(mw, util) * c.pue * gridLPerKwh / c.liters_per_gallon;
 }
 
-/** Fraction of annual water used in each month (sums to 1). Flat = hours in month / hours in year. */
-export function monthlyFractions(shape: number[] | null): number[] {
-  const w = DAYS.map((d, m) => d * (shape ? shape[m] : 1));
-  const tot = w.reduce((a, b) => a + b, 0);
-  return w.map(v => v / tot);
-}
+/** Fraction of annual water used in each month (sums to 1): hours in month / hours in year. */
+const MONTH_FRACTIONS = DAYS.map(d => d / DAYS.reduce((a, b) => a + b, 0));
 
 export function rateFor(site: Site, cooling: Cooling, c: Constants): number {
   switch (cooling) {
@@ -75,27 +70,8 @@ export function rateFor(site: Site, cooling: Cooling, c: Constants): number {
   }
 }
 
-export function powerFor(site: Site, sc: Scenario, yearly: YearlyPower): number {
-  if (sc.power === 'planned') return site.p.mw_planned;
-  if (sc.power === 'year') {
-    const k = yearly.years.indexOf(sc.year);
-    return k >= 0 ? (yearly.sites[site.p.id]?.[k] ?? 0) : site.p.mw_current;
-  }
-  return site.p.mw_current;
-}
-
-export function isAmazon(site: Site): boolean {
-  return /^(AWS|Amazon|Anthropic-Amazon)/.test(site.p.name);
-}
-
-/** Which seasonal shape a site follows under a cooling scenario. */
-export function seasonalKind(site: Site, cooling: Cooling): SeasonalKind {
-  if (cooling === 'evap') return 'evap';
-  if (cooling === 'dry' || cooling === 'avg') return 'dry';
-  const lbl = site.p.cooling_label;
-  if (lbl === 'Evaporative') return 'evap';
-  if (lbl === 'Hybrid' || isAmazon(site) || site.p.name === 'Meta Los Lunas') return 'hybrid';
-  return 'dry';
+export function powerFor(site: Site, sc: Scenario): number {
+  return sc.power === 'planned' ? site.p.mw_planned : site.p.mw_current;
 }
 
 export interface WaterResult {
@@ -104,28 +80,23 @@ export interface WaterResult {
   monthlyGal: number[];            // direct, by month
   pct: Monthly;                    // % of typical monthly flow
   newSui: Monthly;                 // SUI after adding this use
-  seasonalShape: number[] | null;  // relative monthly WUE (null when flat)
 }
 
 export function waterFor(site: Site, sc: Scenario, ds: Dataset): WaterResult {
   const c = ds.constants;
-  const mw = powerFor(site, sc, ds.yearly);
+  const mw = powerFor(site, sc);
   const useReported = sc.cooling === 'default' && sc.power === 'current' && site.p.verified;
   const wue = useReported ? site.p.wue_l_per_kwh : rateFor(site, sc.cooling, c);
   const directGalYr = useReported ? site.p.shown_gal_yr : directGalPerYear(mw, wue, c.utilization, c);
   const indirectGalYr = indirectGalPerYear(mw, c.utilization, site.p.ba_factor_l_per_kwh, c);
-  const clim = sc.seasonal ? ds.climate?.sites[site.p.id] ?? null : null;
-  const kind = seasonalKind(site, sc.cooling);
-  const shape = clim && kind !== 'dry' ? shapeFor(kind, clim) : null;
   const ws = ds.wsByHuc8.get(site.p.huc8);
-  const res = distribute(directGalYr, shape, ws);
+  const res = distribute(directGalYr, ws);
   return { mw, wue, basis: mw > 0 || useReported ? (useReported ? 'reported' : 'estimated') : 'none',
-    directGalYr, indirectGalYr, ...res, seasonalShape: shape };
+    directGalYr, indirectGalYr, ...res };
 }
 
-export function distribute(directGalYr: number, shape: number[] | null, ws: WatershedProps | undefined) {
-  const fr = monthlyFractions(shape);
-  const monthlyGal = fr.map(f => directGalYr * f);
+export function distribute(directGalYr: number, ws: WatershedProps | undefined) {
+  const monthlyGal = MONTH_FRACTIONS.map(f => directGalYr * f);
   const pct: Monthly = [], newSui: Monthly = [];
   for (let m = 0; m < 12; m++) {
     const flow = ws?.median_flow_gal[m]; const sui = ws?.sui[m];
@@ -136,11 +107,10 @@ export function distribute(directGalYr: number, shape: number[] | null, ws: Wate
 }
 
 /** Hypothetical site anywhere: same arithmetic with user-chosen power and rate. */
-export function dropWater(mw: number, wue: number, util: number, ws: WatershedProps | undefined, c: Constants,
-  shape: number[] | null): WaterResult {
+export function dropWater(mw: number, wue: number, util: number, ws: WatershedProps | undefined, c: Constants): WaterResult {
   const directGalYr = directGalPerYear(mw, wue, util, c);
   const indirectGalYr = ws ? indirectGalPerYear(mw, util, ws.ba_factor_l_per_kwh, c) : NaN; // outside the mapped watersheds: no grid region
-  return { mw, wue, basis: 'estimated', directGalYr, indirectGalYr, ...distribute(directGalYr, shape, ws), seasonalShape: shape };
+  return { mw, wue, basis: 'estimated', directGalYr, indirectGalYr, ...distribute(directGalYr, ws) };
 }
 
 export const peak = (arr: Monthly) => {

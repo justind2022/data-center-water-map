@@ -48,7 +48,7 @@ function coolingSource({ p }: Site): ReactNode {
   if (p.cooling_evidence) return <>{p.cooling_evidence}. {(p.cooling_sources ?? []).map((u, i, a) => <Src key={u} href={u}>{a.length > 1 ? `Source ${i + 1}` : 'Source'}</Src>)}</>;
   const known = epochList(p.epoch_cooling);
   if (!known) return <>No public information on this site’s cooling design yet.</>;
-  return <>Epoch AI, which tracks these sites, mainly from satellite images, identifies {known} equipment, which {known.includes('evaporative') ? 'cools by evaporating water' : 'releases heat to the outside air and uses little water'}.{p.epoch_cooling.includes('Unknown') ? ' Part of the site is still unknown.' : ''} <Src href={EPOCH}>Epoch AI</Src></>;
+  return <>Epoch AI, which tracks these sites, mainly from satellite images, identifies {known} equipment, which {known.includes('evaporative') ? (known.includes('air-cooled') ? 'cools partly by evaporating water and partly with outside air' : 'cools by evaporating water') : 'releases heat to the outside air and uses little water'}.{p.epoch_cooling.includes('Unknown') ? ' Part of the site is still unknown.' : ''} <Src href={EPOCH}>Epoch AI</Src></>;
 }
 
 /** A report we found but don't use for the number, and why. */

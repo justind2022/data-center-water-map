@@ -32,7 +32,7 @@ export default function Cases(props: { ds: Dataset; onOpen: (id: string) => void
 }
 
 function CaseStudies({ ds, onOpen }: { ds: Dataset; onOpen: (id: string) => void }) {
-  const R = allResults(ds, { cooling: 'default', power: 'current', year: 2026, seasonal: false });
+  const R = allResults(ds, { cooling: 'default', power: 'current' });
   return (
     <div className="page"><div className="inner">
       <h1>Case studies</h1>

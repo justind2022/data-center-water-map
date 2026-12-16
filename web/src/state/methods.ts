@@ -1,13 +1,10 @@
 /** Methods and sources page: its sections, filters and their URL. Pure, so tests can import it. */
-import { SHOW_LIMITATIONS } from '../config';
-
-const ALL_SECTIONS = [
+/** The page's sections in order (each has an id that links can jump to). */
+export const SECTIONS = [
   ['summary', 'Our approach'], ['calculation', 'Formulas'], ['claims', 'Where each number comes from'],
-  ['sources', 'Sources'], ['bibliography', 'Annotated bibliography'], ['limitations', 'Limitations'],
+  ['sources', 'Sources'], ['bibliography', 'Annotated bibliography'],
 ] as const;
-export type Section = (typeof ALL_SECTIONS)[number][0];
-/** The page's sections in order (each has an id that links can jump to). Limitations only while SHOW_LIMITATIONS is on. */
-export const SECTIONS = ALL_SECTIONS.filter(([id]) => id !== 'limitations' || SHOW_LIMITATIONS);
+export type Section = (typeof SECTIONS)[number][0];
 
 /** '' = no filter. Claims: c…, sources: r…. hash: a section, or "source-<id>" for one source. */
 export interface MethodsState { hash: string; cQ: string; cSection: string; cKind: string; cSource: string; cSite: string; rQ: string; rGroup: string }

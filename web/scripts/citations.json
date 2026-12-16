@@ -76,22 +76,6 @@
   "used_for": "Background map"
  },
  {
-  "id": "off-open-meteo-n",
-  "group": "Datasets",
-  "citation": "Open-Meteo. (n.d.). Historical Weather API [Web service; ERA5 and ERA5-Land reanalysis] (accessed December 14, 2026).",
-  "url": "https://open-meteo.com/en/docs/historical-weather-api",
-  "used_for": "Seasonal model on the hidden Findings page",
-  "off_map": "hidden Findings page"
- },
- {
-  "id": "off-hersbach-2020",
-  "group": "Datasets",
-  "citation": "Hersbach, H., Bell, B., Berrisford, P., et al. (2020). The ERA5 global reanalysis. Quarterly Journal of the Royal Meteorological Society, 146(730), 1999–2049.",
-  "url": "https://doi.org/10.1002/qj.3803",
-  "used_for": "Seasonal model on the hidden Findings page",
-  "off_map": "hidden Findings page"
- },
- {
   "id": "lbnl-2024",
   "group": "Water use rates and constants",
   "citation": "Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik, M. A. B., Holecek, B., Koomey, J., Masanet, E., & Sartor, D. (2024). 2024 United States data center energy usage report (LBNL-2001637). Lawrence Berkeley National Laboratory.",
@@ -163,14 +147,6 @@
   "used_for": "AWS Ohio rate, 0.06 L/kWh"
  },
  {
-  "id": "amazon-2026-aws-cloud",
-  "group": "Water use rates and constants",
-  "citation": "Amazon. (2026). AWS Cloud: Sustainability (accessed December 14, 2026).",
-  "url": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
-  "used_for": "AWS’s rate counts water withdrawn",
-  "off_map": "nothing on the map uses it"
- },
- {
   "id": "amazon-2026-madison-county",
   "group": "Water use rates and constants",
   "citation": "Amazon. (2026). Amazon data center overview: Madison County, Mississippi [Brochure]. Hosted by the City of Ridgeland.",
@@ -197,22 +173,6 @@
   "citation": "Microsoft. (2026, March 10). Measuring energy and water efficiency for Microsoft datacenters. Microsoft Datacenters.",
   "url": "https://datacenters.microsoft.com/sustainability/efficiency/",
   "used_for": "Microsoft Americas PUE, 1.16"
- },
- {
-  "id": "han-2026",
-  "group": "Water use rates and constants",
-  "citation": "Han, Y., Li, P., Wierman, A., & Ren, S. (2026). Small bottle, big pipe: Quantifying and addressing the impact of data centers on public water systems. arXiv:2603.02705.",
-  "url": "https://arxiv.org/abs/2603.02705",
-  "used_for": "Dry cooling uses more electricity (p. 6)",
-  "off_map": "hidden Limitations section only"
- },
- {
-  "id": "off-li-2023",
-  "group": "Water use rates and constants",
-  "citation": "Li, P., Yang, J., Islam, M. A., & Ren, S. (2023). Making AI less “thirsty”: Uncovering and addressing the secret water footprint of AI models. arXiv:2304.03271v1.",
-  "url": "https://arxiv.org/abs/2304.03271",
-  "used_for": "Seasonal model on the hidden Findings page",
-  "off_map": "hidden Findings page"
  },
  {
   "id": "siddik-2024",
@@ -255,7 +215,7 @@
   "citation": "U.S. Energy Information Administration. (2026, February 20). New U.S. electric generating capacity expected to reach a record high in 2026. Today in Energy.",
   "url": "https://www.eia.gov/todayinenergy/detail.php?id=67205",
   "used_for": "What new power plants are being built",
-  "off_map": "hidden Limitations section only"
+  "off_map": "methods document only"
  },
  {
   "id": "eia-860m",

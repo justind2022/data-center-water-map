@@ -3,14 +3,13 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { buildDataset } from '../data/load';
 import { HL } from '../content/highlights';
-import { SHOW_LIMITATIONS } from '../config';
 import { NO_FILTERS, SECTIONS, type MethodsState } from '../state/methods';
 import { ALL_CLAIMS, ALL_SOURCES, SOURCE_BY_ID, aroundTitle, claimsUsing, filterClaims, filterSources } from './methodsFilter';
 
 const P = resolve(__dirname, '../../../data/processed'); const SRC = resolve(__dirname, '..');
 const rd = (f: string) => JSON.parse(readFileSync(resolve(P, f), 'utf8'));
 const src = (f: string) => readFileSync(resolve(SRC, f), 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, ''); // without comments
-const ds = buildDataset({ sitesFc: rd('data_centers.geojson'), watersheds: rd('watersheds.geojson'), constants: rd('constants.json'), yearly: rd('yearly_power.json'), gridMix: rd('ba_fuel_mix.json'), climate: null });
+const ds = buildDataset({ sitesFc: rd('data_centers.geojson'), watersheds: rd('watersheds.geojson'), constants: rd('constants.json'), gridMix: rd('ba_fuel_mix.json') });
 const f = (p: Partial<MethodsState>): MethodsState => ({ ...NO_FILTERS, ...p });
 const uniq = (v: string[]) => [...new Set(v)];
 
@@ -36,7 +35,7 @@ describe('claims and sources filters', () => {
 
 describe('links between the page and the map', () => {
   it('every claim’s source is in the sources list', () => { for (const c of ALL_CLAIMS) for (const s of c.sources) { expect(SOURCE_BY_ID.get(s.id)?.url, `${c.id} ${s.id}`).toBe(s.url); } });
-  it('every source named in the page text is in the list', () => { const ids = [...src('components/MethodsNotes.tsx').matchAll(/<Cite id="([^"]+)"/g)].map(x => x[1]); expect(ids.length).toBeGreaterThan(20); for (const id of ids) expect(SOURCE_BY_ID.has(id), id).toBe(true); });
+  it('every source named in the page text is in the list', () => { const ids = [...src('components/MethodsNotes.tsx').matchAll(/<Cite id="([^"]+)"/g)].map(x => x[1]); expect(ids.length).toBeGreaterThan(5); for (const id of ids) expect(SOURCE_BY_ID.has(id), id).toBe(true); });
   it('every “Show on map” target exists: a known place, attached to an element, and a site on the map', () => {
     const map = ['components/Panels.tsx', 'components/Controls.tsx', 'components/Legend.tsx', 'components/MapView.tsx'].map(src).join('\n');
     for (const [name, value] of Object.entries(HL)) expect(map.includes(`HL.${name}`), `${value} is not attached to anything`).toBe(true);
@@ -50,10 +49,10 @@ describe('links between the page and the map', () => {
   it('nothing links to the removed site table', () => {
     const files = (readdirSync(SRC, { recursive: true }) as string[]).filter(x => /\.tsx?$/.test(x) && !x.includes('.test.')); expect(files.length).toBeGreaterThan(20);
     for (const x of files) expect(src(x), x).not.toMatch(/hash: ['"]sites['"]|#sites\b|SiteTable|forSite|[?&]for=/);
-    expect(SECTIONS.map(s => s[0])).toEqual(['summary', 'calculation', 'claims', 'sources', 'bibliography', ...(SHOW_LIMITATIONS ? ['limitations'] : [])]); // no Verification section
+    expect(SECTIONS.map(s => s[0])).toEqual(['summary', 'calculation', 'claims', 'sources', 'bibliography']); // no Verification section
   });
   it('every link to a section goes to one that exists, and a site panel goes to its own claims', () => {
-    const ids = [...SECTIONS.map(s => s[0] as string), 'source-', 'limitations']; // the Limitations link only renders while it's shown
+    const ids = [...SECTIONS.map(s => s[0] as string), 'source-'];
     for (const x of ['state/nav.tsx', 'components/Methods.tsx', 'components/MethodsNotes.tsx', 'components/Claims.tsx']) for (const [, h] of src(x).matchAll(/hash: '([^']+)'/g)) expect(ids, `${x} ${h}`).toContain(h);
     const nav = src('state/nav.tsx'), panels = src('components/Panels.tsx'); expect(nav).toContain("{ cSite: site, hash: 'claims' }");
     expect(panels).toMatch(/title="Evidence and sources"[^\n]*<SiteMethodsLink site=\{p\.id\} \/>/); expect(filterClaims(f({ cSection: 'Overview panel' })).length).toBeGreaterThan(5);

@@ -1,6 +1,6 @@
 import { AI_DISCLOSURE, CONTRIBUTIONS } from '../content/text';
 
-/** Team contributions, the code and data, and the AI disclosure. Methods, constants, limitations and sources are on the Methods and sources page. */
+/** Team contributions, the code and data, and the AI disclosure. Methods, constants and sources are on the Methods and sources page. */
 export default function About() {
   return (
     <div className="page"><div className="inner" style={{ maxWidth: 860 }}>

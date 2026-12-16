@@ -10,7 +10,7 @@ const P = resolve(__dirname, '../../../data/processed');
 const rd = (f: string) => JSON.parse(readFileSync(resolve(P, f), 'utf8'));
 const fc = rd('data_centers.geojson');
 const ds = buildDataset({ sitesFc: fc, watersheds: rd('watersheds.geojson'),
-  constants: rd('constants.json'), yearly: rd('yearly_power.json'), gridMix: rd('ba_fuel_mix.json'), climate: null });
+  constants: rd('constants.json'), gridMix: rd('ba_fuel_mix.json') });
 
 describe('overview counts of direct water use as a % of typical flow', () => {
   it('61 operating sites split 1 / 12 / 19 / 29 across the ranges, matching the processed file', () => {

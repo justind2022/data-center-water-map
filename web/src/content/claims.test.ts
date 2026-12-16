@@ -34,7 +34,7 @@ describe('public claims table', () => {
     for (const bad of [/MISMATCH|NOT LABELED|TEAM TEXT|UNSOURCED|DESIGN CHOICE/, /\.csv|\.tsx?|\.json|\.geojson/, /[a-z]+_[a-z]+/, /Recomputed|Recounted|Corrected/]) expect(text).not.toMatch(bad);
   });
   it('states the same totals the map shows', () => {
-    const ds = buildDataset({ sitesFc: rd('data_centers.geojson'), watersheds: rd('watersheds.geojson'), constants: rd('constants.json'), yearly: rd('yearly_power.json'), gridMix: rd('ba_fuel_mix.json'), climate: null });
+    const ds = buildDataset({ sitesFc: rd('data_centers.geojson'), watersheds: rd('watersheds.geojson'), constants: rd('constants.json'), gridMix: rd('ba_fuel_mix.json') });
     const run = (cooling: 'default' | 'dry' | 'avg' | 'evap') => { const R = allResults(ds, scenarioOf({ ...DEFAULTS, cooling })); const S = ds.sites.filter(s => isShown(s, R.get(s.p.id)!, DEFAULTS)); return { R, S, t: totals(S, R) }; };
     const has = (text: string) => expect(rows.some(r => r.claim.includes(text)), text).toBe(true);
     const { R, S, t } = run('default');

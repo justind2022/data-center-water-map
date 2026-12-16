@@ -10,7 +10,7 @@ import { HL } from '../content/highlights';
 import { FormulaLink } from '../state/nav';
 import { SHARE_LABEL, SHARE_LABEL_SHORT } from '../content/labels';
 const LAYERS: [AppState['layer'], string][] = [['sui', 'Water stress'], ['impact', SHARE_LABEL_SHORT], ['grid', 'Indirect water']];
-/** One best estimate, then the three what-ifs. ("Best estimate, modeled for every site" is on Findings only.) */
+/** One best estimate, then the three what-ifs. */
 const SCENARIOS: [Cooling, string][] = [['default', 'Actual cooling'], ['dry', 'All dry'], ['avg', 'All US average'], ['evap', 'All evaporative']];
 const DROP_COOLING: [AppState['dropCool'], string][] = [['dry', 'Dry'], ['avg', 'US average'], ['evap', 'Evaporative']];
 

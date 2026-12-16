@@ -5,7 +5,7 @@ import { MONTHS, peak, DRY_LOW_MEASURED_L_PER_KWH, isUpperBound, shownCooling, w
 import { DROP_RATE, indirectTimesDirect, shareCounts, totals } from '../model/analysis';
 import { SHARE_LABEL, directOnlyNote } from '../content/labels';
 import { galYr, mgd, mgdParts, oneIn, mw as fmw, pct, sui as fsui, fmtNum, people, galMonth, timesFlow } from '../util/format';
-import { ShareBars, SuiLines, ShapeBars } from './charts';
+import { ShareBars, SuiLines } from './charts';
 import GridMix from './GridMix';
 import CoolingTypes from './CoolingTypes';
 import { Fold, Info } from './Info';
@@ -120,7 +120,6 @@ export function SitePanel({ site, r, ds, state, onClose, onZoom }: { site: Site;
             <p>At the lowest of them, this site would use {mgd(r.directGalYr * DRY_LOW_MEASURED_L_PER_KWH / r.wue)} million gal/day, {pct(pk.value * DRY_LOW_MEASURED_L_PER_KWH / r.wue)} of typical flow at its peak.</p><FormulaLink /></Info></p>}
       </WaterUse>
       <FlowShare r={r} month={m} note={directOnlyNote(indirectTimesDirect(ds))} upperBound={withdrawalRate} />
-      {r.seasonalShape && <><h3>Seasonal model: relative monthly water use</h3><ShapeBars shape={r.seasonalShape} /><div className="hint">Annual total unchanged; months redistributed by local climate (see Methods and sources).</div></>}
       <Fold title="Direct water’s effect on stress" hl={HL.siteStress}><StressDetail r={r} ws={ws} month={m} /></Fold>
       <Fold title="Where its electricity comes from" hl={HL.siteGrid}>
         <p>{INDIRECT_LEAD} <span className="nowrap">regional grid. <Info about="indirect water use">{INDIRECT_HOW}</Info></span></p>
@@ -156,7 +155,6 @@ export function DropPanel({ drop, r, ws, ds, state, drops, onChange, onRemove, o
       </div>
       <WaterUse direct={r.directGalYr} indirect={r.indirectGalYr} directInfo={onSiteNote(r)} indirectInfo={INDIRECT_NOTE}><PeopleLine gal={r.directGalYr} /></WaterUse>
       <FlowShare r={r} month={m} note={directOnlyNote(indirectTimesDirect(ds))} />
-      {r.seasonalShape && <><h3>Seasonal model: relative monthly water use</h3><ShapeBars shape={r.seasonalShape} /></>}
       {drops.length > 1 && <>
         <h3>Compare your data centers</h3>
         <table className="data compare"><thead><tr><th>Site</th><th className="num">Water</th><th className="num">Peak direct % of flow</th><th className="num">Peak stress</th></tr></thead>
@@ -180,7 +178,7 @@ export function EmptyPanel({ ds, cooling, sites, results, label, onOpen }: { ds:
   const { direct, indirect } = totals(sites, results);
   const verified = sites.filter(s => results.get(s.p.id)!.basis === 'reported'); const stated = verified.filter(s => s.p.verified_kind === 'statement').length;
   // the same sites under the best estimate, so a "what if" shows how far it moves the total
-  const best = sites.reduce((a, s) => a + waterFor(s, { cooling: 'default', power: 'current', year: 2026, seasonal: false }, ds).directGalYr, 0);
+  const best = sites.reduce((a, s) => a + waterFor(s, { cooling: 'default', power: 'current' }, ds).directGalYr, 0);
   const diff = (direct - best) / 365 / 1e6;
   const peaks = sites.map(s => ({ s, v: peak(results.get(s.p.id)!.pct).value })).filter(x => x.v >= 0).sort((a, b) => a.v - b.v);
   const top = peaks[peaks.length - 1];

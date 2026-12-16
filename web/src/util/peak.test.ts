@@ -8,7 +8,7 @@ import { peakText } from './peak';
 const P = resolve(__dirname, '../../../data/processed');
 const rd = (f: string) => JSON.parse(readFileSync(resolve(P, f), 'utf8'));
 const ds = buildDataset({ sitesFc: rd('data_centers.geojson'), watersheds: rd('watersheds.geojson'),
-  constants: rd('constants.json'), yearly: rd('yearly_power.json'), gridMix: rd('ba_fuel_mix.json'), climate: null });
+  constants: rd('constants.json'), gridMix: rd('ba_fuel_mix.json') });
 
 describe('peak share and month as shown', () => {
   it('zero water shows a dash and no month, never "0% Jan"', () => {

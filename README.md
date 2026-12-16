@@ -18,8 +18,8 @@ The full methods, every source and every decision are in the project's methods d
 
 ## The interactive map (`web/`)
 
-A static web app (Vite + React + TypeScript, Leaflet, Recharts) that loads the three processed files plus two small
-derived files (`yearly_power.json`, `climate.json`). Live site: deployed to GitHub Pages by `.github/workflows/deploy.yml`
+A static web app (Vite + React + TypeScript, Leaflet, Recharts) that loads the three processed files plus the grid
+mix and state borders. Live site: deployed to GitHub Pages by `.github/workflows/deploy.yml`
 on every push to `main` (URL: https://justind2022.github.io/data-center-water-map/ once Pages is enabled).
 
 ```
@@ -31,16 +31,15 @@ npm run build   # static site in web/dist
 ```
 
 What it does: monthly stress choropleth with a play button; the 79 sites with evidence badges; a site panel with the
-share of typical monthly flow and stress before/after; cooling and power scenarios and a 2022-2030 build-out slider;
+share of typical monthly flow and stress before/after; cooling scenarios;
 drop-a-data-center with side-by-side comparison; a siting layer that colors every watershed by the impact of a chosen
-data center; an optional seasonal water-use model (Li et al. 2023 wet-bulb curve on ERA5 climate normals); a Findings
-page with exportable figures and a CSV; case studies; a Methods and sources page with the
+data center; case studies; a Methods and sources page with the
 calculation, a CSV of every site's inputs and results, where every number on the map comes from, every source and
-the limitations; an Overview page with the project's goals; an
+an annotated bibliography; an Overview page with the project's goals; an
 About page with team contributions and the AI disclosure.
 Every control is in the URL, so any view can be shared or re-opened.
 
-Extra scripts: `scripts/yearly_power.py` (IT power by year-end from the Epoch timelines), `scripts/climate_normals.py`
+Extra scripts, for data the map no longer loads: `scripts/yearly_power.py` (IT power by year-end from the Epoch timelines), `scripts/climate_normals.py`
 (Open-Meteo ERA5 monthly wet-bulb normals, water years 2010-2020; cached in `data/work/climate_cache/`),
 `scripts/assemble_climate.py` (rebuilds `climate.json` from the cache).
 

@@ -13,7 +13,7 @@ import Evidence from './Evidence';
 
 const P = resolve(__dirname, '../../../data/processed');
 const rd = (f: string) => JSON.parse(readFileSync(resolve(P, f), 'utf8'));
-const ds = buildDataset({ sitesFc: rd('data_centers.geojson'), watersheds: rd('watersheds.geojson'), constants: rd('constants.json'), yearly: rd('yearly_power.json'), gridMix: rd('ba_fuel_mix.json'), climate: null });
+const ds = buildDataset({ sitesFc: rd('data_centers.geojson'), watersheds: rd('watersheds.geojson'), constants: rd('constants.json'), gridMix: rd('ba_fuel_mix.json') });
 const norm = (u: string) => u.replace(/&amp;/g, '&').replace(/^http:/, 'https:').replace(/\/$/, '').toLowerCase();
 // A link counts as listed if it is a published source's link, second link, or another form of its address
 const listedIds = new Set(SOURCES.entries.map(e => e.id));

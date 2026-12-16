@@ -13,8 +13,6 @@ import MapView from './components/MapView';
 import Controls from './components/Controls';
 import Legend from './components/Legend';
 import { DropPanel, EmptyPanel, SitePanel } from './components/Panels';
-import Findings from './components/Findings';
-import { SHOW_FINDINGS } from './config';
 import Cases from './components/Cases';
 import Methods from './components/Methods';
 import Overview from './components/Overview';
@@ -55,10 +53,9 @@ function Loaded({ ds, state, update }: { ds: Dataset; state: AppState; update: (
     }
     return null;
   };
-  const dropResults = useMemo(() => new Map(state.drops.map(d => { const h = findHuc8(d.lat, d.lon); return [d.id, { ws: h, r: dropResult(ds, d, h ? ds.wsByHuc8.get(h) : undefined, false) }]; })), [ds, state.drops]); // eslint-disable-line react-hooks/exhaustive-deps
-  const centroids = useMemo(() => new Map(wsIndex.map(({ f, b }) => [f.properties.huc8, [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] as [number, number]])), [wsIndex]);
+  const dropResults = useMemo(() => new Map(state.drops.map(d => { const h = findHuc8(d.lat, d.lon); return [d.id, { ws: h, r: dropResult(ds, d, h ? ds.wsByHuc8.get(h) : undefined) }]; })), [ds, state.drops]); // eslint-disable-line react-hooks/exhaustive-deps
   // While placing a site, preview the share of flow a site with the drop card's settings would take in every watershed
-  const preview = useMemo(() => (state.dropMode ? sitingShares(ds, state.dropMw, state.dropCool, false, centroids) : null), [ds, state.dropMode, state.dropMw, state.dropCool, centroids]);
+  const preview = useMemo(() => (state.dropMode ? sitingShares(ds, state.dropMw, state.dropCool) : null), [ds, state.dropMode, state.dropMw, state.dropCool]);
   const impact = useMemo(() => (state.layer === 'impact' ? dcShareByHuc8(ds, shownSites, results) : null), [ds, state.layer, shownSites, results]);
 
   const addDrop = (lat: number, lon: number) => update(s => { const id = `d${s.drops.length}`; return { drops: [...s.drops, { id, lat, lon, mw: s.dropMw, cool: s.dropCool }], sel: id, site: null, panel: true, dropMode: false }; });
@@ -93,7 +90,7 @@ function Loaded({ ds, state, update }: { ds: Dataset; state: AppState; update: (
     <div className="app">
       <nav className="nav">
         <span className="brand">Data Center Water Map</span>
-        {(['overview', 'map', 'findings', 'cases', 'methods', 'about'] as const).filter(v => v !== 'findings' || SHOW_FINDINGS).map(v => <a key={v} className={`tab${state.view === v ? ' on' : ''}`} onClick={() => update(s => ({ view: v, hl: null, m: { ...s.m, hash: '' }, jump: s.jump + 1 }))}>{v === 'overview' ? 'Overview' : v === 'map' ? 'Map' : v === 'findings' ? 'Findings' : v === 'cases' ? 'Case studies' : v === 'methods' ? 'Methods and sources' : 'About'}</a>)}
+        {(['overview', 'map', 'cases', 'methods', 'about'] as const).map(v => <a key={v} className={`tab${state.view === v ? ' on' : ''}`} onClick={() => update(s => ({ view: v, hl: null, m: { ...s.m, hash: '' }, jump: s.jump + 1 }))}>{v === 'overview' ? 'Overview' : v === 'map' ? 'Map' : v === 'cases' ? 'Case studies' : v === 'methods' ? 'Methods and sources' : 'About'}</a>)}
         <span className="spacer" />
         <span className="small muted credit">EEPS 0830 · Brown University · Justin Dang and Joohyun Cha</span>
       </nav>
@@ -120,7 +117,6 @@ function Loaded({ ds, state, update }: { ds: Dataset; state: AppState; update: (
             )}
           </>
         )}
-        {SHOW_FINDINGS && state.view === 'findings' && <Findings ds={ds} fig={state.fig} />}
         {state.view === 'cases' && <Cases ds={ds} onOpen={openSite} />}
         {state.view === 'overview' && <Overview />}
         {state.view === 'methods' && <Methods ds={ds} m={state.m} jump={state.jump} update={update} onShow={showOnMap} />}

@@ -6,8 +6,7 @@ import { ALL_SOURCES, type Show } from '../model/methodsFilter';
 import type { MethodsState } from '../state/methods';
 import { PageContext } from './methodsPage';
 import Claims from './Claims';
-import { SHOW_LIMITATIONS } from '../config';
-import { Bibliography, Calculation, Limitations, Sources } from './MethodsNotes';
+import { Bibliography, Calculation, Sources } from './MethodsNotes';
 
 /** How everything on the map was calculated and where it came from. Filters and the section scrolled to live in the URL (state/methods.ts). */
 export default function Methods({ ds, m, jump, update, onShow }: { ds: Dataset; m: MethodsState; jump: number; update: (p: Partial<AppState> | ((s: AppState) => Partial<AppState>)) => void; onShow: (t: Show) => void }) {
@@ -59,7 +58,6 @@ export default function Methods({ ds, m, jump, update, onShow }: { ds: Dataset; 
             <Bibliography />
           </details>
         </section>
-        {SHOW_LIMITATIONS && <section id="limitations"><Limitations ds={ds} open={m.hash === 'limitations'} key={m.hash === 'limitations' ? jump : 'closed'} /></section>}
       </div></div>
     </PageContext.Provider>
   );

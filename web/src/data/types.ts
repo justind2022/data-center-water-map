@@ -43,18 +43,9 @@ export type FuelGroup = 'nuclear' | 'coal' | 'gas' | 'hydro' | 'wind+solar' | 'o
 /** One grid's electricity use by fuel, and its water factor by fuel: fractions in the order of GridMix.fuel_groups. */
 export interface FuelMix { name: string; l_per_kwh: number; power: number[]; water: number[] }
 export interface GridMix { year: number; fuel_groups: FuelGroup[]; grids: Record<string, FuelMix> }
-export interface YearlyPower { years: number[]; sites: Record<string, number[]>; total_mw: number[] }
-
-export interface SiteClimate { twb: number[]; tdb: number[]; f_hot: number[]; elev_m?: number }
-export interface GridCell { lat: number; lon: number; twb: number[]; tdb: number[] }
-export interface Climate {
-  source: string; period: string; threshold_c: number; grid_step_deg: number;
-  sites: Record<string, SiteClimate>; grid: GridCell[];
-}
-
 export interface Dataset {
   sites: Site[]; siteById: Map<string, Site>;
   watersheds: WatershedCollection; wsByHuc8: Map<string, WatershedProps>;
-  constants: Constants; yearly: YearlyPower; climate: Climate | null; gridMix: GridMix;
+  constants: Constants; gridMix: GridMix;
   stateBorders: GeoJSON.FeatureCollection | null; // drawing only (US Census Bureau 2024)
 }

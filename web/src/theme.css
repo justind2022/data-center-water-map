@@ -84,11 +84,6 @@ h1 { font-size: 1.35rem; } h2 { font-size: 1.15rem; } h3 { font-size: 1rem; }
 .ramp span { flex: 1; }
 .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border); vertical-align: -2px; margin-right: 6px; }
 .swatch.square { border-radius: 2px; }
-.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px 12px; min-width: 120px; }
-.tile .label { font-size: 12px; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; }
-.tile .value { font-size: 20px; font-weight: 650; }
-.tile .sub { font-size: 12px; color: var(--text-2); }
-.hero .value { font-size: 48px; font-weight: 650; line-height: 1.1; }
 .kv { display: grid; grid-template-columns: 130px 1fr; gap: 3px 10px; font-size: 13px; }
 .kv dt { color: var(--text-2); } .kv dd { margin: 0; }
 .badge { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border); background: #f3f3f3; margin-right: 4px; }
@@ -97,11 +92,6 @@ h1 { font-size: 1.35rem; } h2 { font-size: 1.15rem; } h3 { font-size: 1rem; }
 .badge.tier { background: #eef4fb; border-color: #cfe0f5; color: #163f7a; }
 .page { flex: 1; overflow: auto; padding: 20px 28px; }
 .page .inner { max-width: 1100px; margin: 0 auto; }
-.figure { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px 10px; margin: 14px 0; }
-.figure .cap { font-size: 12px; color: var(--text-2); margin-top: 6px; }
-.figure .head { display: flex; align-items: baseline; gap: 10px; }
-.figure .head h3 { flex: 1; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0 16px; }
 table.data { border-collapse: collapse; width: 100%; font-size: 12.5px; }
 table.data th, table.data td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--grid); }
 table.data th { color: var(--text-2); font-weight: 600; }
@@ -194,7 +184,7 @@ td.none, p.none { padding: 16px; color: var(--text-2); }
 .claim-scroll { max-height: calc(100vh - 220px); overflow: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); } .claim-table { min-width: 860px; table-layout: fixed; border-collapse: separate; border-spacing: 0; } .claim-table thead th { position: sticky; top: 0; z-index: 2; background: #f3f2ef; } .claim-table .group th { width: auto; padding-top: 12px; color: var(--text-1); font-weight: 650; } .claim-table th:nth-child(1) { width: 17%; } .claim-table th:nth-child(2) { width: 30%; } .claim-table th:nth-child(3) { width: 29%; }
 table.claim-table td { vertical-align: top; padding: 8px 12px; overflow-wrap: anywhere; } table.claim-table th { padding: 6px 12px; } .claim-table tr:last-child td { border-bottom: 0; } .claim-src + .claim-src, .claim-src + .more { margin-top: 3px; } .claim-table button.more { display: block; margin-top: 3px; padding: 0; border: 0; background: none; color: var(--text-2); font-size: inherit; } .claim-table button.more:hover { color: var(--text-1); text-decoration: underline; }
 .tag { display: inline-block; margin-top: 4px; padding: 0 7px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; white-space: nowrap; } .tag.src { background: #e6f6e8; border-color: #bfe5c5; color: #0b5e17; } .tag.calc { background: #eef4fb; border-color: #cfe0f5; color: #163f7a; }
-.methods details.section { margin-top: 0; } .methods #limitations details { max-width: 980px; } #sources details > p, #bibliography details > p { margin: 8px 0; } .methods #limitations li { margin: 5px 0; font-size: 13px; }
+.methods details.section { margin-top: 0; } #sources details > p, #bibliography details > p { margin: 8px 0; }
 @media (max-width: 1200px) {
   .panel { width: 320px; padding: 12px 14px; }
   .controls { width: 290px; }
@@ -220,7 +210,6 @@ table.claim-table td { vertical-align: top; padding: 8px 12px; overflow-wrap: an
   .legend { margin: 8px; }
   .map-view .legend { width: auto; }
   .page { padding: 16px 12px; }
-  .figure { overflow-x: auto; }
 }
 /* Panel sections, one rhythm: 16px around a section, 2px label to number, 10px number to what follows, 6px between rows. */
 .block { padding: 16px 0; border-top: 1px solid var(--border); }
