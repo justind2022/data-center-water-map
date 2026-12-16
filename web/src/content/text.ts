@@ -31,12 +31,6 @@ export const CASE_TEXT: Record<'newAlbany' | 'memphis' | 'goodyear', { title: st
     ],
   },
 };
-/** Overview tab. Fill in each goal; add or remove entries freely. */
-export const PROJECT_GOALS: { title: string; text: string }[] = [
-  { title: '', text: '' },
-  { title: '', text: '' },
-  { title: '', text: '' },
-];
 /** Methods and sources tab, above the calculation (team-written). */
 export const METHODS_SUMMARY: { paragraphs: string[]; lists: { title: string; items: string[] }[] } = {
   paragraphs: [
@@ -65,16 +59,18 @@ export const METHODS_SUMMARY: { paragraphs: string[]; lists: { title: string; it
     },
   ],
 };
-/** About tab, Use of AI section: one string per paragraph. An empty list shows the "to write" placeholder. */
+/** Overview tab, Use of AI section: one string per paragraph. An empty list shows the "to write" placeholder. */
 export const AI_DISCLOSURE: string[] = [
   'We used AI mainly for research of data sources in order to construct a comprehensive database to achieve the goal of the project. We verified every single source that the AI reported to make sure that it doesn’t include any fake or outdated data that could harm the quality of the information.',
   'We also used AI to assist with programming the website. However, we designed the data structure from organizing all the data we found to designing an object-oriented system to correctly represent the data in an interactive map system ourselves. We also found the tools for building the interactive map ourselves, and developed various different formulas for all the calculations to display accurate numeric information on the map. Finally, we went through multiple discussions and revisions to modify and confirm the details of the user interface. Only the technical implementation via programming was assisted by AI.',
 ];
-export const CONTRIBUTIONS: { intro: string; people: { name: string; items: string[] }[] } | null = {
+export const CONTRIBUTIONS: { intro: string; people: { name: string; detail: string; email: string; items: string[] }[] } = {
   intro: 'The contributions between Justin Dang and Joohyun Cha were approximately 50/50. The breakdown of work was as follows:',
   people: [
     {
       name: 'Justin Dang',
+      detail: 'Brown University Class of 2026.5',
+      email: 'justin_dang@brown.edu',
       items: [
         'Led project management and scope planning',
         'Sourced and chose the datasets, water reports, and fact sheets',
@@ -84,6 +80,8 @@ export const CONTRIBUTIONS: { intro: string; people: { name: string; items: stri
     },
     {
       name: 'Joohyun Cha',
+      detail: 'Brown University Class of 2026.5',
+      email: 'joohyun_cha@brown.edu',
       items: [
         'Programmed the interactive map web application',
         'Researched and wrote the case studies',
@@ -92,4 +90,3 @@ export const CONTRIBUTIONS: { intro: string; people: { name: string; items: stri
     },
   ],
 };
-export const TAKEAWAY = '';

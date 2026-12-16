@@ -1,4 +1,4 @@
-# Data Center Water Map
+# Upstream: Data Center Water Map
 
 EEPS 0830 "Water in Our World" final project (Brown University) by Justin and CJ.
 
@@ -35,8 +35,8 @@ share of typical monthly flow and stress before/after; cooling scenarios;
 drop-a-data-center with side-by-side comparison; a siting layer that colors every watershed by the impact of a chosen
 data center; case studies; a Methods and sources page with the
 calculation, a CSV of every site's inputs and results, where every number on the map comes from, every source and
-an annotated bibliography; an Overview page with the project's goals; an
-About page with team contributions and the AI disclosure.
+an annotated bibliography; an Overview page with
+the takeaways, goals, team contributions and the AI disclosure.
 Every control is in the URL, so any view can be shared or re-opened.
 
 Extra scripts, for data the map no longer loads: `scripts/yearly_power.py` (IT power by year-end from the Epoch timelines), `scripts/climate_normals.py`

@@ -16,7 +16,6 @@ import { DropPanel, EmptyPanel, SitePanel } from './components/Panels';
 import Cases from './components/Cases';
 import Methods from './components/Methods';
 import Overview from './components/Overview';
-import About from './components/About';
 
 export default function App() {
   const [ds, setDs] = useState<Dataset | null>(null);
@@ -89,8 +88,8 @@ function Loaded({ ds, state, update }: { ds: Dataset; state: AppState; update: (
     <NavContext.Provider value={openMethods}><HighlightContext.Provider value={state.hl}>
     <div className="app">
       <nav className="nav">
-        <span className="brand">Data Center Water Map</span>
-        {(['overview', 'map', 'cases', 'methods', 'about'] as const).map(v => <a key={v} className={`tab${state.view === v ? ' on' : ''}`} onClick={() => update(s => ({ view: v, hl: null, m: { ...s.m, hash: '' }, jump: s.jump + 1 }))}>{v === 'overview' ? 'Overview' : v === 'map' ? 'Map' : v === 'cases' ? 'Case studies' : v === 'methods' ? 'Methods and sources' : 'About'}</a>)}
+        <span className="brand">Upstream: Data Center Water Map</span>
+        {(['overview', 'map', 'cases', 'methods'] as const).map(v => <a key={v} className={`tab${state.view === v ? ' on' : ''}`} onClick={() => update(s => ({ view: v, hl: null, m: { ...s.m, hash: '' }, jump: s.jump + 1 }))}>{v === 'overview' ? 'Overview' : v === 'map' ? 'Map' : v === 'cases' ? 'Case studies' : 'Methods and sources'}</a>)}
         <span className="spacer" />
         <span className="small muted credit">EEPS 0830 · Brown University · Justin Dang and Joohyun Cha</span>
       </nav>
@@ -118,9 +117,8 @@ function Loaded({ ds, state, update }: { ds: Dataset; state: AppState; update: (
           </>
         )}
         {state.view === 'cases' && <Cases ds={ds} onOpen={openSite} />}
-        {state.view === 'overview' && <Overview />}
+        {state.view === 'overview' && <Overview onOpenMap={() => update({ view: 'map' })} />}
         {state.view === 'methods' && <Methods ds={ds} m={state.m} jump={state.jump} update={update} onShow={showOnMap} />}
-        {state.view === 'about' && <About />}
       </div>
     </div>
     </HighlightContext.Provider></NavContext.Provider>

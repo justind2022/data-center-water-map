@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Cooling } from '../model/water';
 import { NO_FILTERS, parseMethods, writeMethods, type MethodsState } from './methods';
 
-export type View = 'overview' | 'map' | 'cases' | 'methods' | 'about';
+export type View = 'overview' | 'map' | 'cases' | 'methods';
 export type DropCool = 'dry' | 'avg' | 'evap';
 export interface Drop { id: string; lat: number; lon: number; mw: number; cool: DropCool }
 export interface AppState {
@@ -26,7 +26,7 @@ export function parse(search = window.location.search, hash = window.location.ha
   const s: AppState = { ...DEFAULTS, drops: [] };
   const num = (k: string, d: number) => (q.has(k) && !isNaN(Number(q.get(k))) ? Number(q.get(k)) : d);
   const str = <T extends string>(k: string, d: T, ok: readonly T[]): T => (ok.includes(q.get(k) as T) ? (q.get(k) as T) : d);
-  s.view = str('view', s.view, ['overview', 'map', 'cases', 'methods', 'about']);
+  s.view = q.get('view') === 'about' ? 'overview' : str('view', s.view, ['overview', 'map', 'cases', 'methods']); // About is now part of Overview; old links still work
   s.month = Math.min(11, Math.max(0, num('month', s.month + 1) - 1));
   s.cooling = str('cooling', s.cooling, ['default', 'dry', 'avg', 'evap']);
   s.layer = str('layer', s.layer, ['sui', 'impact', 'grid']); s.site = q.get('site');

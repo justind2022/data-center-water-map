@@ -3,6 +3,13 @@
  * Course policy: narrative text is written by the team, not by AI. Change the wording here only when the team rewrites it.
  */
 export const OVERVIEW = {
+  takeaways: {
+    heading: 'Key takeaways',
+    items: [
+      'Individual data centers generally consume a small share of their watershed’s streamflow. Greater impact occurs when data centers are placed in high water stress regions or are clustered in one area.',
+      'Indirect water (from electricity generation) has a far greater impact than direct water (for cooling servers). Reducing data center water use must be done through a shift to renewable energy, which uses little water.',
+    ],
+  },
   goals: {
     heading: 'Goals',
     items: [
@@ -21,13 +28,6 @@ export const OVERVIEW = {
     paragraphs: [
       'As mentioned briefly while defining our goals, data centers are increasingly exponentially, and it is becoming a non-ignorable factor in the nation’s water usage. As this impact will be directly felt by us as the residents in the United States, it is important to correctly understand how this change is influencing our valuable water sources.',
       'Moreover, we are stakeholders in various settings that involves data centers. Therefore, whether you are part of a community deciding whether to approve a new construction project or working for a company that is building or supporting building one, having access to a tool that can easily show how the new data center would impact water greatly empowers your ability to reason, negotiate, and making an informed decision.',
-    ],
-  },
-  team: {
-    heading: 'Team',
-    lines: [
-      'Justin Dang, Brown University Class of 2026.5, justin_dang@brown.edu',
-      'Joohyun Cha, Brown University Class of 2026.5, joohyun_cha@brown.edu',
     ],
   },
 };
